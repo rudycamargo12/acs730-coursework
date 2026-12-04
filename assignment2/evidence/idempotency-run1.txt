@@ -3,19 +3,24 @@ PLAY [Configure Assignment 2 web server] ***************************************
 
 TASK [Gathering Facts] *********************************************************
 ok: [i-0773f4bb90d863a8e]
+ok: [i-0a85cb228f23be2dc]
 
 TASK [assignment2_webserver : Install Apache web server] ***********************
 ok: [i-0773f4bb90d863a8e]
+changed: [i-0a85cb228f23be2dc]
 
 TASK [assignment2_webserver : Deploy web page from Jinja2 template] ************
-changed: [i-0773f4bb90d863a8e]
+ok: [i-0773f4bb90d863a8e]
+changed: [i-0a85cb228f23be2dc]
 
 TASK [assignment2_webserver : Ensure Apache is running and enabled] ************
 ok: [i-0773f4bb90d863a8e]
+changed: [i-0a85cb228f23be2dc]
 
 RUNNING HANDLER [assignment2_webserver : Restart Apache] ***********************
-changed: [i-0773f4bb90d863a8e]
+changed: [i-0a85cb228f23be2dc]
 
 PLAY RECAP *********************************************************************
-i-0773f4bb90d863a8e        : ok=5    changed=2    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0773f4bb90d863a8e        : ok=4    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
+i-0a85cb228f23be2dc        : ok=5    changed=4    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0   
 
