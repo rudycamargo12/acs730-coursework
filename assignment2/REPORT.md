@@ -125,4 +125,4 @@ Do not remove the pre-existing workstation or resources belonging to other labs.
 
 ## 9. Academic Integrity Statement
 
-[Student: review and complete this statement according to the course academic integrity requirements before submission.]
+I confirm that I reviewed the submitted work and that the implementation and evidence reflect the work completed for this assignment. I used AI assistance for troubleshooting and technical guidance, and I reviewed and tested the resulting configuration and deployment. All external assistance and resources are acknowledged as required by the course academic integrity policy.
