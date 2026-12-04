@@ -102,12 +102,14 @@ For monthly deployments, Terraform + Ansible is recommended. It provides flexibi
 
 The evidence directory contains:
 
-- inventory-graph.txt
-- idempotency-run1.txt
-- idempotency-run2.txt
-- golden-ami-comparison.txt
+- inventory-graph.txt: Dynamic AWS EC2 inventory.
+- idempotency-run1.txt: First Ansible configuration run.
+- idempotency-run2.txt: Second Ansible run, with zero changes on both instances.
+- golden-ami-comparison.txt: Deployment comparison and HTTP verification results.
+- golden-ami.jpg: Golden AMI details and available status.
+- pipeline-run.jpg: GitHub Actions successful deployment pipeline screenshot.
 
-Additional screenshots of the GitHub Actions pipeline and Golden AMI should be included before final submission.
+The GitHub Actions pipeline completed successfully. Terraform validation, planning and deployment, SSM connectivity, dynamic inventory, both Ansible runs, HTTP verification, evidence upload, and resource cleanup all passed.
 
 ## 8. Cleanup
 

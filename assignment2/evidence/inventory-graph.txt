@@ -2,5 +2,7 @@
   |--@ungrouped:
   |--@aws_ec2:
   |  |--i-0773f4bb90d863a8e
+  |  |--i-0a85cb228f23be2dc
   |--@role_web:
   |  |--i-0773f4bb90d863a8e
+  |  |--i-0a85cb228f23be2dc
