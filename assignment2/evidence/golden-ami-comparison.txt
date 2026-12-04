@@ -1,0 +1,23 @@
+ACS730 Assignment 2 - Deployment Comparison
+
+Terraform + Ansible:
+Instance ID: i-0773f4bb90d863a8e
+AMI: ami-0aacbf72109c53c0c
+Launch time (UTC): 2026-12-04 03:41:59
+Public IP: 54.175.177.85
+HTTP test: previously verified HTTP 200 OK
+Configuration: Apache installed after launch using Ansible over AWS Systems Manager.
+
+Packer Golden AMI:
+Instance ID: i-0b989715f49f7ae44
+AMI: ami-0805e834740f64366
+Launch time (UTC): 2026-12-04 04:14:35
+Public IP: 34.226.249.150
+HTTP test time (UTC): 2026-12-04 04:16:43
+Observed launch-to-HTTP-check interval: 2 minutes 8 seconds
+HTTP result: 200 OK
+Configuration: Apache pre-installed using Packer.
+
+Note:
+The first HTTP response timestamp for the Ansible instance was not captured.
+The two launch-to-HTTP intervals therefore cannot be compared as a controlled benchmark.
