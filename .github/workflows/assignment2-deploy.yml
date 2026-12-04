@@ -1,0 +1,136 @@
+name: Assignment 2 - Terraform Ansible and Packer
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment2-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy and configure web server
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    defaults:
+      run:
+        working-directory: assignment2/terraform
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.3"
+          terraform_wrapper: false
+
+      - name: Terraform format and validate
+        run: |
+          terraform fmt -check
+          terraform init -input=false
+          terraform validate
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=assignment2.tfplan
+
+      - name: Terraform Apply
+        id: apply
+        run: terraform apply -input=false -auto-approve assignment2.tfplan
+
+      - name: Install Ansible and AWS dependencies
+        run: |
+          python3 -m pip install --user \
+            "ansible-core==2.15.13" \
+            boto3 \
+            botocore
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          ~/.local/bin/ansible-galaxy collection install \
+            amazon.aws:8.0.0 \
+            community.aws:8.0.0
+
+      - name: Install AWS Session Manager plugin
+        run: |
+          curl -fsSL \
+            https://s3.amazonaws.com/session-manager-downloads/plugin/latest/ubuntu_64bit/session-manager-plugin.deb \
+            -o /tmp/session-manager-plugin.deb
+          sudo dpkg -i /tmp/session-manager-plugin.deb
+          session-manager-plugin --version
+
+      - name: Wait for Ansible instance in SSM
+        run: |
+          INSTANCE_ID=$(terraform output -raw instance_id)
+
+          for attempt in $(seq 1 30); do
+            STATUS=$(aws ssm describe-instance-information \
+              --filters "Key=InstanceIds,Values=${INSTANCE_ID}" \
+              --query 'InstanceInformationList[0].PingStatus' \
+              --output text)
+
+            if [ "$STATUS" = "Online" ]; then
+              echo "Instance ${INSTANCE_ID} is Online in SSM"
+              exit 0
+            fi
+
+            echo "Waiting for SSM: ${attempt}/30"
+            sleep 15
+          done
+
+          echo "Instance did not become Online in SSM"
+          exit 1
+
+      - name: Check dynamic inventory
+        working-directory: assignment2/ansible
+        run: |
+          ~/.local/bin/ansible-inventory --graph \
+            | tee ../evidence/inventory-graph.txt
+
+      - name: Configure web server - first run
+        working-directory: assignment2/ansible
+        run: |
+          ~/.local/bin/ansible-playbook site.yml \
+            -e ansible_remote_tmp=/tmp/.ansible \
+            | tee ../evidence/idempotency-run1.txt
+
+      - name: Configure web server - second run
+        working-directory: assignment2/ansible
+        run: |
+          ~/.local/bin/ansible-playbook site.yml \
+            -e ansible_remote_tmp=/tmp/.ansible \
+            | tee ../evidence/idempotency-run2.txt
+
+      - name: Verify website
+        working-directory: assignment2/terraform
+        run: |
+          URL=$(terraform output -raw website_url)
+          curl --fail --show-error \
+            --retry 20 --retry-delay 15 \
+            --retry-all-errors --max-time 10 "$URL"
+
+      - name: Upload Assignment 2 evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: assignment2-evidence
+          path: assignment2/evidence/
+          if-no-files-found: warn
+
+      - name: Cleanup Assignment 2 resources
+        if: always() && steps.apply.outcome != 'skipped'
+        run: terraform destroy -input=false -auto-approve

@@ -1,0 +1,7 @@
+---
+- name: Configure Assignment 2 web server
+  hosts: role_web
+  become: true
+  gather_facts: true
+  roles:
+    - assignment2_webserver

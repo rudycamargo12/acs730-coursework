@@ -1,0 +1,18 @@
+---
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  tag:Project: acs730-assignment2
+  tag:Role: web
+  tag:Deployment: ansible
+  instance-state-name: running
+
+hostnames:
+  - instance-id
+
+keyed_groups:
+  - key: tags.Role
+    prefix: role

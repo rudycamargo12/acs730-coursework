@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - 'assignment1/**'
+      - 'assignment2/**'
       - '.github/workflows/assignment1-deploy.yml'
   push:
     branches:
