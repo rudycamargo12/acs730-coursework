@@ -1,0 +1,98 @@
+===== INTRODUCE INVALID READINESS PROBE =====
+deployment.apps/lab7-web patched
+===== DETECT FAILED ROLLOUT =====
+Waiting for deployment "lab7-web" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+EXPECTED RESULT: Rollout failed to become ready
+===== POD STATUS =====
+NAME                        READY   STATUS    RESTARTS   AGE     IP           NODE                        NOMINATED NODE   READINESS GATES
+lab7-web-7b5965474b-nbffg   1/1     Running   0          4m49s   10.244.0.6   acs730-lab7-control-plane   <none>           <none>
+lab7-web-7b5965474b-zfxrh   1/1     Running   0          3m3s    10.244.0.8   acs730-lab7-control-plane   <none>           <none>
+lab7-web-857d6d6b84-qwq62   0/1     Running   0          30s     10.244.0.9   acs730-lab7-control-plane   <none>           <none>
+===== IDENTIFY NOT READY POD =====
+Not Ready Pod: lab7-web-857d6d6b84-qwq62
+===== DESCRIBE POD =====
+Name:             lab7-web-857d6d6b84-qwq62
+Namespace:        lab7
+Priority:         0
+Service Account:  default
+Node:             acs730-lab7-control-plane/172.18.0.2
+Start Time:       Sat, 12 Dec 2026 02:04:01 +0000
+Labels:           app=lab7-web
+                  pod-template-hash=857d6d6b84
+Annotations:      <none>
+Status:           Running
+IP:               10.244.0.9
+IPs:
+  IP:           10.244.0.9
+Controlled By:  ReplicaSet/lab7-web-857d6d6b84
+Containers:
+  web:
+    Container ID:   containerd://978329ea6b8ff4c7a320a55dc64691a79e1d8f1d7d586f7ec4148a2378b07b22
+    Image:          acs730-lab4:optimized
+    Image ID:       sha256:359beffc6ebe7693e2d44cd1fb73ee49189f34a73d1756e9943cc8c2eeca553f
+    Port:           8000/TCP
+    Host Port:      0/TCP
+    State:          Running
+      Started:      Sat, 12 Dec 2026 02:04:02 +0000
+    Ready:          False
+    Restart Count:  0
+    Limits:
+      cpu:     250m
+      memory:  128Mi
+    Requests:
+      cpu:      100m
+      memory:   64Mi
+    Liveness:   http-get http://:8000/healthz delay=5s timeout=1s period=10s #success=1 #failure=3
+    Readiness:  http-get http://:8000/invalid-healthz delay=2s timeout=1s period=5s #success=1 #failure=3
+    Environment Variables from:
+      lab7-config  ConfigMap  Optional: false
+      lab7-secret  Secret     Optional: false
+    Environment:   <none>
+    Mounts:
+      /var/run/secrets/kubernetes.io/serviceaccount from kube-api-access-n8dcr (ro)
+Conditions:
+  Type                        Status
+  PodReadyToStartContainers   True 
+  Initialized                 True 
+  Ready                       False 
+  ContainersReady             False 
+  PodScheduled                True 
+Volumes:
+  kube-api-access-n8dcr:
+    Type:                    Projected (a volume that contains injected data from multiple sources)
+    TokenExpirationSeconds:  3607
+    ConfigMapName:           kube-root-ca.crt
+    ConfigMapOptional:       <nil>
+    DownwardAPI:             true
+QoS Class:                   Burstable
+Node-Selectors:              <none>
+Tolerations:                 node.kubernetes.io/not-ready:NoExecute op=Exists for 300s
+                             node.kubernetes.io/unreachable:NoExecute op=Exists for 300s
+Events:
+  Type     Reason     Age               From               Message
+  ----     ------     ----              ----               -------
+  Normal   Scheduled  31s               default-scheduler  Successfully assigned lab7/lab7-web-857d6d6b84-qwq62 to acs730-lab7-control-plane
+  Normal   Pulled     30s               kubelet            Container image "acs730-lab4:optimized" already present on machine
+  Normal   Created    30s               kubelet            Created container: web
+  Normal   Started    30s               kubelet            Started container web
+  Warning  Unhealthy  28s               kubelet            Readiness probe failed: Get "http://10.244.0.9:8000/invalid-healthz": dial tcp 10.244.0.9:8000: connect: connection refused
+  Warning  Unhealthy  3s (x5 over 23s)  kubelet            Readiness probe failed: HTTP probe failed with statuscode: 404
+===== CONTAINER LOGS =====
+[2026-12-12 02:04:04 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-12 02:04:04 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-12 02:04:04 +0000] [1] [INFO] Using worker: sync
+[2026-12-12 02:04:04 +0000] [15] [INFO] Booting worker with pid: 15
+===== RESTORE VALID CONFIGURATION =====
+deployment.apps/lab7-web configured
+deployment "lab7-web" successfully rolled out
+===== FINAL POD STATUS =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           4m50s
+
+NAME                            READY   STATUS        RESTARTS   AGE
+pod/lab7-web-7b5965474b-nbffg   1/1     Running       0          4m50s
+pod/lab7-web-7b5965474b-zfxrh   1/1     Running       0          3m4s
+pod/lab7-web-857d6d6b84-qwq62   0/1     Terminating   0          31s
+===== FINAL HEALTH CHECK =====
+{"status":"ok","version":"week9"}

@@ -1,0 +1,6 @@
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                  SELECTOR
+deployment.apps/lab7-web   2/2     2            2           8s    web          acs730-lab4:optimized   app=lab7-web
+
+NAME                            READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+pod/lab7-web-7b5965474b-gcvmt   1/1     Running   0          8s    10.244.0.5   acs730-lab7-control-plane   <none>           <none>
+pod/lab7-web-7b5965474b-nbffg   1/1     Running   0          8s    10.244.0.6   acs730-lab7-control-plane   <none>           <none>

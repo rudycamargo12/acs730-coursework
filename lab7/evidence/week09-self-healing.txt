@@ -1,0 +1,19 @@
+===== PODS BEFORE DELETION =====
+NAME                        READY   STATUS        RESTARTS   AGE
+lab7-web-7b5965474b-gcvmt   1/1     Running       0          106s
+lab7-web-7b5965474b-jdjvs   1/1     Terminating   0          8s
+lab7-web-7b5965474b-nbffg   1/1     Running       0          106s
+===== DELETE POD: lab7-web-7b5965474b-gcvmt =====
+pod "lab7-web-7b5965474b-gcvmt" deleted
+===== WAIT FOR AUTOMATIC RECOVERY =====
+Waiting for deployment "lab7-web" rollout to finish: 1 of 2 updated replicas are available...
+deployment "lab7-web" successfully rolled out
+===== PODS AFTER RECOVERY =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           113s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/lab7-web-7b5965474b-nbffg   1/1     Running   0          113s
+pod/lab7-web-7b5965474b-zfxrh   1/1     Running   0          7s
+===== VERIFY APPLICATION =====
+{"status":"ok","version":"week9"}

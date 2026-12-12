@@ -1,0 +1,1 @@
+{"busy":false,"labels":[{"id":0,"name":"self-hosted","type":"read-only"},{"id":0,"name":"Linux","type":"read-only"},{"id":0,"name":"X64","type":"read-only"},{"id":0,"name":"lab7","type":"custom"}],"name":"acs730-lab7-runner","status":"online"}

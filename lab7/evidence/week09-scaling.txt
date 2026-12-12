@@ -1,0 +1,28 @@
+===== INITIAL REPLICAS =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           98s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/lab7-web-7b5965474b-gcvmt   1/1     Running   0          98s
+pod/lab7-web-7b5965474b-nbffg   1/1     Running   0          98s
+===== SCALE FROM 2 TO 3 =====
+deployment.apps/lab7-web scaled
+Waiting for deployment "lab7-web" rollout to finish: 2 of 3 updated replicas are available...
+deployment "lab7-web" successfully rolled out
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   3/3     3            3           105s
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/lab7-web-7b5965474b-gcvmt   1/1     Running   0          105s
+pod/lab7-web-7b5965474b-jdjvs   1/1     Running   0          7s
+pod/lab7-web-7b5965474b-nbffg   1/1     Running   0          105s
+===== SCALE FROM 3 TO 2 =====
+deployment.apps/lab7-web scaled
+deployment "lab7-web" successfully rolled out
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           106s
+
+NAME                            READY   STATUS        RESTARTS   AGE
+pod/lab7-web-7b5965474b-gcvmt   1/1     Running       0          106s
+pod/lab7-web-7b5965474b-jdjvs   1/1     Terminating   0          8s
+pod/lab7-web-7b5965474b-nbffg   1/1     Running       0          106s
