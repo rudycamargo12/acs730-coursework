@@ -30,3 +30,5 @@ Read secrets:
 no
 Modify kube-system:
 no
+Modify kube-system:
+no
