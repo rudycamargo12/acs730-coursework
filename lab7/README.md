@@ -127,3 +127,58 @@ contains the faulty configuration.
 ## Evidence
 
 Week 9 and Week 10 evidence is stored in lab7/evidence/.
+
+## Final Deployment Results
+
+| Test | Result |
+| --- | --- |
+| Kubernetes manifest validation | Passed |
+| Successful deployment | Passed in 20 seconds |
+| Intentional failed deployment | Detected in 1 minute and 34 seconds |
+| Invalid image status | ImagePullBackOff |
+| Application availability during failure | Maintained |
+| Manual rollback | Successful |
+| Restored deployment revision | 6 |
+| Final available replicas | 2/2 |
+| Final application health | Healthy |
+
+### GitHub Actions Evidence
+
+- Successful deployment: https://github.com/rudycamargo12/acs730-coursework/actions/runs/48918407630
+- Intentional failed deployment: https://github.com/rudycamargo12/acs730-coursework/actions/runs/48918523456
+- Implementation pull request: https://github.com/rudycamargo12/acs730-coursework/pull/19
+
+The failed deployment was intentionally triggered using the
+simulate_failure workflow input. Kubernetes preserved the two
+healthy replicas while attempting to deploy the invalid image.
+
+The rollback restored the previous successful container image.
+No Git revert was necessary because the invalid image was
+introduced through a workflow input rather than a source change.
+
+### Runner Teardown
+
+The self-hosted runner service was stopped and uninstalled.
+The runner was deregistered from GitHub, and its local credentials
+and temporary deployment kubeconfig were removed.
+
+GitHub confirmed that no registered runners remained.
+The Kubernetes cluster and application remained operational.
+
+### Implementation Deviations
+
+The existing t3.medium workstation was retained instead of
+resizing to t3.large. All Kubernetes and CI/CD tests completed
+successfully with the available resources.
+
+The workstation was left running. Therefore, the EC2 shutdown
+requirement was not completed, and AWS charges may continue.
+
+Two pull requests were used because the deployment workflow
+needed to exist on the main branch before its execution evidence
+could be collected and submitted.
+
+The Assignment 1 workflow path filters were adjusted to allow
+required Terraform validation checks for Lab 7 pull requests
+without triggering the previous deployment workflow solely
+because of its configuration change.

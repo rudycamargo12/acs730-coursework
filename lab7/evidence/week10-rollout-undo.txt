@@ -1,0 +1,47 @@
+===== DEPLOYMENT BEFORE ROLLBACK =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     1            2           22m
+
+NAME                            READY   STATUS             RESTARTS   AGE
+pod/lab7-web-5d76f9f4b7-fwwlz   1/1     Running            0          3m13s
+pod/lab7-web-5d76f9f4b7-ppp9f   1/1     Running            0          3m6s
+pod/lab7-web-5dc64f8b5f-csl65   0/1     ImagePullBackOff   0          2m5s
+===== REVISION HISTORY BEFORE ROLLBACK =====
+deployment.apps/lab7-web 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+4         <none>
+5         <none>
+
+===== EXECUTE ROLLBACK =====
+deployment.apps/lab7-web rolled back
+===== VERIFY ROLLBACK =====
+Waiting for deployment spec update to be observed...
+Waiting for deployment "lab7-web" rollout to finish: 1 old replicas are pending termination...
+deployment "lab7-web" successfully rolled out
+===== RECOVERED DEPLOYMENT =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           22m
+
+NAME                            READY   STATUS        RESTARTS   AGE
+pod/lab7-web-5d76f9f4b7-fwwlz   1/1     Running       0          3m13s
+pod/lab7-web-5d76f9f4b7-ppp9f   1/1     Running       0          3m6s
+pod/lab7-web-5dc64f8b5f-csl65   0/1     Terminating   0          2m5s
+===== RESTORED IMAGE =====
+acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+===== APPLICATION HEALTH =====
+ACS730 Lab 4 -- version week9
+{"status":"ok","version":"week9"}
+===== REVISION HISTORY AFTER ROLLBACK =====
+deployment.apps/lab7-web 
+REVISION  CHANGE-CAUSE
+2         <none>
+3         <none>
+5         <none>
+6         <none>
+
+===== ROLLBACK EXPLANATION =====
+Kubernetes rollback restores the previous Deployment revision.
+It does not revert the Git repository.
+A permanent source-code fix or Git revert is required if the repository contains the faulty configuration.

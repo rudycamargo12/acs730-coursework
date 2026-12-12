@@ -1,0 +1,68 @@
+===== STOP RUNNER SERVICE =====
+
+/etc/systemd/system/actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service
+○ actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner)
+     Loaded: loaded (/etc/systemd/system/actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service; enabled; preset: disabled)
+     Active: inactive (dead) since Sat 2026-12-12 02:31:27 UTC; 9ms ago
+   Duration: 20min 46.775s
+    Process: 11244 ExecStart=/home/ec2-user/actions-runner/runsvc.sh (code=exited, status=0/SUCCESS)
+   Main PID: 11244 (code=exited, status=0/SUCCESS)
+        CPU: 15.340s
+
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal systemd[1]: Stopping actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner)...
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Shutting down runner listener
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Sending SIGINT to runner listener to stop
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Sending SIGKILL to runner listener
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Exiting...
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Runner listener exited with error code 0
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Runner listener exit with 0 return code, stop the service, no retry needed.
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service: Deactivated successfully.
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: Stopped actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner).
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service: Consumed 15.340s CPU time.
+===== UNINSTALL RUNNER SERVICE =====
+
+/etc/systemd/system/actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service
+○ actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner)
+     Loaded: loaded (/etc/systemd/system/actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service; enabled; preset: disabled)
+     Active: inactive (dead) since Sat 2026-12-12 02:31:27 UTC; 80ms ago
+   Duration: 20min 46.775s
+    Process: 11244 ExecStart=/home/ec2-user/actions-runner/runsvc.sh (code=exited, status=0/SUCCESS)
+   Main PID: 11244 (code=exited, status=0/SUCCESS)
+        CPU: 15.340s
+
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal systemd[1]: Stopping actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner)...
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Shutting down runner listener
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Sending SIGINT to runner listener to stop
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Sending SIGKILL to runner listener
+Dec 12 02:31:26 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Exiting...
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Runner listener exited with error code 0
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal runsvc.sh[11246]: Runner listener exit with 0 return code, stop the service, no retry needed.
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service: Deactivated successfully.
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: Stopped actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service - GitHub Actions Runner (rudycamargo12-acs730-coursework.acs730-lab7-runner).
+Dec 12 02:31:27 ip-172-31-19-152.ec2.internal systemd[1]: actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service: Consumed 15.340s CPU time.
+Removed "/etc/systemd/system/multi-user.target.wants/actions.runner.rudycamargo12-acs730-coursework.acs730-lab7-runner.service".
+===== DEREGISTER GITHUB RUNNER =====
+
+# Runner removal
+
+
+√ Runner removed successfully
+√ Removed .credentials
+√ Removed .runner
+
+===== VERIFY RUNNER REMOVAL =====
+{"runners":[],"total_count":0}
+===== REMOVE TEMPORARY DEPLOYMENT CREDENTIALS =====
+===== VERIFY KUBERNETES REMAINS OPERATIONAL =====
+NAME                        STATUS   ROLES           AGE   VERSION
+acs730-lab7-control-plane   Ready    control-plane   34m   v1.32.2
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           31m
+
+NAME                            READY   STATUS    RESTARTS   AGE
+pod/lab7-web-5d76f9f4b7-fwwlz   1/1     Running   0          12m
+pod/lab7-web-5d76f9f4b7-ppp9f   1/1     Running   0          12m
+===== VERIFY APPLICATION HEALTH =====
+{"status":"ok","version":"week9"}
+===== WORKSTATION STATUS =====
+ 02:31:29 up 43 min,  1 user,  load average: 0.09, 0.12, 0.15
