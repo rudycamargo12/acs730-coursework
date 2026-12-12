@@ -1,0 +1,220 @@
+deploy	Set up job	﻿2026-12-12T02:19:03.3773730Z Current runner version: '2.339.0'
+deploy	Set up job	2026-12-12T02:19:03.3786993Z Runner name: 'acs730-lab7-runner'
+deploy	Set up job	2026-12-12T02:19:03.3788682Z Runner group name: 'Default'
+deploy	Set up job	2026-12-12T02:19:03.3790471Z Machine name: 'ip-172-31-19-152'
+deploy	Set up job	2026-12-12T02:19:03.3800762Z ##[group]GITHUB_TOKEN Permissions
+deploy	Set up job	2026-12-12T02:19:03.3805098Z Contents: read
+deploy	Set up job	2026-12-12T02:19:03.3806260Z Metadata: read
+deploy	Set up job	2026-12-12T02:19:03.3808193Z ##[endgroup]
+deploy	Set up job	2026-12-12T02:19:03.3812423Z Secret source: Actions
+deploy	Set up job	2026-12-12T02:19:03.3814915Z Cache mode: write
+deploy	Set up job	2026-12-12T02:19:03.3824553Z Prepare workflow directory
+deploy	Set up job	2026-12-12T02:19:03.4971392Z Prepare all required actions
+deploy	Set up job	2026-12-12T02:19:03.5089905Z Getting action download info
+deploy	Set up job	2026-12-12T02:19:03.7797321Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+deploy	Set up job	2026-12-12T02:19:04.1390649Z Complete job name: deploy
+deploy	Checkout repository	﻿2026-12-12T02:19:04.3242499Z ##[group]Run actions/checkout@v4
+deploy	Checkout repository	2026-12-12T02:19:04.3244728Z with:
+deploy	Checkout repository	2026-12-12T02:19:04.3246017Z   persist-credentials: false
+deploy	Checkout repository	2026-12-12T02:19:04.3248427Z   repository: rudycamargo12/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:04.3262818Z   token: ***
+deploy	Checkout repository	2026-12-12T02:19:04.3264106Z   ssh-strict: true
+deploy	Checkout repository	2026-12-12T02:19:04.3265349Z   ssh-user: git
+deploy	Checkout repository	2026-12-12T02:19:04.3266569Z   clean: true
+deploy	Checkout repository	2026-12-12T02:19:04.3267875Z   sparse-checkout-cone-mode: true
+deploy	Checkout repository	2026-12-12T02:19:04.3269403Z   fetch-depth: 1
+deploy	Checkout repository	2026-12-12T02:19:04.3270638Z   fetch-tags: false
+deploy	Checkout repository	2026-12-12T02:19:04.3271943Z   show-progress: true
+deploy	Checkout repository	2026-12-12T02:19:04.3273204Z   lfs: false
+deploy	Checkout repository	2026-12-12T02:19:04.3274471Z   submodules: false
+deploy	Checkout repository	2026-12-12T02:19:04.3275768Z   set-safe-directory: true
+deploy	Checkout repository	2026-12-12T02:19:04.3277177Z   allow-unsafe-pr-checkout: false
+deploy	Checkout repository	2026-12-12T02:19:04.3279120Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:04.5965405Z Syncing repository: rudycamargo12/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:04.5971315Z ##[group]Getting Git version info
+deploy	Checkout repository	2026-12-12T02:19:04.5974358Z Working directory is '/home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework'
+deploy	Checkout repository	2026-12-12T02:19:04.5980780Z [command]/usr/bin/git version
+deploy	Checkout repository	2026-12-12T02:19:04.5997228Z git version 2.50.1
+deploy	Checkout repository	2026-12-12T02:19:04.6031082Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:04.6059124Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/89a371c0-bf81-4197-88e1-724fa73c0bad/.gitconfig'
+deploy	Checkout repository	2026-12-12T02:19:04.6064693Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/89a371c0-bf81-4197-88e1-724fa73c0bad' before making global git config changes
+deploy	Checkout repository	2026-12-12T02:19:04.6070879Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Checkout repository	2026-12-12T02:19:04.6075660Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:04.6120146Z Deleting the contents of '/home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework'
+deploy	Checkout repository	2026-12-12T02:19:04.6128056Z ##[group]Initializing the repository
+deploy	Checkout repository	2026-12-12T02:19:04.6134263Z [command]/usr/bin/git init /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:04.6287586Z hint: Using 'master' as the name for the initial branch. This default branch name
+deploy	Checkout repository	2026-12-12T02:19:04.6302513Z hint: is subject to change. To configure the initial branch name to use in all
+deploy	Checkout repository	2026-12-12T02:19:04.6311446Z hint: of your new repositories, which will suppress this warning, call:
+deploy	Checkout repository	2026-12-12T02:19:04.6313788Z hint:
+deploy	Checkout repository	2026-12-12T02:19:04.6316102Z hint: 	git config --global init.defaultBranch <name>
+deploy	Checkout repository	2026-12-12T02:19:04.6324873Z hint:
+deploy	Checkout repository	2026-12-12T02:19:04.6326948Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+deploy	Checkout repository	2026-12-12T02:19:04.6329910Z hint: 'development'. The just-created branch can be renamed via this command:
+deploy	Checkout repository	2026-12-12T02:19:04.6332335Z hint:
+deploy	Checkout repository	2026-12-12T02:19:04.6333847Z hint: 	git branch -m <name>
+deploy	Checkout repository	2026-12-12T02:19:04.6335586Z hint:
+deploy	Checkout repository	2026-12-12T02:19:04.6337678Z hint: Disable this message with "git config set advice.defaultBranchName false"
+deploy	Checkout repository	2026-12-12T02:19:04.6353126Z Initialized empty Git repository in /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework/.git/
+deploy	Checkout repository	2026-12-12T02:19:04.6360434Z [command]/usr/bin/git remote add origin https://github.com/rudycamargo12/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:04.6365807Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:04.6369104Z ##[group]Disabling automatic garbage collection
+deploy	Checkout repository	2026-12-12T02:19:04.6371594Z [command]/usr/bin/git config --local gc.auto 0
+deploy	Checkout repository	2026-12-12T02:19:04.6398312Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:04.6400779Z ##[group]Setting up auth
+deploy	Checkout repository	2026-12-12T02:19:04.6406329Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Checkout repository	2026-12-12T02:19:04.6446765Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Checkout repository	2026-12-12T02:19:04.6825805Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Checkout repository	2026-12-12T02:19:04.6892953Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Checkout repository	2026-12-12T02:19:04.7273021Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Checkout repository	2026-12-12T02:19:04.7301890Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Checkout repository	2026-12-12T02:19:04.7660502Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+deploy	Checkout repository	2026-12-12T02:19:04.7708480Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:04.7710522Z ##[group]Fetching the repository
+deploy	Checkout repository	2026-12-12T02:19:04.7743004Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +6a982862b8def050b88b666690db64a71e182f9c:refs/remotes/origin/main
+deploy	Checkout repository	2026-12-12T02:19:05.0129061Z From https://github.com/rudycamargo12/acs730-coursework
+deploy	Checkout repository	2026-12-12T02:19:05.0131837Z  * [new ref]         6a982862b8def050b88b666690db64a71e182f9c -> origin/main
+deploy	Checkout repository	2026-12-12T02:19:05.0137259Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:05.0139626Z ##[group]Determining the checkout info
+deploy	Checkout repository	2026-12-12T02:19:05.0142126Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:05.0143591Z [command]/usr/bin/git sparse-checkout disable
+deploy	Checkout repository	2026-12-12T02:19:05.0197397Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+deploy	Checkout repository	2026-12-12T02:19:05.0247214Z ##[group]Checking out the ref
+deploy	Checkout repository	2026-12-12T02:19:05.0250939Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+deploy	Checkout repository	2026-12-12T02:19:05.0455933Z Switched to a new branch 'main'
+deploy	Checkout repository	2026-12-12T02:19:05.0464983Z branch 'main' set up to track 'origin/main'.
+deploy	Checkout repository	2026-12-12T02:19:05.0485025Z ##[endgroup]
+deploy	Checkout repository	2026-12-12T02:19:05.0527002Z [command]/usr/bin/git log -1 --format=%H
+deploy	Checkout repository	2026-12-12T02:19:05.0559019Z 6a982862b8def050b88b666690db64a71e182f9c
+deploy	Checkout repository	2026-12-12T02:19:05.0585518Z ##[group]Removing auth
+deploy	Checkout repository	2026-12-12T02:19:05.0592521Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Checkout repository	2026-12-12T02:19:05.0616582Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Checkout repository	2026-12-12T02:19:05.0982328Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Checkout repository	2026-12-12T02:19:05.1000491Z http.https://github.com/.extraheader
+deploy	Checkout repository	2026-12-12T02:19:05.1025826Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+deploy	Checkout repository	2026-12-12T02:19:05.1059969Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Checkout repository	2026-12-12T02:19:05.1396365Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Checkout repository	2026-12-12T02:19:05.1435699Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Checkout repository	2026-12-12T02:19:05.1782173Z ##[endgroup]
+deploy	Configure deployment environment	﻿2026-12-12T02:19:05.2116026Z ##[group]Run echo "KUBECONFIG=$HOME/.kube/lab7-deployer.conf" >> "$GITHUB_ENV"
+deploy	Configure deployment environment	2026-12-12T02:19:05.2119068Z ^[[36;1mecho "KUBECONFIG=$HOME/.kube/lab7-deployer.conf" >> "$GITHUB_ENV"^[[0m
+deploy	Configure deployment environment	2026-12-12T02:19:05.2121863Z ^[[36;1mecho "IMAGE=acs730-lab4:${GITHUB_SHA}" >> "$GITHUB_ENV"^[[0m
+deploy	Configure deployment environment	2026-12-12T02:19:05.2134195Z shell: /usr/bin/bash -e {0}
+deploy	Configure deployment environment	2026-12-12T02:19:05.2135681Z ##[endgroup]
+deploy	Build application image	﻿2026-12-12T02:19:05.2337633Z ##[group]Run docker build -t "$IMAGE" lab4/
+deploy	Build application image	2026-12-12T02:19:05.2339650Z ^[[36;1mdocker build -t "$IMAGE" lab4/^[[0m
+deploy	Build application image	2026-12-12T02:19:05.2344498Z shell: /usr/bin/bash -e {0}
+deploy	Build application image	2026-12-12T02:19:05.2345807Z env:
+deploy	Build application image	2026-12-12T02:19:05.2347100Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Build application image	2026-12-12T02:19:05.2349414Z   IMAGE: acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Build application image	2026-12-12T02:19:05.2352077Z ##[endgroup]
+deploy	Build application image	2026-12-12T02:19:05.6442180Z #0 building with "default" instance using docker driver
+deploy	Build application image	2026-12-12T02:19:05.6443820Z 
+deploy	Build application image	2026-12-12T02:19:05.6445301Z #1 [internal] load build definition from Dockerfile
+deploy	Build application image	2026-12-12T02:19:05.6447563Z #1 transferring dockerfile: 426B done
+deploy	Build application image	2026-12-12T02:19:05.6449450Z #1 DONE 0.0s
+deploy	Build application image	2026-12-12T02:19:05.6450235Z 
+deploy	Build application image	2026-12-12T02:19:05.6452112Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+deploy	Build application image	2026-12-12T02:19:05.6454614Z #2 DONE 0.0s
+deploy	Build application image	2026-12-12T02:19:05.6455440Z 
+deploy	Build application image	2026-12-12T02:19:05.6456453Z #3 [internal] load .dockerignore
+deploy	Build application image	2026-12-12T02:19:05.6458046Z #3 transferring context: 217B done
+deploy	Build application image	2026-12-12T02:19:05.6460489Z #3 DONE 0.0s
+deploy	Build application image	2026-12-12T02:19:05.6461429Z 
+deploy	Build application image	2026-12-12T02:19:05.6462377Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm
+deploy	Build application image	2026-12-12T02:19:05.6464319Z #4 DONE 0.0s
+deploy	Build application image	2026-12-12T02:19:05.6464938Z 
+deploy	Build application image	2026-12-12T02:19:05.6465531Z #5 [internal] load build context
+deploy	Build application image	2026-12-12T02:19:05.6467531Z #5 transferring context: 504B done
+deploy	Build application image	2026-12-12T02:19:05.6469024Z #5 DONE 0.0s
+deploy	Build application image	2026-12-12T02:19:05.6470161Z 
+deploy	Build application image	2026-12-12T02:19:05.6471125Z #6 [3/6] COPY requirements.txt .
+deploy	Build application image	2026-12-12T02:19:05.6473568Z #6 CACHED
+deploy	Build application image	2026-12-12T02:19:05.6474277Z 
+deploy	Build application image	2026-12-12T02:19:05.6475444Z #7 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+deploy	Build application image	2026-12-12T02:19:05.6477087Z #7 CACHED
+deploy	Build application image	2026-12-12T02:19:05.6477675Z 
+deploy	Build application image	2026-12-12T02:19:05.6478451Z #8 [5/6] RUN useradd --create-home appuser
+deploy	Build application image	2026-12-12T02:19:05.6480851Z #8 CACHED
+deploy	Build application image	2026-12-12T02:19:05.6481784Z 
+deploy	Build application image	2026-12-12T02:19:05.6482522Z #9 [2/6] WORKDIR /app
+deploy	Build application image	2026-12-12T02:19:05.6484621Z #9 CACHED
+deploy	Build application image	2026-12-12T02:19:05.6485477Z 
+deploy	Build application image	2026-12-12T02:19:05.6488184Z #10 [6/6] COPY --chown=appuser:appuser app.py .
+deploy	Build application image	2026-12-12T02:19:05.6490867Z #10 CACHED
+deploy	Build application image	2026-12-12T02:19:05.6493085Z 
+deploy	Build application image	2026-12-12T02:19:05.6494097Z #11 exporting to image
+deploy	Build application image	2026-12-12T02:19:05.6496486Z #11 exporting layers done
+deploy	Build application image	2026-12-12T02:19:05.6500450Z #11 writing image sha256:359beffc6ebe7693e2d44cd1fb73ee49189f34a73d1756e9943cc8c2eeca553f done
+deploy	Build application image	2026-12-12T02:19:05.6507178Z #11 naming to docker.io/library/acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Build application image	2026-12-12T02:19:05.6847649Z #11 naming to docker.io/library/acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c done
+deploy	Build application image	2026-12-12T02:19:05.6857438Z #11 DONE 0.0s
+deploy	Load image into kind	﻿2026-12-12T02:19:05.7147721Z ##[group]Run kind load docker-image "$IMAGE" --name acs730-lab7
+deploy	Load image into kind	2026-12-12T02:19:05.7150987Z ^[[36;1mkind load docker-image "$IMAGE" --name acs730-lab7^[[0m
+deploy	Load image into kind	2026-12-12T02:19:05.7157110Z shell: /usr/bin/bash -e {0}
+deploy	Load image into kind	2026-12-12T02:19:05.7158932Z env:
+deploy	Load image into kind	2026-12-12T02:19:05.7160275Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Load image into kind	2026-12-12T02:19:05.7162434Z   IMAGE: acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Load image into kind	2026-12-12T02:19:05.7164248Z ##[endgroup]
+deploy	Load image into kind	2026-12-12T02:19:05.9270978Z Image with ID: sha256:359beffc6ebe7693e2d44cd1fb73ee49189f34a73d1756e9943cc8c2eeca553f already present on the node acs730-lab7-control-plane but is missing the tag docker.io/library/acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c. re-tagging...
+deploy	Update Kubernetes deployment	﻿2026-12-12T02:19:06.0281107Z ##[group]Run if [ "$SIMULATE_FAILURE" = "true" ]; then
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0282958Z ^[[36;1mif [ "$SIMULATE_FAILURE" = "true" ]; then^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0284848Z ^[[36;1m  kubectl set image deployment/lab7-web \^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0286613Z ^[[36;1m    web=acs730-lab4:invalid-test-image -n lab7^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0288159Z ^[[36;1melse^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0289428Z ^[[36;1m  kubectl set image deployment/lab7-web \^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0290984Z ^[[36;1m    web="$IMAGE" -n lab7^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0292239Z ^[[36;1mfi^[[0m
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0296171Z shell: /usr/bin/bash -e {0}
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0297362Z env:
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0298734Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0300861Z   IMAGE: acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0302533Z   SIMULATE_FAILURE: 
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.0303617Z ##[endgroup]
+deploy	Update Kubernetes deployment	2026-12-12T02:19:06.1171168Z deployment.apps/lab7-web image updated
+deploy	Verify deployment rollout	﻿2026-12-12T02:19:06.1319530Z ##[group]Run kubectl rollout status deployment/lab7-web \
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1322274Z ^[[36;1mkubectl rollout status deployment/lab7-web \^[[0m
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1326588Z ^[[36;1m  -n lab7 --timeout=90s^[[0m
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1339192Z shell: /usr/bin/bash -e {0}
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1341103Z env:
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1343452Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1346848Z   IMAGE: acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Verify deployment rollout	2026-12-12T02:19:06.1350006Z ##[endgroup]
+deploy	Verify deployment rollout	2026-12-12T02:19:06.2758011Z Waiting for deployment "lab7-web" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Verify deployment rollout	2026-12-12T02:19:13.2716219Z Waiting for deployment "lab7-web" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Verify deployment rollout	2026-12-12T02:19:13.3655145Z Waiting for deployment "lab7-web" rollout to finish: 1 out of 2 new replicas have been updated...
+deploy	Verify deployment rollout	2026-12-12T02:19:13.3797890Z Waiting for deployment "lab7-web" rollout to finish: 1 old replicas are pending termination...
+deploy	Verify deployment rollout	2026-12-12T02:19:20.3569792Z Waiting for deployment "lab7-web" rollout to finish: 1 old replicas are pending termination...
+deploy	Verify deployment rollout	2026-12-12T02:19:20.4194280Z deployment "lab7-web" successfully rolled out
+deploy	Verify application health	﻿2026-12-12T02:19:20.4309669Z ##[group]Run kubectl get deployment,pods -n lab7
+deploy	Verify application health	2026-12-12T02:19:20.4310617Z ^[[36;1mkubectl get deployment,pods -n lab7^[[0m
+deploy	Verify application health	2026-12-12T02:19:20.4311429Z ^[[36;1mcurl -fsS http://127.0.0.1:30080/^[[0m
+deploy	Verify application health	2026-12-12T02:19:20.4312134Z ^[[36;1mcurl -fsS http://127.0.0.1:30080/healthz^[[0m
+deploy	Verify application health	2026-12-12T02:19:20.4316370Z shell: /usr/bin/bash -e {0}
+deploy	Verify application health	2026-12-12T02:19:20.4316930Z env:
+deploy	Verify application health	2026-12-12T02:19:20.4317487Z   KUBECONFIG: /home/ec2-user/.kube/lab7-deployer.conf
+deploy	Verify application health	2026-12-12T02:19:20.4318296Z   IMAGE: acs730-lab4:6a982862b8def050b88b666690db64a71e182f9c
+deploy	Verify application health	2026-12-12T02:19:20.4318984Z ##[endgroup]
+deploy	Verify application health	2026-12-12T02:19:20.5354715Z NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deploy	Verify application health	2026-12-12T02:19:20.5374992Z deployment.apps/lab7-web   2/2     2            2           19m
+deploy	Verify application health	2026-12-12T02:19:20.5384228Z 
+deploy	Verify application health	2026-12-12T02:19:20.5385411Z NAME                            READY   STATUS        RESTARTS   AGE
+deploy	Verify application health	2026-12-12T02:19:20.5387055Z pod/lab7-web-5d76f9f4b7-fwwlz   1/1     Running       0          14s
+deploy	Verify application health	2026-12-12T02:19:20.5389139Z pod/lab7-web-5d76f9f4b7-ppp9f   1/1     Running       0          7s
+deploy	Verify application health	2026-12-12T02:19:20.5390832Z pod/lab7-web-7b5965474b-nbffg   1/1     Terminating   0          19m
+deploy	Verify application health	2026-12-12T02:19:20.5498932Z ACS730 Lab 4 -- version week9
+deploy	Verify application health	2026-12-12T02:19:20.5570581Z {"status":"ok","version":"week9"}
+deploy	Post Checkout repository	﻿2026-12-12T02:19:20.5755002Z Post job cleanup.
+deploy	Post Checkout repository	2026-12-12T02:19:20.7124352Z [command]/usr/bin/git version
+deploy	Post Checkout repository	2026-12-12T02:19:20.7182314Z git version 2.50.1
+deploy	Post Checkout repository	2026-12-12T02:19:20.7281903Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/a8b66ffb-3d94-4867-90c1-fc0e032e1cb9/.gitconfig'
+deploy	Post Checkout repository	2026-12-12T02:19:20.7338650Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/a8b66ffb-3d94-4867-90c1-fc0e032e1cb9' before making global git config changes
+deploy	Post Checkout repository	2026-12-12T02:19:20.7368461Z Adding repository directory to the temporary git global config as a safe directory
+deploy	Post Checkout repository	2026-12-12T02:19:20.7381343Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+deploy	Post Checkout repository	2026-12-12T02:19:20.7568186Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+deploy	Post Checkout repository	2026-12-12T02:19:20.7571617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+deploy	Post Checkout repository	2026-12-12T02:19:20.8233279Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+deploy	Post Checkout repository	2026-12-12T02:19:20.8397502Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+deploy	Post Checkout repository	2026-12-12T02:19:20.8754054Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+deploy	Post Checkout repository	2026-12-12T02:19:20.8758963Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+deploy	Complete job	﻿2026-12-12T02:19:20.9774630Z Cleaning up orphan processes
