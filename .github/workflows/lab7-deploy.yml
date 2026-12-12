@@ -1,0 +1,76 @@
+name: Lab 7 - Kubernetes Deployment
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'lab7/k8s/**'
+      - 'lab4/**'
+      - '.github/workflows/lab7-deploy.yml'
+
+  workflow_dispatch:
+    inputs:
+      simulate_failure:
+        description: 'Deploy an invalid image to test rollout failure'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lab7-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: [self-hosted, linux, x64, lab7]
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure deployment environment
+        run: |
+          echo "KUBECONFIG=$HOME/.kube/lab7-deployer.conf" >> "$GITHUB_ENV"
+          echo "IMAGE=acs730-lab4:${GITHUB_SHA}" >> "$GITHUB_ENV"
+
+      - name: Build application image
+        run: docker build -t "$IMAGE" lab4/
+
+      - name: Load image into kind
+        run: kind load docker-image "$IMAGE" --name acs730-lab7
+
+      - name: Update Kubernetes deployment
+        env:
+          SIMULATE_FAILURE: ${{ inputs.simulate_failure }}
+        run: |
+          if [ "$SIMULATE_FAILURE" = "true" ]; then
+            kubectl set image deployment/lab7-web \
+              web=acs730-lab4:invalid-test-image -n lab7
+          else
+            kubectl set image deployment/lab7-web \
+              web="$IMAGE" -n lab7
+          fi
+
+      - name: Verify deployment rollout
+        run: |
+          kubectl rollout status deployment/lab7-web \
+            -n lab7 --timeout=90s
+
+      - name: Verify application health
+        run: |
+          kubectl get deployment,pods -n lab7
+          curl -fsS http://127.0.0.1:30080/
+          curl -fsS http://127.0.0.1:30080/healthz
+
+      - name: Deployment diagnostics
+        if: failure()
+        run: |
+          kubectl get deployment,pods -n lab7 -o wide
+          kubectl describe deployment lab7-web -n lab7

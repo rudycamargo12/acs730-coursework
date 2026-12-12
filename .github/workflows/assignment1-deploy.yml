@@ -5,13 +5,13 @@ on:
     paths:
       - 'assignment1/**'
       - 'assignment2/**'
+      - 'lab7/**'
       - '.github/workflows/assignment1-deploy.yml'
   push:
     branches:
       - main
     paths:
       - 'assignment1/terraform/**'
-      - '.github/workflows/assignment1-deploy.yml'
 
 permissions:
   contents: read

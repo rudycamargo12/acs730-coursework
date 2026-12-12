@@ -1,0 +1,2 @@
+NAME                        STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                    CONTAINER-RUNTIME
+acs730-lab7-control-plane   Ready    control-plane   118s   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.48-107.148.amzn2023.x86_64   containerd://2.0.3
