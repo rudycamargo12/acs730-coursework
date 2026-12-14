@@ -1,0 +1,16 @@
+LAB 8 - ACTUAL IAM ACCESS DENIAL
+Date: 2026-12-14
+Identity: LabRole
+Operation: iam:GetPolicy
+Target: VocLabPolicy2
+
+AWS API RESPONSE
+
+An error occurred (AccessDenied) when calling the GetPolicy operation: User: arn:aws:sts::<ACCOUNT_ID>:assumed-role/LabRole/<INSTANCE_ID> is not authorized to perform: iam:GetPolicy on resource: policy arn:aws:iam::<ACCOUNT_ID>:policy/c231109a5813533l16925588t1w<ACCOUNT_ID>-VocLabPolicy2-aW0MT0RONx6T with an explicit deny in an identity-based policy: arn:aws:iam::<ACCOUNT_ID>:policy/c231109a5813533l16925588t1w<ACCOUNT_ID>-VocLabPolicy2-aW0MT0RONx6T.
+
+AWS CLI exit code: 254
+
+LIMITATIONS
+This denial applies to iam:GetPolicy.
+The iam:CreatePolicy operation previously succeeded.
+No IAM permissions or AWS resources were modified.
