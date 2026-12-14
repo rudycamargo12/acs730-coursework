@@ -6,6 +6,7 @@ on:
       - 'assignment1/**'
       - 'assignment2/**'
       - 'lab7/**'
+      - 'lab8/**'
       - '.github/workflows/assignment1-deploy.yml'
   push:
     branches:

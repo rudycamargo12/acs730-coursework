@@ -1,0 +1,172 @@
+name: Lab 8 - Infrastructure Security Policy
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tfsec:
+    name: tfsec (HIGH and above)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install tfsec
+        run: |
+          curl -fL \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 \
+            -o /tmp/tfsec
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: tfsec scan (lab8)
+        run: tfsec lab8 --minimum-severity HIGH --no-color
+
+      - name: Scan Git history for sensitive files
+        shell: bash
+        run: |
+          git log --all --name-only --format= | sort -u > /tmp/history-files.txt
+
+          python3 - <<'PY'
+          import re
+          import sys
+          import subprocess
+
+          pattern = re.compile(
+              r'(^|/)(\.env($|\.)|credentials$|id_rsa$|id_ed25519$)'
+              r'|\.(pem|key|p12|pfx|tfstate)(\.|$)',
+              re.IGNORECASE
+          )
+
+          known_state = "midterm-practice/terraform/terraform.tfstate"
+
+          with open("/tmp/history-files.txt") as file:
+              findings = [
+                  path.strip() for path in file
+                  if pattern.search(path.strip())
+              ]
+
+          unexpected = []
+
+          for path in findings:
+              if path == known_state:
+                  print("Known historical state:", path)
+              else:
+                  print("Unexpected sensitive file:", path)
+                  unexpected.append(path)
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files"], text=True
+          ).splitlines()
+
+          for path in tracked:
+              if pattern.search(path):
+                  print("Sensitive file currently tracked:", path)
+                  unexpected.append(path)
+
+          if unexpected:
+              sys.exit(1)
+
+          print("Historical filename scan passed.")
+          PY
+
+      - name: Scan Git history for credential patterns
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import re
+          import sys
+
+          pattern = re.compile(
+              r'AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}'
+              r'|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----'
+          )
+
+          history = subprocess.check_output(
+              ["git", "log", "--all", "-p", "--format=",
+               "--no-ext-diff", "--no-textconv"],
+              text=True,
+              errors="replace"
+          )
+
+          known_example = "AKIAIOSFODNN7EXAMPLE"
+
+          findings = set(pattern.findall(history))
+          unexpected = findings - {known_example}
+
+          print("Known AWS example detected:",
+                known_example in findings)
+          print("Unexpected credential patterns:", len(unexpected))
+
+          if unexpected:
+              print("Potential secrets detected. Review required.")
+              sys.exit(1)
+
+          print("Historical credential scan passed.")
+          PY
+
+  iam-permission-test:
+    name: IAM permission comparison
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Verify CI identity
+        run: aws sts get-caller-identity
+
+      - name: Test IAM policy creation
+        shell: bash
+        run: |
+          POLICY_NAME="lab8-ci-test-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          if aws iam create-policy \
+            --policy-name "$POLICY_NAME" \
+            --policy-document file://lab8/policies/lab8-deploy-policy.json \
+            > /tmp/iam-result.txt 2>&1; then
+
+            cat /tmp/iam-result.txt
+
+            POLICY_ARN=$(python3 -c 'import json; print(json.load(open("/tmp/iam-result.txt"))["Policy"]["Arn"])')
+
+            echo "IAM policy creation succeeded."
+            echo "Removing temporary test policy."
+
+            aws iam delete-policy --policy-arn "$POLICY_ARN"
+
+          else
+            cat /tmp/iam-result.txt
+
+            if grep -q 'AccessDenied' /tmp/iam-result.txt; then
+              echo "Expected IAM permission restriction confirmed."
+            else
+              echo "Unexpected AWS error."
+              exit 1
+            fi
+          fi

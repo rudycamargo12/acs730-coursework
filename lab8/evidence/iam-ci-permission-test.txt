@@ -1,0 +1,447 @@
+tfsec (HIGH and above)	Set up job	﻿2026-12-14T04:53:28.1226910Z Current runner version: '2.338.2'
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1252410Z ##[group]Runner Image Provisioner
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1253171Z Hosted Compute Agent
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1253978Z Version: 20261111.635
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1254551Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1255134Z Build Date: 2026-11-11T01:49:01Z
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1255770Z Worker ID: {5ae0e080-3aaf-4d59-999e-6e2298a10b99}
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1256347Z Region: westus2
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1256855Z Cloud: Azure
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1257315Z ##[endgroup]
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1258514Z ##[group]Operating System
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1259094Z Ubuntu
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1259530Z 26.04.1
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1259966Z LTS
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1260475Z ##[endgroup]
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1260929Z ##[group]Runner Image
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1261457Z Image: ubuntu-26.04
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1262031Z Version: 20261129.15.1
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1262905Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1264644Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1265456Z ##[endgroup]
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1266351Z ##[group]GITHUB_TOKEN Permissions
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1268066Z Contents: read
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1268560Z Metadata: read
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1269002Z ##[endgroup]
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1270842Z Secret source: Actions
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1272020Z Cache mode: write
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1272653Z Prepare workflow directory
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1552138Z Prepare all required actions
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.1631867Z Getting action download info
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.5690812Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+tfsec (HIGH and above)	Set up job	2026-12-14T04:53:28.7235777Z Complete job name: tfsec (HIGH and above)
+tfsec (HIGH and above)	Checkout repository	﻿2026-12-14T04:53:28.8082262Z ##[group]Run actions/checkout@v4
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8083080Z with:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8083611Z   fetch-depth: 0
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8084026Z   persist-credentials: false
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8084643Z   repository: rudycamargo12/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8087911Z   token: ***
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8088295Z   ssh-strict: true
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8088685Z   ssh-user: git
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8089058Z   clean: true
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8089456Z   sparse-checkout-cone-mode: true
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8089920Z   fetch-tags: false
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8090312Z   show-progress: true
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8090724Z   lfs: false
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8091106Z   submodules: false
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8091501Z   set-safe-directory: true
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8091945Z   allow-unsafe-pr-checkout: false
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:28.8092622Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0246018Z Syncing repository: rudycamargo12/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0248348Z ##[group]Getting Git version info
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0249368Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0250946Z [command]/usr/bin/git version
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0251627Z git version 2.56.1
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0255304Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0281991Z Temporarily overriding HOME='/home/runner/work/_temp/778e8ef1-6bb5-4554-998a-e9bc9aea18d5' before making global git config changes
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0284705Z Adding repository directory to the temporary git global config as a safe directory
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0288097Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0344931Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0348177Z ##[group]Initializing the repository
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0352725Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0466615Z hint: Using 'master' as the name for the initial branch. This default branch name
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0474706Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0490970Z hint: to use in all of your new repositories, which will suppress this warning,
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0492481Z hint: call:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0493241Z hint:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0494169Z hint: 	git config --global init.defaultBranch <name>
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0494941Z hint:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0495583Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0496620Z hint: 'development'. The just-created branch can be renamed via this command:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0497462Z hint:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0498198Z hint: 	git branch -m <name>
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0498928Z hint:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0499853Z hint: Disable this message with "git config set advice.defaultBranchName false"
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0501488Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0504373Z [command]/usr/bin/git remote add origin https://github.com/rudycamargo12/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0539952Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0540770Z ##[group]Disabling automatic garbage collection
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0543743Z [command]/usr/bin/git config --local gc.auto 0
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0585465Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0586193Z ##[group]Setting up auth
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0592402Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.0631224Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1045587Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1083614Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1328356Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1360734Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1603300Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1639013Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1640121Z ##[group]Fetching the repository
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.1647229Z [command]/usr/bin/git -c protocol.version=2 fetch --prune --no-recurse-submodules origin +refs/heads/*:refs/remotes/origin/* +refs/tags/*:refs/tags/*
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6154677Z From https://github.com/rudycamargo12/acs730-coursework
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6156158Z  * [new branch]      add-readme             -> origin/add-readme
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6157426Z  * [new branch]      assignment1-multienv   -> origin/assignment1-multienv
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6158678Z  * [new branch]      assignment2            -> origin/assignment2
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6159946Z  * [new branch]      lab3-change-greeting   -> origin/lab3-change-greeting
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6161201Z  * [new branch]      lab4                   -> origin/lab4
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6162418Z  * [new branch]      lab4-final-fixes       -> origin/lab4-final-fixes
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6164070Z  * [new branch]      lab4-readme-evidence-update -> origin/lab4-readme-evidence-update
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6165636Z  * [new branch]      lab4-w5f-blocked-merge -> origin/lab4-w5f-blocked-merge
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6167013Z  * [new branch]      lab5-week6             -> origin/lab5-week6
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6168312Z  * [new branch]      lab6-week8             -> origin/lab6-week8
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6169738Z  * [new branch]      lab7-final-evidence    -> origin/lab7-final-evidence
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6170981Z  * [new branch]      lab7-kubernetes        -> origin/lab7-kubernetes
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6172182Z  * [new branch]      lab8-security-gate     -> origin/lab8-security-gate
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6173327Z  * [new branch]      main                   -> origin/main
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6176141Z [command]/usr/bin/git branch --list --remote origin/lab8-security-gate
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6195387Z   origin/lab8-security-gate
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6204712Z [command]/usr/bin/git rev-parse refs/remotes/origin/lab8-security-gate
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6226041Z b777e19fc4ade08080faa34f181bb2cdeee9da70
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6230307Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6231332Z ##[group]Determining the checkout info
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6232590Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.6235386Z [command]/usr/bin/git sparse-checkout disable
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.7564917Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.8224045Z ##[group]Checking out the ref
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.8227315Z [command]/usr/bin/git checkout --progress --force -B lab8-security-gate refs/remotes/origin/lab8-security-gate
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.8948330Z Switched to a new branch 'lab8-security-gate'
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.8954931Z branch 'lab8-security-gate' set up to track 'origin/lab8-security-gate'.
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.8961270Z ##[endgroup]
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9024710Z [command]/usr/bin/git log -1 --format=%H
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9031167Z b777e19fc4ade08080faa34f181bb2cdeee9da70
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9041085Z ##[group]Removing auth
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9045733Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9074981Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9332939Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9354474Z http.https://github.com/.extraheader
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9360601Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9392314Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9627963Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9656512Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tfsec (HIGH and above)	Checkout repository	2026-12-14T04:53:29.9885028Z ##[endgroup]
+tfsec (HIGH and above)	Install tfsec	﻿2026-12-14T04:53:30.0102520Z ##[group]Run curl -fL \
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0103639Z ^[[36;1mcurl -fL \^[[0m
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0105111Z ^[[36;1m  https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 \^[[0m
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0106789Z ^[[36;1m  -o /tmp/tfsec^[[0m
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0107874Z ^[[36;1msudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec^[[0m
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0109355Z ^[[36;1mtfsec --version^[[0m
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0142980Z shell: /usr/bin/bash -e {0}
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0144047Z ##[endgroup]
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0293289Z   % Total    % Received % Xferd  Average Speed  Time    Time    Time   Current
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0295537Z                                  Dload  Upload  Total   Spent   Left   Speed
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.0296751Z 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.1535668Z   0      0   0      0   0      0      0      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.1537624Z   0      0   0      0   0      0      0      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.1539156Z   0      0   0      0   0      0      0      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.1540276Z 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.6594617Z   0      0   0      0   0      0      0      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.6598524Z 100 47.42M 100 47.42M   0      0 75.22M      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.6600795Z 100 47.42M 100 47.42M   0      0 75.21M      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.6603035Z 100 47.42M 100 47.42M   0      0 75.21M      0                              0
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9668947Z 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9669910Z ======================================================
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9671696Z tfsec is joining the Trivy family
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9672319Z 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9672711Z tfsec will continue to remain available 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9674034Z for the time being, although our engineering 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9675221Z attention will be directed at Trivy going forward.
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9676007Z 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9676347Z You can read more here: 
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9677547Z https://github.com/aquasecurity/tfsec/discussions/1994
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9678773Z ======================================================
+tfsec (HIGH and above)	Install tfsec	2026-12-14T04:53:30.9679778Z v1.28.14
+tfsec (HIGH and above)	tfsec scan (lab8)	﻿2026-12-14T04:53:30.9775997Z ##[group]Run tfsec lab8 --minimum-severity HIGH --no-color
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:30.9777392Z ^[[36;1mtfsec lab8 --minimum-severity HIGH --no-color^[[0m
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:30.9810863Z shell: /usr/bin/bash -e {0}
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:30.9811752Z ##[endgroup]
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2913019Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2914756Z ======================================================
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2916649Z tfsec is joining the Trivy family
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2917586Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2918303Z tfsec will continue to remain available 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2920039Z for the time being, although our engineering 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2921966Z attention will be directed at Trivy going forward.
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2923124Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2923984Z You can read more here: 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2925611Z https://github.com/aquasecurity/tfsec/discussions/1994
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.2927507Z ======================================================
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5454618Z   timings
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5457831Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5460120Z   disk i/o             26.83µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5461818Z   parsing              304.15µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5463486Z   adaptation           80.429µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5465065Z   checks               7.490633ms
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5466617Z   total                7.902042ms
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5467650Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5468226Z   counts
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5469143Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5470472Z   modules downloaded   0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5471630Z   modules processed    1
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5472786Z   blocks processed     4
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5474054Z   files read           1
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5474767Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5475174Z   results
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5476051Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5477028Z   passed               2
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5477849Z   ignored              5
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5478645Z   critical             0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5479438Z   high                 0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5480263Z   medium               0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5481051Z   low                  0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5481551Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5481559Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5481899Z No problems detected!
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:53:31.5482374Z 
+tfsec (HIGH and above)	Scan Git history for sensitive files	﻿2026-12-14T04:53:31.5624854Z ##[group]Run git log --all --name-only --format= | sort -u > /tmp/history-files.txt
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5626682Z ^[[36;1mgit log --all --name-only --format= | sort -u > /tmp/history-files.txt^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5627937Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5628608Z ^[[36;1mpython3 - <<'PY'^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5629396Z ^[[36;1mimport re^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5630152Z ^[[36;1mimport sys^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5630898Z ^[[36;1mimport subprocess^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5631684Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5632360Z ^[[36;1mpattern = re.compile(^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5633357Z ^[[36;1m    r'(^|/)(\.env($|\.)|credentials$|id_rsa$|id_ed25519$)'^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5634738Z ^[[36;1m    r'|\.(pem|key|p12|pfx|tfstate)(\.|$)',^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5635731Z ^[[36;1m    re.IGNORECASE^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5636513Z ^[[36;1m)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5637172Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5638125Z ^[[36;1mknown_state = "midterm-practice/terraform/terraform.tfstate"^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5639298Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5640119Z ^[[36;1mwith open("/tmp/history-files.txt") as file:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5641309Z ^[[36;1m    findings = [^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5642162Z ^[[36;1m        path.strip() for path in file^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5643197Z ^[[36;1m        if pattern.search(path.strip())^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5644285Z ^[[36;1m    ]^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5644961Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5645621Z ^[[36;1munexpected = []^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5646377Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5647042Z ^[[36;1mfor path in findings:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5647892Z ^[[36;1m    if path == known_state:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5648888Z ^[[36;1m        print("Known historical state:", path)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5649891Z ^[[36;1m    else:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5650751Z ^[[36;1m        print("Unexpected sensitive file:", path)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5651839Z ^[[36;1m        unexpected.append(path)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5652727Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5653559Z ^[[36;1mtracked = subprocess.check_output(^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5654564Z ^[[36;1m    ["git", "ls-files"], text=True^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5655498Z ^[[36;1m).splitlines()^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5656241Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5656934Z ^[[36;1mfor path in tracked:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5657825Z ^[[36;1m    if pattern.search(path):^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5658930Z ^[[36;1m        print("Sensitive file currently tracked:", path)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5660100Z ^[[36;1m        unexpected.append(path)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5661030Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5661718Z ^[[36;1mif unexpected:^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5662528Z ^[[36;1m    sys.exit(1)^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5663305Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5664292Z ^[[36;1mprint("Historical filename scan passed.")^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5665297Z ^[[36;1mPY^[[0m
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5700770Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5701925Z ##[endgroup]
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5996780Z Known historical state: midterm-practice/terraform/terraform.tfstate
+tfsec (HIGH and above)	Scan Git history for sensitive files	2026-12-14T04:53:31.5998827Z Historical filename scan passed.
+tfsec (HIGH and above)	Scan Git history for credential patterns	﻿2026-12-14T04:53:31.6096241Z ##[group]Run python3 - <<'PY'
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6097226Z ^[[36;1mpython3 - <<'PY'^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6098063Z ^[[36;1mimport subprocess^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6099164Z ^[[36;1mimport re^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6100145Z ^[[36;1mimport sys^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6101011Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6101888Z ^[[36;1mpattern = re.compile(^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6103254Z ^[[36;1m    r'AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}'^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6105017Z ^[[36;1m    r'|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----'^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6106500Z ^[[36;1m)^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6107459Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6108540Z ^[[36;1mhistory = subprocess.check_output(^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6110121Z ^[[36;1m    ["git", "log", "--all", "-p", "--format=",^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6111419Z ^[[36;1m     "--no-ext-diff", "--no-textconv"],^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6112402Z ^[[36;1m    text=True,^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6113201Z ^[[36;1m    errors="replace"^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6114216Z ^[[36;1m)^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6114943Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6115720Z ^[[36;1mknown_example = "AKIAIOSFODNN7EXAMPLE"^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6116711Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6117497Z ^[[36;1mfindings = set(pattern.findall(history))^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6118623Z ^[[36;1munexpected = findings - {known_example}^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6119595Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6120351Z ^[[36;1mprint("Known AWS example detected:",^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6121373Z ^[[36;1m      known_example in findings)^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6122564Z ^[[36;1mprint("Unexpected credential patterns:", len(unexpected))^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6123878Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6124561Z ^[[36;1mif unexpected:^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6125566Z ^[[36;1m    print("Potential secrets detected. Review required.")^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6126713Z ^[[36;1m    sys.exit(1)^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6127487Z ^[[36;1m^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6128291Z ^[[36;1mprint("Historical credential scan passed.")^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6129520Z ^[[36;1mPY^[[0m
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6162619Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6163909Z ##[endgroup]
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6651829Z Known AWS example detected: True
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6652964Z Unexpected credential patterns: 0
+tfsec (HIGH and above)	Scan Git history for credential patterns	2026-12-14T04:53:31.6654111Z Historical credential scan passed.
+tfsec (HIGH and above)	Post Checkout repository	﻿2026-12-14T04:53:31.6887295Z Post job cleanup.
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7624992Z [command]/usr/bin/git version
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7665028Z git version 2.56.1
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7695903Z Temporarily overriding HOME='/home/runner/work/_temp/fc23d3e9-6a49-4f1c-91a1-9e115c9c7bcf' before making global git config changes
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7699775Z Adding repository directory to the temporary git global config as a safe directory
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7703030Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7744866Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.7769993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.8046719Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.8078690Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.8341066Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+tfsec (HIGH and above)	Post Checkout repository	2026-12-14T04:53:31.8405130Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+tfsec (HIGH and above)	Complete job	﻿2026-12-14T04:53:31.8850027Z Cleaning up orphan processes
+tfsec (HIGH and above)	Complete job	2026-12-14T04:53:31.9321566Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
+IAM permission comparison	Set up job	﻿2026-12-14T04:53:28.3759664Z Current runner version: '2.338.2'
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3779070Z ##[group]Runner Image Provisioner
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3779931Z Hosted Compute Agent
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3780417Z Version: 20261111.635
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3780913Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3781704Z Build Date: 2026-11-11T01:49:01Z
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3782258Z Worker ID: {f24bc9ba-d604-4b31-ac0e-65ee4d500190}
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3782799Z Region: us-west-2
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3783252Z Cloud: AWS
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3783681Z ##[endgroup]
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3784712Z ##[group]Operating System
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3785214Z Ubuntu
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3785622Z 26.04.1
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3785996Z LTS
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3786404Z ##[endgroup]
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3786846Z ##[group]Runner Image
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3787293Z Image: ubuntu-26.04
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3787735Z Version: 20261129.15.1
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3788546Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261129.15/images/ubuntu/Ubuntu2604-Readme.md
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3789810Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261129.15
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3790533Z ##[endgroup]
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3791350Z ##[group]GITHUB_TOKEN Permissions
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3793175Z Contents: read
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3793591Z Metadata: read
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3794243Z ##[endgroup]
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3795853Z Secret source: Actions
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3796523Z Cache mode: write
+IAM permission comparison	Set up job	2026-12-14T04:53:28.3797061Z Prepare workflow directory
+IAM permission comparison	Set up job	2026-12-14T04:53:28.4024363Z Prepare all required actions
+IAM permission comparison	Set up job	2026-12-14T04:53:28.4075124Z Getting action download info
+IAM permission comparison	Set up job	2026-12-14T04:53:28.8041297Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+IAM permission comparison	Set up job	2026-12-14T04:53:29.7281279Z Download action repository 'aws-actions/configure-aws-credentials@v4' (SHA:7474bc4690e29a8392af63c5b98e7449536d5c3a)
+IAM permission comparison	Set up job	2026-12-14T04:53:30.2019167Z Complete job name: IAM permission comparison
+IAM permission comparison	Checkout repository	﻿2026-12-14T04:53:30.2748022Z ##[group]Run actions/checkout@v4
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2749245Z with:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2750104Z   persist-credentials: false
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2751113Z   repository: rudycamargo12/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2757739Z   token: ***
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2758533Z   ssh-strict: true
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2759377Z   ssh-user: git
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2760166Z   clean: true
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2760986Z   sparse-checkout-cone-mode: true
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2762186Z   fetch-depth: 1
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2763050Z   fetch-tags: false
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2763871Z   show-progress: true
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2764710Z   lfs: false
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2765484Z   submodules: false
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2766339Z   set-safe-directory: true
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2767287Z   allow-unsafe-pr-checkout: false
+IAM permission comparison	Checkout repository	2026-12-14T04:53:30.2768501Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8406859Z Syncing repository: rudycamargo12/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8408879Z ##[group]Getting Git version info
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8409525Z Working directory is '/home/runner/work/acs730-coursework/acs730-coursework'
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8410824Z [command]/usr/bin/git version
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8411289Z git version 2.56.1
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8424383Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8435371Z Temporarily overriding HOME='/home/runner/work/_temp/27dd41b8-7057-4100-bfb3-2d1dc1646e19' before making global git config changes
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8436591Z Adding repository directory to the temporary git global config as a safe directory
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8439031Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8837006Z Deleting the contents of '/home/runner/work/acs730-coursework/acs730-coursework'
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8838003Z ##[group]Initializing the repository
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.8838451Z [command]/usr/bin/git init /home/runner/work/acs730-coursework/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9014944Z hint: Using 'master' as the name for the initial branch. This default branch name
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9016330Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9017186Z hint: to use in all of your new repositories, which will suppress this warning,
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9017760Z hint: call:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9018097Z hint:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9018687Z hint: 	git config --global init.defaultBranch <name>
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9019236Z hint:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9019706Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9020410Z hint: 'development'. The just-created branch can be renamed via this command:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9020981Z hint:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9021339Z hint: 	git branch -m <name>
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9021920Z hint:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9022466Z hint: Disable this message with "git config set advice.defaultBranchName false"
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9040029Z Initialized empty Git repository in /home/runner/work/acs730-coursework/acs730-coursework/.git/
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9047433Z [command]/usr/bin/git remote add origin https://github.com/rudycamargo12/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9125475Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9126298Z ##[group]Disabling automatic garbage collection
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9126913Z [command]/usr/bin/git config --local gc.auto 0
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9149480Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9150146Z ##[group]Setting up auth
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9154887Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+IAM permission comparison	Checkout repository	2026-12-14T04:53:33.9187542Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.0817296Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.0842178Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1018526Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1043069Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1212246Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1236396Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1237188Z ##[group]Fetching the repository
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.1243298Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +b777e19fc4ade08080faa34f181bb2cdeee9da70:refs/remotes/origin/lab8-security-gate
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7214596Z From https://github.com/rudycamargo12/acs730-coursework
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7215873Z  * [new ref]         b777e19fc4ade08080faa34f181bb2cdeee9da70 -> origin/lab8-security-gate
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7218455Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7231388Z ##[group]Determining the checkout info
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7232788Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7244287Z [command]/usr/bin/git sparse-checkout disable
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7302764Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7317018Z ##[group]Checking out the ref
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7319825Z [command]/usr/bin/git checkout --progress --force -B lab8-security-gate refs/remotes/origin/lab8-security-gate
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7579699Z Switched to a new branch 'lab8-security-gate'
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7587430Z branch 'lab8-security-gate' set up to track 'origin/lab8-security-gate'.
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7592670Z ##[endgroup]
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7632674Z [command]/usr/bin/git log -1 --format=%H
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7648395Z b777e19fc4ade08080faa34f181bb2cdeee9da70
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7655794Z ##[group]Removing auth
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7658553Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7678163Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7858171Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7873210Z http.https://github.com/.extraheader
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7878160Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.7898629Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.8064914Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.8083578Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+IAM permission comparison	Checkout repository	2026-12-14T04:53:34.8247216Z ##[endgroup]
+IAM permission comparison	Configure AWS credentials	﻿2026-12-14T04:53:34.8443434Z ##[group]Run aws-actions/configure-aws-credentials@v4
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8443763Z with:
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8444226Z   aws-access-key-id: ***
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8444571Z   aws-secret-access-key: ***
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8447431Z   aws-session-token: ***
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8447686Z   aws-region: us-east-1
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8447937Z   audience: sts.amazonaws.com
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8448263Z   output-env-credentials: true
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:34.8448515Z ##[endgroup]
+IAM permission comparison	Configure AWS credentials	2026-12-14T04:53:35.4009133Z ##[error]The security token included in the request is invalid
+IAM permission comparison	Post Configure AWS credentials	﻿2026-12-14T04:53:35.4165255Z Post job cleanup.
+IAM permission comparison	Post Checkout repository	﻿2026-12-14T04:53:35.5016933Z Post job cleanup.
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5681973Z [command]/usr/bin/git version
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5718398Z git version 2.56.1
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5748401Z Temporarily overriding HOME='/home/runner/work/_temp/6f992614-bb3b-4501-ab48-9d061350d8a3' before making global git config changes
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5749346Z Adding repository directory to the temporary git global config as a safe directory
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5753365Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/acs730-coursework/acs730-coursework
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5785290Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5809848Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.5995557Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.6017327Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.6200116Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+IAM permission comparison	Post Checkout repository	2026-12-14T04:53:35.6222909Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+IAM permission comparison	Complete job	﻿2026-12-14T04:53:35.6523404Z Cleaning up orphan processes
+IAM permission comparison	Complete job	2026-12-14T04:53:35.6767214Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, aws-actions/configure-aws-credentials@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

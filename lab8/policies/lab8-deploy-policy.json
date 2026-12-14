@@ -1,0 +1,106 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "ReadRequiredEC2Metadata",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:DescribeVpcs",
+        "ec2:DescribeSecurityGroups",
+        "ec2:DescribeSecurityGroupRules",
+        "ec2:DescribeVolumes",
+        "ec2:DescribeAvailabilityZones",
+        "ec2:DescribeTags"
+      ],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestedRegion": "us-east-1"
+        }
+      }
+    },
+    {
+      "Sid": "AllowSecurityGroupCreationInDefaultVpc",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:vpc/vpc-09f164c3e166e37e7"
+    },
+    {
+      "Sid": "CreateTaggedSecurityGroup",
+      "Effect": "Allow",
+      "Action": "ec2:CreateSecurityGroup",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Name": "lab8-security-group"
+        }
+      }
+    },
+    {
+      "Sid": "ManageLab8SecurityGroup",
+      "Effect": "Allow",
+      "Action": [
+        "ec2:AuthorizeSecurityGroupIngress",
+        "ec2:AuthorizeSecurityGroupEgress",
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:RevokeSecurityGroupEgress",
+        "ec2:DeleteSecurityGroup"
+      ],
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Name": "lab8-security-group"
+        }
+      }
+    },
+    {
+      "Sid": "CreateEncryptedLab8Volume",
+      "Effect": "Allow",
+      "Action": "ec2:CreateVolume",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "aws:RequestTag/Name": "lab8-volume"
+        },
+        "Bool": {
+          "ec2:Encrypted": "true"
+        }
+      }
+    },
+    {
+      "Sid": "DeleteLab8Volume",
+      "Effect": "Allow",
+      "Action": "ec2:DeleteVolume",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:ResourceTag/Name": "lab8-volume"
+        }
+      }
+    },
+    {
+      "Sid": "TagSecurityGroupDuringCreation",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:security-group/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "CreateSecurityGroup",
+          "aws:RequestTag/Name": "lab8-security-group"
+        }
+      }
+    },
+    {
+      "Sid": "TagVolumeDuringCreation",
+      "Effect": "Allow",
+      "Action": "ec2:CreateTags",
+      "Resource": "arn:aws:ec2:us-east-1:095587169727:volume/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:CreateAction": "CreateVolume",
+          "aws:RequestTag/Name": "lab8-volume"
+        }
+      }
+    }
+  ]
+}
