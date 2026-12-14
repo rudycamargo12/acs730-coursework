@@ -1,0 +1,104 @@
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available 
+for the time being, although our engineering 
+attention will be directed at Trivy going forward.
+
+You can read more here: 
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+
+Result #1 CRITICAL Security group rule allows ingress from public internet. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  main.tf:25
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   16    resource "aws_security_group" "lab8" {
+   ..  
+   25  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   39    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-ingress-sgr
+      Impact Your port exposed to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  main.tf:33
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   16    resource "aws_security_group" "lab8" {
+   ..  
+   33  [     cidr_blocks = ["0.0.0.0/0"]
+   ..  
+   39    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-no-public-egress-sgr
+      Impact Your port is egressing data to the internet
+  Resolution Set a more restrictive cidr range
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+Result #3 HIGH EBS volume is not encrypted. 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  main.tf:45
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+   41    resource "aws_ebs_volume" "lab8" {
+   42      availability_zone = "us-east-1a"
+   43      size              = 8
+   44      type              = "gp3"
+   45  [   encrypted         = false (false)
+   46    
+   47      tags = {
+   48        Name = "lab8-volume"
+   49      }
+   50    }
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+          ID aws-ec2-enable-volume-encryption
+      Impact Unencrypted sensitive data is vulnerable to compromise.
+  Resolution Enable encryption of EBS volumes
+
+  More Information
+  - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-volume-encryption/
+  - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume#encrypted
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+
+  timings
+  ──────────────────────────────────────────
+  disk i/o             17.684µs
+  parsing              341.408µs
+  adaptation           90.007µs
+  checks               7.807125ms
+  total                8.256224ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     4
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               0
+  ignored              4
+  critical             2
+  high                 1
+  medium               0
+  low                  0
+
+  4 ignored, 3 potential problem(s) detected.
+
+tfsec exit code: 1

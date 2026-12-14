@@ -1,0 +1,36 @@
+name: Lab 8 - Infrastructure Security Policy
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tfsec:
+    name: tfsec (HIGH and above)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install tfsec
+        run: |
+          curl -fL \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 \
+            -o /tmp/tfsec
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: tfsec scan (lab8)
+        run: tfsec lab8 --minimum-severity HIGH --no-color
