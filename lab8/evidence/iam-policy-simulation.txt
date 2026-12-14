@@ -1,0 +1,48 @@
+LAB 8 - LEAST PRIVILEGE POLICY SIMULATION
+Date: 2026-12-14
+Tool: AWS IAM SimulateCustomPolicy
+
+POLICY VALIDATION
+Original compact policy length: 2036 characters
+Optimized policy length: 1761 characters
+Policy statements: 8
+Optional Sid fields removed for simulation only.
+Original policy permissions remain unchanged.
+
+GENERAL PERMISSION TESTS
+ec2:DescribeVpcs       allowed
+ec2:DescribeVolumes    allowed
+ec2:RunInstances      implicitDeny
+ec2:TerminateInstances implicitDeny
+iam:CreatePolicy       implicitDeny
+iam:CreateRole         implicitDeny
+iam:PassRole           implicitDeny
+s3:CreateBucket        implicitDeny
+
+EBS ENCRYPTION TESTS
+Encrypted=true         allowed
+Encrypted=false        implicitDeny
+
+RESOURCE TAG TESTS
+lab8-volume            allowed
+unauthorized-volume    implicitDeny
+
+REGION RESTRICTION TESTS
+us-east-1 DescribeVolumes  allowed
+us-east-1 CreateVolume     allowed
+us-west-2 DescribeVolumes  implicitDeny
+us-west-2 CreateVolume     implicitDeny
+
+FINAL RESULTS
+Total authorization decisions tested: 16
+Expected decisions matched: 16
+Unexpected decisions: 0
+Successful simulation exit codes: 0
+
+LIMITATIONS
+This document summarizes observed simulator results.
+Some denied requests reported missing context values.
+The proposed policy was not attached to an IAM role.
+Simulation does not replace actual deployment testing.
+The original voclabs AccessDenied was not reproduced.
+No AWS infrastructure or IAM permissions were modified.

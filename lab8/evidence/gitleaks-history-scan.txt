@@ -1,0 +1,21 @@
+LAB 8 - GITLEAKS HISTORY SCAN
+Date: 2026-12-14
+Gitleaks version: 8.24.3
+Scan scope: All locally available Git refs
+Command: gitleaks git . --log-opts=--all --redact=100
+
+SCAN OUTPUT
+[90m5:13AM[0m [32mINF[0m [1m64 commits scanned.[0m
+[90m5:13AM[0m [32mINF[0m [1mscanned ~733608 bytes (733.61 KB) in 426ms[0m
+[90m5:13AM[0m [32mINF[0m [1mno leaks found[0m
+
+RESULTS
+Commits scanned: 64
+Total findings: 0
+Exit code: 0
+Status: PASS
+
+LIMITATIONS
+Detection is limited to the scanner rules and available history.
+No detected secrets does not guarantee absence of all secrets.
+No Git history or AWS credentials were modified.
