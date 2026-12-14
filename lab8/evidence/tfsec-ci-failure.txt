@@ -1,0 +1,108 @@
+tfsec (HIGH and above)	tfsec scan (lab8)	﻿2026-12-14T04:26:58.0355275Z ##[group]Run tfsec lab8 --minimum-severity HIGH --no-color
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.0355705Z ^[[36;1mtfsec lab8 --minimum-severity HIGH --no-color^[[0m
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.0372859Z shell: /usr/bin/bash -e {0}
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.0373163Z ##[endgroup]
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2828198Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2828979Z ======================================================
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2829498Z tfsec is joining the Trivy family
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2829990Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2830434Z tfsec will continue to remain available 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2830831Z for the time being, although our engineering 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2831376Z attention will be directed at Trivy going forward.
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2831676Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2831952Z You can read more here: 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2832433Z https://github.com/aquasecurity/tfsec/discussions/1994
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.2832953Z ======================================================
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5102612Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5103820Z Result #1 CRITICAL Security group rule allows ingress from public internet. 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5105150Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5105610Z   main.tf:25
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5106084Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5133481Z    16    resource "aws_security_group" "lab8" {
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5134062Z    ..  
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5134432Z    25  [     cidr_blocks = ["0.0.0.0/0"]
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5134834Z    ..  
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5135095Z    39    }
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5135729Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5136217Z           ID aws-ec2-no-public-ingress-sgr
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5136593Z       Impact Your port exposed to the internet
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5136971Z   Resolution Set a more restrictive cidr range
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5137167Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5137260Z   More Information
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5137873Z   - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-ingress-sgr/
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5138577Z   - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group_rule#cidr_blocks
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5139156Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5139652Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5139658Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5139922Z Result #2 CRITICAL Security group rule allows egress to multiple public internet addresses. 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5140415Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5140721Z   main.tf:33
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5141076Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5141417Z    16    resource "aws_security_group" "lab8" {
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5141730Z    ..  
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5141948Z    33  [     cidr_blocks = ["0.0.0.0/0"]
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5142186Z    ..  
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5142404Z    39    }
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5142744Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5143091Z           ID aws-ec2-no-public-egress-sgr
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5143406Z       Impact Your port is egressing data to the internet
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5143736Z   Resolution Set a more restrictive cidr range
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5143926Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5144049Z   More Information
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5144399Z   - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/no-public-egress-sgr/
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5144910Z   - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/security_group
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5145422Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5145650Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5145654Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5145763Z Result #3 HIGH EBS volume is not encrypted. 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5146150Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5146636Z   main.tf:45
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5147025Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5147508Z    41    resource "aws_ebs_volume" "lab8" {
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5147810Z    42      availability_zone = "us-east-1a"
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5148128Z    43      size              = 8
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5148396Z    44      type              = "gp3"
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5148647Z    45  [   encrypted         = false (false)
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5148923Z    46    
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5149126Z    47      tags = {
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5149368Z    48        Name = "lab8-volume"
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5149663Z    49      }
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5149857Z    50    }
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5150213Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5150546Z           ID aws-ec2-enable-volume-encryption
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5150883Z       Impact Unencrypted sensitive data is vulnerable to compromise.
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5151262Z   Resolution Enable encryption of EBS volumes
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5151450Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5151537Z   More Information
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5151893Z   - https://aquasecurity.github.io/tfsec/v1.28.14/checks/aws/ec2/enable-volume-encryption/
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5152528Z   - https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/ebs_volume#encrypted
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5153048Z ────────────────────────────────────────────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5153301Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5153304Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5153412Z   timings
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5153682Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5154001Z   disk i/o             20.331µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5154275Z   parsing              243.76µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5154533Z   adaptation           88.87µs
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5154824Z   checks               2.146375ms
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5155092Z   total                2.499336ms
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5155210Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5155346Z   counts
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5155607Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5155889Z   modules downloaded   0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5156193Z   modules processed    1
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5156434Z   blocks processed     4
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5156675Z   files read           1
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5156853Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5156962Z   results
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5157210Z   ──────────────────────────────────────────
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5157714Z   passed               0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5157952Z   ignored              4
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5158179Z   critical             2
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5158416Z   high                 1
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5158642Z   medium               0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5158897Z   low                  0
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5159040Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5159152Z   4 ignored, 3 potential problem(s) detected.
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5159345Z 
+tfsec (HIGH and above)	tfsec scan (lab8)	2026-12-14T04:26:58.5183220Z ##[error]Process completed with exit code 1.

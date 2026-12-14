@@ -1,0 +1,37 @@
+LAB 8 - GIT HISTORY SECURITY SCAN
+Date: 2026-12-14
+
+Scan scope:
+All locally available Git references and commit history.
+
+Finding 1: Historical Terraform state
+Path: midterm-practice/terraform/terraform.tfstate
+Introduced in commit: fd95abb
+Removed in commit: 35eebc4
+Historical resource: aws_vpc.main
+Currently tracked state files: None
+
+Finding 2: Historical credential pattern
+Path: midterm-practice/scripts/deploy.sh
+Introduced in commit: fd95abb
+Removed in commit: 35eebc4
+Classification: AWS documentation example access key.
+STS verification: ValidationError - Access key ID is not valid.
+IAM verification: AccessDenied under LabRole.
+
+Remediation:
+Hardcoded example credentials and the Terraform state file
+were removed from the current repository tree.
+Gitignore rules prevent common sensitive files from being tracked.
+
+Conclusion:
+Deleting a file in a later commit does not remove its historical
+content. The detected access key is a documentation example.
+No credential rotation is required for this example key.
+Real exposed credentials must be revoked or rotated before
+rewriting Git history.
+
+Limitations:
+Pattern-based scanning does not guarantee the absence of secrets.
+Historical Terraform state remains in Git history.
+No history rewrite was performed.

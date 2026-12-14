@@ -1,0 +1,16 @@
+{
+    "Policy": {
+        "PolicyName": "lab8-deploy-policy",
+        "PolicyId": "ANPARMQLQOW7VUDZCDO3F",
+        "Arn": "arn:aws:iam::095587169727:policy/lab8-deploy-policy",
+        "Path": "/",
+        "DefaultVersionId": "v1",
+        "AttachmentCount": 0,
+        "PermissionsBoundaryUsageCount": 0,
+        "IsAttachable": true,
+        "CreateDate": "2026-12-14T04:50:02+00:00",
+        "UpdateDate": "2026-12-14T04:50:02+00:00"
+    }
+}
+
+AWS CLI exit code: 0
