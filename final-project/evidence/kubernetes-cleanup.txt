@@ -1,0 +1,32 @@
+===== REMOVE ACCIDENTAL DEPLOYMENT =====
+deployment.apps "final-api" deleted
+===== VERIFY ALL DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           22h
+final-project-prod      final-api                2/2     2            2           97s
+final-project-staging   final-api                2/2     2            2           107s
+kube-system             coredns                  2/2     2            2           4d
+lab7                    lab7-web                 2/2     2            2           4d
+local-path-storage      local-path-provisioner   1/1     1            1           4d
+===== VERIFY ALL BACKEND ENVIRONMENTS =====
+===== BACKEND PORT: 18081 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-c2gqd","service":"backend-api","status":"healthy","timestamp":"2026-12-16T02:34:40.092953+00:00","version":"1.0.0"}
+
+===== BACKEND PORT: 18082 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"staging","hostname":"final-api-84c96bb5f7-8xldr","service":"backend-api","status":"healthy","timestamp":"2026-12-16T02:34:40.101047+00:00","version":"1.0.0"}
+
+===== BACKEND PORT: 18083 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"prod","hostname":"final-api-69b56cf9f9-jp6fq","service":"backend-api","status":"healthy","timestamp":"2026-12-16T02:34:40.109098+00:00","version":"1.0.0"}
+
+===== VERIFY LAB 7 =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           4d
+
+NAME               TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+service/lab7-web   NodePort   10.96.8.189   <none>        80:30080/TCP   4d
+===== AVAILABLE RESOURCES =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.1Gi       1.5Gi        11Mi       1.1Gi       2.4Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1011M  88% /

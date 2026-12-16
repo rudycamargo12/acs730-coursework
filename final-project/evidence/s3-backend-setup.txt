@@ -1,0 +1,56 @@
+===== STATE BUCKET NAME =====
+acs730-final-tfstate-095587169727
+===== CREATE S3 STATE BUCKET =====
+{
+    "Location": "/acs730-final-tfstate-095587169727",
+    "BucketArn": "arn:aws:s3:::acs730-final-tfstate-095587169727"
+}
+===== BLOCK PUBLIC ACCESS =====
+===== ENABLE BUCKET ENCRYPTION =====
+===== ENABLE VERSIONING =====
+===== TAG PROJECT BUCKET =====
+===== VERIFY PUBLIC ACCESS BLOCK =====
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+===== VERIFY ENCRYPTION =====
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+===== VERIFY VERSIONING =====
+{
+    "Status": "Enabled"
+}
+===== VERIFY BUCKET TAGS =====
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "acs730-final-project"
+        },
+        {
+            "Key": "Purpose",
+            "Value": "terraform-state"
+        }
+    ]
+}
+===== S3 STATE BUCKET CONFIGURED =====

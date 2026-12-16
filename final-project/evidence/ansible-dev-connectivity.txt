@@ -1,0 +1,48 @@
+===== DEV INSTANCE ID =====
+i-052a127b677d6aec6
+===== WAIT FOR SSM REGISTRATION =====
+Attempt 1: Online
+===== VERIFY SSM INSTANCE INFORMATION =====
+-----------------------------------------------------------------
+|                  DescribeInstanceInformation                  |
++------------+-----------------------+----------------+---------+
+|    Agent   |       Instance        |   Platform     | Status  |
++------------+-----------------------+----------------+---------+
+|  3.3.5828.0|  i-052a127b677d6aec6  |  Amazon Linux  |  Online |
++------------+-----------------------+----------------+---------+
+===== DYNAMIC INVENTORY GRAPH =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+===== VERIFY ANSIBLE CONNECTION =====
+i-052a127b677d6aec6 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+===== VERIFY REMOTE OPERATING SYSTEM =====
+i-052a127b677d6aec6 | CHANGED | rc=0 >>
+NAME="Amazon Linux"
+VERSION="2023"
+ID="amzn"
+ID_LIKE="fedora"
+VERSION_ID="2023"
+PLATFORM_ID="platform:al2023"
+PRETTY_NAME="Amazon Linux 2023.12.20261211"
+ANSI_COLOR="0;33"
+CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2023"
+HOME_URL="https://aws.amazon.com/linux/amazon-linux-2023/"
+DOCUMENTATION_URL="https://docs.aws.amazon.com/linux/"
+SUPPORT_URL="https://aws.amazon.com/premiumsupport/"
+BUG_REPORT_URL="https://github.com/amazonlinux/amazon-linux-2023"
+VENDOR_NAME="AWS"
+VENDOR_URL="https://aws.amazon.com/"
+SUPPORT_END="2029-06-30"
+===== VERIFY PRIVATE BACKEND CONNECTIVITY =====
+i-052a127b677d6aec6 | CHANGED | rc=0 >>
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-c2gqd","service":"backend-api","status":"healthy","timestamp":"2026-12-16T02:42:57.804543+00:00","version":"1.0.0"}
+===== SSM AND BACKEND CONNECTIVITY VERIFIED =====

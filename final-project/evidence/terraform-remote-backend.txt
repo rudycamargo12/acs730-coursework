@@ -1,0 +1,199 @@
+===== BACKEND CONFIGURATION: dev =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "dev/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+===== BACKEND CONFIGURATION: staging =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "staging/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+===== BACKEND CONFIGURATION: prod =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "prod/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+===== FORMAT TERRAFORM =====
+===== INITIALIZE REMOTE BACKEND: dev =====
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+Initializing modules...
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+Terraform has been successfully initialized!
+===== VALIDATE CONFIGURATION: dev =====
+Success! The configuration is valid.
+
+===== SECURITY SCAN: dev =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             106.867µs
+  parsing              3.325995ms
+  adaptation           238.453µs
+  checks               12.402495ms
+  total                16.07381ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     24
+  files read           7
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== INITIALIZE REMOTE BACKEND: staging =====
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+Initializing modules...
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+Terraform has been successfully initialized!
+===== VALIDATE CONFIGURATION: staging =====
+Success! The configuration is valid.
+
+===== SECURITY SCAN: staging =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             109.338µs
+  parsing              2.935056ms
+  adaptation           165.299µs
+  checks               7.473151ms
+  total                10.682844ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     24
+  files read           7
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== INITIALIZE REMOTE BACKEND: prod =====
+Initializing the backend...
+
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.
+Initializing modules...
+Initializing provider plugins...
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using previously-installed hashicorp/aws v5.100.0
+
+Terraform has been successfully initialized!
+===== VALIDATE CONFIGURATION: prod =====
+Success! The configuration is valid.
+
+===== SECURITY SCAN: prod =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             90.903µs
+  parsing              3.032538ms
+  adaptation           158.328µs
+  checks               7.348283ms
+  total                10.630052ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     24
+  files read           7
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== S3 BUCKET CONTENTS =====
+{
+    "ObjectCount": null,
+    "Objects": null
+}
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  6.9G  1.1G  87% /
+===== ALL REMOTE BACKENDS INITIALIZED =====

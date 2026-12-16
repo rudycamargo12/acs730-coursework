@@ -1,0 +1,60 @@
+===== WORKSTATION NETWORK =====
+lo               UNKNOWN        127.0.0.1/8 ::1/128
+ens5             UP             172.31.19.152/20 metric 512 fe80::8ff:ddff:fe25:dbb1/64
+docker0          DOWN           172.17.0.1/16 fe80::42:aaff:fead:a458/64
+br-9fa91d46b19e  UP             172.18.0.1/16 fc00:f853:ccd:e793::1/64 fe80::42:12ff:fe01:2472/64 fe80::1/64
+veth9177ff4@if5  UP             fe80::d079:8ff:fe88:387d/64
+default via 172.31.16.1 dev ens5 proto dhcp src 172.31.19.152 metric 512
+172.17.0.0/16 dev docker0 proto kernel scope link src 172.17.0.1 linkdown
+172.18.0.0/16 dev br-9fa91d46b19e proto kernel scope link src 172.18.0.1
+172.31.0.2 via 172.31.16.1 dev ens5 proto dhcp src 172.31.19.152 metric 512
+172.31.16.0/20 dev ens5 proto kernel scope link src 172.31.19.152 metric 512
+172.31.16.1 dev ens5 proto dhcp scope link src 172.31.19.152 metric 512
+===== AVAILABLE PROXY TOOLS =====
+nginx: not installed
+socat: not installed
+/usr/bin/python3
+/usr/local/bin/kubectl
+/usr/bin/docker
+===== KIND NODE NETWORK =====
+172.18.0.2
+===== DOCKER KIND NETWORK =====
+[{"Subnet":"172.18.0.0/16","Gateway":"172.18.0.1"},{"Subnet":"fc00:f853:ccd:e793::/64","Gateway":"fc00:f853:ccd:e793::1"}]
+===== KUBERNETES NODES =====
+NAME                        STATUS   ROLES           AGE    VERSION   INTERNAL-IP   EXTERNAL-IP   OS-IMAGE                         KERNEL-VERSION                    CONTAINER-RUNTIME
+acs730-lab7-control-plane   Ready    control-plane   3d2h   v1.32.2   172.18.0.2    <none>        Debian GNU/Linux 12 (bookworm)   6.18.48-107.148.amzn2023.x86_64   containerd://2.0.3
+===== KUBERNETES SERVICES =====
+NAMESPACE           NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                  AGE
+default             kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP                  3d2h
+final-project-dev   final-api    ClusterIP   10.96.171.168   <none>        80/TCP                   15m
+kube-system         kube-dns     ClusterIP   10.96.0.10      <none>        53/UDP,53/TCP,9153/TCP   3d2h
+lab7                lab7-web     NodePort    10.96.8.189     <none>        80:30080/TCP             3d1h
+===== FINAL PROJECT DEPLOYMENT =====
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/final-api   2/2     2            2           15m   api          acs730-final-api:1.0.0   app=final-api
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+pod/final-api-7d84b5fd87-c2gqd   1/1     Running   0          15m   10.244.0.8   acs730-lab7-control-plane   <none>           <none>
+pod/final-api-7d84b5fd87-ckwwj   1/1     Running   0          15m   10.244.0.7   acs730-lab7-control-plane   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/final-api   ClusterIP   10.96.171.168   <none>        80/TCP    15m   app=final-api
+===== LISTENING TCP PORTS =====
+State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess
+LISTEN 0      4096       127.0.0.1:30080      0.0.0.0:*    users:(("docker-proxy",pid=2272,fd=5))
+LISTEN 0      4096       127.0.0.1:36353      0.0.0.0:*    users:(("containerd",pid=1811,fd=17))
+LISTEN 0      4096       127.0.0.1:40941      0.0.0.0:*    users:(("docker-proxy",pid=2260,fd=5))
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1968,fd=7))
+LISTEN 0      128             [::]:22            [::]:*    users:(("sshd",pid=1968,fd=8))
+===== WORKSTATION SECURITY GROUP RULES =====
+----------------------------------------------------------------------------
+|                        DescribeSecurityGroupRules                        |
++-----------+---------+-------+-----------+-------------------------+------+
+|   CIDR    | Egress  | From  | Protocol  |          Rule           | To   |
++-----------+---------+-------+-----------+-------------------------+------+
+|  0.0.0.0/0|  True   |  -1   |  -1       |  sgr-0c0ce929f7c95b62d  |  -1  |
+|  0.0.0.0/0|  False  |  22   |  tcp      |  sgr-08a1625bcaccc6f19  |  22  |
++-----------+---------+-------+-----------+-------------------------+------+
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  6.9G  1.1G  87% /

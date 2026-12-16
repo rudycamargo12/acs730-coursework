@@ -1,0 +1,114 @@
+===== SHELL SCRIPT VALIDATION =====
+===== TERRAFORM FORMAT =====
+===== TERRAFORM VALIDATION =====
+Environment: dev
+Success! The configuration is valid.
+
+Environment: staging
+Success! The configuration is valid.
+
+Environment: prod
+Success! The configuration is valid.
+
+===== SECURITY SCAN =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             440.135µs
+  parsing              18.015793ms
+  adaptation           695.012µs
+  checks               60.207197ms
+  total                79.358137ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    7
+  blocks processed     100
+  files read           32
+
+  results
+  ──────────────────────────────────────────
+  passed               20
+  ignored              20
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== ANSIBLE VALIDATION =====
+
+playbook: site.yml
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+===== KUBERNETES STATUS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           53m
+final-project-staging   final-api                2/2     2            2           54m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== APPLICATION HEALTH =====
+Environment: dev
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-ckwwj","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:27:00.992222+00:00","version":"1.0.0"}
+
+Environment: staging
+{"application":"Cloud Infrastructure Health Dashboard","environment":"staging","hostname":"final-api-84c96bb5f7-8xldr","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:27:04.568940+00:00","version":"1.0.0"}
+
+Environment: prod
+{"application":"Cloud Infrastructure Health Dashboard","environment":"prod","hostname":"final-api-69b56cf9f9-jp6fq","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:27:07.016408+00:00","version":"1.0.0"}
+
+===== CLOUDWATCH ALARMS =====
+------------------------------------------------------
+|                   DescribeAlarms                   |
++-------------------------------------------+--------+
+|                   Alarm                   | State  |
++-------------------------------------------+--------+
+|  acs730-final-dev-application-health      |  OK    |
+|  acs730-final-prod-application-health     |  OK    |
+|  acs730-final-staging-application-health  |  OK    |
++-------------------------------------------+--------+
+===== MONITORING STATUS =====
+active
+===== BACKEND PROXY STATUS =====
+dev:
+active
+staging:
+active
+prod:
+active
+===== RUNNER STATUS =====
+{"busy":false,"name":"acs730-final-runner","status":"offline"}
+===== DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1010M  88% /
+===== GIT VALIDATION =====
+===== LOCAL PIPELINE VALIDATION SUCCESSFUL =====

@@ -1,0 +1,22 @@
+plugin: amazon.aws.aws_ec2
+
+regions:
+  - us-east-1
+
+filters:
+  instance-state-name: running
+  tag:Project: acs730-final-project
+  tag:Role: frontend
+
+hostnames:
+  - instance-id
+
+keyed_groups:
+  - key: tags.Environment
+    prefix: environment
+  - key: tags.Role
+    prefix: role
+
+compose:
+  ansible_host: instance_id
+  frontend_environment: tags.Environment

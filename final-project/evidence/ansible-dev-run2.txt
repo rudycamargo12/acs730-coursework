@@ -1,0 +1,26 @@
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-052a127b677d6aec6] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-052a127b677d6aec6]
+
+PLAY RECAP *********************************************************************
+i-052a127b677d6aec6        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0

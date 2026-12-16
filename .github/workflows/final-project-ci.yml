@@ -1,0 +1,113 @@
+name: Final Project - Continuous Integration
+
+on:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-ci.yml'
+      - '.github/workflows/final-project-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  application-tests:
+    name: Final Project Application Tests
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: final-project/app
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install -r requirements.txt
+          python -m pip install -r requirements-dev.txt
+
+      - name: Run Unit Tests
+        run: python -m pytest -v
+
+      - name: Build Docker Image
+        run: docker build -t acs730-final-api:ci .
+
+  terraform-validation:
+    name: Final Project Terraform (${{ matrix.environment }})
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, staging, prod]
+
+    defaults:
+      run:
+        working-directory: final-project/terraform/environments/${{ matrix.environment }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: '1.10.3'
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive ../../
+
+      - name: Terraform Init
+        run: terraform init -backend=false -input=false -lockfile=readonly
+
+      - name: Terraform Validate
+        run: terraform validate -no-color
+
+  configuration-validation:
+    name: Final Project Configuration Validation
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Ansible
+        run: |
+          python -m pip install ansible-core==2.15.13
+          ansible-galaxy collection install amazon.aws:8.0.0 community.aws:8.0.0
+
+      - name: Validate Ansible Playbook
+        working-directory: final-project/ansible
+        run: |
+          ansible-playbook -i 'localhost,' site.yml --syntax-check
+
+      - name: Validate Shell Scripts
+        run: |
+          bash -n final-project/scripts/deploy.sh
+          bash -n final-project/scripts/create-kubeconfig.sh
+
+      - name: Validate Python Scripts
+        run: |
+          python -m py_compile final-project/scripts/backend_proxy.py
+          python -m py_compile final-project/monitoring/health_monitor.py

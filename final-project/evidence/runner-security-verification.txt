@@ -1,0 +1,41 @@
+===== REPOSITORY VISIBILITY =====
+{"isPrivate":false,"nameWithOwner":"rudycamargo12/acs730-coursework","visibility":"PUBLIC"}
+===== GITHUB ACTIONS PERMISSIONS =====
+{"enabled":true,"allowed_actions":"all","sha_pinning_required":false}===== WORKFLOW TOKEN PERMISSIONS =====
+{"default_workflow_permissions":"read","can_approve_pull_request_reviews":false}===== EXISTING SELF-HOSTED WORKFLOW REFERENCES =====
+.github/workflows/assignment1-deploy.yml:27:    runs-on: ubuntu-latest
+.github/workflows/assignment1-deploy.yml:60:    runs-on: ubuntu-latest
+.github/workflows/assignment1-deploy.yml:103:    runs-on: ubuntu-latest
+.github/workflows/assignment2-deploy.yml:16:    runs-on: ubuntu-24.04
+.github/workflows/docker-build.yml:22:    runs-on: ubuntu-latest
+.github/workflows/lab3-ci.yml:12:    runs-on: ubuntu-latest
+.github/workflows/lab3-deploy.yml:22:    runs-on: ubuntu-latest
+.github/workflows/lab3-deploy.yml:51:    runs-on: ubuntu-latest
+.github/workflows/lab4-ci.yml:37:    runs-on: ubuntu-latest
+.github/workflows/lab4-ci.yml:82:    runs-on: ubuntu-latest
+.github/workflows/lab4-ci.yml:116:    runs-on: ubuntu-latest
+.github/workflows/lab4-ci.yml:147:    runs-on: ubuntu-latest
+.github/workflows/lab4-ci.yml:173:    runs-on: ubuntu-latest
+.github/workflows/lab5-ci.yml:22:    runs-on: ubuntu-latest
+.github/workflows/lab5-ci.yml:47:    runs-on: ubuntu-latest
+.github/workflows/lab6-configure.yml:16:    runs-on: ubuntu-24.04
+.github/workflows/lab7-ci.yml:14:    runs-on: ubuntu-latest
+.github/workflows/lab7-deploy.yml:29:    runs-on: [self-hosted, linux, x64, lab7]
+.github/workflows/lab8-policy.yml:18:    runs-on: ubuntu-latest
+.github/workflows/lab8-policy.yml:138:    runs-on: ubuntu-latest
+.github/workflows/midterm-practice-ci.yml:16:    runs-on: ubuntu-latest
+.github/workflows/midterm-practice-ci.yml:40:    runs-on: ubuntu-latest
+.github/workflows/midterm-practice-terraform.yml:23:    runs-on: ubuntu-latest
+.github/workflows/midterm-practice-terraform.yml:46:    runs-on: ubuntu-latest
+===== LOCAL RUNNER REGISTRATION STATUS =====
+.runner: NOT PRESENT
+.credentials: NOT PRESENT
+.credentials_rsaparams: NOT PRESENT
+.service: NOT PRESENT
+===== WORKSTATION INSTANCE PROFILE =====
+{
+    "UserId": "AROARMQLQOW77YINDR7RO:i-0c87de5311c9918e2",
+    "Account": "095587169727",
+    "Arn": "arn:aws:sts::095587169727:assumed-role/LabRole/i-0c87de5311c9918e2"
+}
+===== RUNNER SECURITY VERIFICATION COMPLETED =====

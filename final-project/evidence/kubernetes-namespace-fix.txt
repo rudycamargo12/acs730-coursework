@@ -1,0 +1,75 @@
+===== FIX DEV DEPLOYMENT NAMESPACE =====
+deployment.apps/final-api unchanged
+===== DISCOVER CURRENT KIND NODE IP =====
+172.18.0.2
+===== GENERATE CORRECTED MANIFESTS: staging =====
+===== VERIFY DEPLOYMENT NAMESPACE =====
+  namespace: final-project-staging
+===== DEPLOY ENVIRONMENT: staging =====
+namespace/final-project-staging unchanged
+deployment.apps/final-api created
+service/final-api unchanged
+Waiting for deployment "final-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "final-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "final-api" successfully rolled out
+===== UPDATE PRIVATE PROXY: staging =====
+Created symlink /etc/systemd/system/multi-user.target.wants/final-backend-proxy@staging.service → /etc/systemd/system/final-backend-proxy@.service.
+===== VERIFY API: staging =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "staging",
+  "hostname": "final-api-84c96bb5f7-8xldr",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T02:33:03.563793+00:00",
+  "version": "1.0.0"
+}
+===== GENERATE CORRECTED MANIFESTS: prod =====
+===== VERIFY DEPLOYMENT NAMESPACE =====
+  namespace: final-project-prod
+===== DEPLOY ENVIRONMENT: prod =====
+namespace/final-project-prod created
+deployment.apps/final-api created
+service/final-api created
+Waiting for deployment "final-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "final-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "final-api" successfully rolled out
+===== UPDATE PRIVATE PROXY: prod =====
+Created symlink /etc/systemd/system/multi-user.target.wants/final-backend-proxy@prod.service → /etc/systemd/system/final-backend-proxy@.service.
+===== VERIFY API: prod =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "prod",
+  "hostname": "final-api-69b56cf9f9-jp6fq",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T02:33:13.557623+00:00",
+  "version": "1.0.0"
+}
+===== VERIFY DEV PROXY =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-c2gqd","service":"backend-api","status":"healthy","timestamp":"2026-12-16T02:33:13.584972+00:00","version":"1.0.0"}
+
+===== ALL DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+default                 final-api                2/2     2            2           22h
+final-project-dev       final-api                2/2     2            2           22h
+final-project-prod      final-api                2/2     2            2           10s
+final-project-staging   final-api                2/2     2            2           20s
+kube-system             coredns                  2/2     2            2           4d
+lab7                    lab7-web                 2/2     2            2           4d
+local-path-storage      local-path-provisioner   1/1     1            1           4d
+===== ALL SERVICES =====
+NAMESPACE               NAME         TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)                  AGE
+default                 kubernetes   ClusterIP   10.96.0.1       <none>        443/TCP                  4d
+final-project-dev       final-api    NodePort    10.96.171.168   <none>        80:30081/TCP             22h
+final-project-prod      final-api    NodePort    10.96.104.69    <none>        80:30083/TCP             10s
+final-project-staging   final-api    NodePort    10.96.97.211    <none>        80:30082/TCP             22h
+kube-system             kube-dns     ClusterIP   10.96.0.10      <none>        53/UDP,53/TCP,9153/TCP   4d
+lab7                    lab7-web     NodePort    10.96.8.189     <none>        80:30080/TCP             4d
+===== MEMORY USAGE =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.1Gi       1.5Gi        11Mi       1.1Gi       2.4Gi
+Swap:             0B          0B          0B
+===== DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1010M  88% /

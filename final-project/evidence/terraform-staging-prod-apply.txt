@@ -1,0 +1,565 @@
+===== SECURITY VALIDATION =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             462.208µs
+  parsing              27.383302ms
+  adaptation           754.066µs
+  checks               57.128647ms
+  total                85.728223ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    7
+  blocks processed     96
+  files read           28
+
+  results
+  ──────────────────────────────────────────
+  passed               20
+  ignored              20
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== TERRAFORM PLAN: staging =====
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_instance.frontend will be created
+  + resource "aws_instance" "frontend" {
+      + ami                                  = "ami-077b05da33b42e8ba"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = false
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-02cd03157bda9fa19"
+      + tags                                 = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-frontend"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                             = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-frontend"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + volume_tags                          = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+    }
+
+  # module.frontend.aws_security_group.frontend will be created
+  + resource "aws_security_group" "frontend" {
+      + arn                    = (known after apply)
+      + description            = "Restricted frontend network access"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "HTTPS for SSM and package repositories"
+              + from_port        = 443
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 443
+            },
+          + {
+              + cidr_blocks      = [
+                  + "172.31.19.152/32",
+                ]
+              + description      = "Private Kubernetes backend access"
+              + from_port        = 18082
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 18082
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "172.31.19.152/32",
+                ]
+              + description      = "HTTP from deployment workstation"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+            },
+        ]
+      + name                   = "acs730-final-staging-frontend"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-frontend-sg"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all               = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-frontend-sg"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + vpc_id                 = "vpc-09f164c3e166e37e7"
+    }
+
+  # module.frontend.aws_vpc_security_group_ingress_rule.backend_access will be created
+  + resource "aws_vpc_security_group_ingress_rule" "backend_access" {
+      + arn                          = (known after apply)
+      + description                  = "Private backend access from staging frontend"
+      + from_port                    = 18082
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = "sg-0c5b492746eb7f64a"
+      + security_group_rule_id       = (known after apply)
+      + tags                         = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-backend-access"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                     = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-backend-access"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + to_port                      = 18082
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + instance_id       = (known after apply)
+  + private_ip        = (known after apply)
+  + security_group_id = (known after apply)
+  + website_url       = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: staging.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "staging.tfplan"
+===== VERIFY PLANNED ACTIONS =====
+Plan verification: PASS
+===== DEPLOY ENVIRONMENT: staging =====
+module.frontend.aws_security_group.frontend: Creating...
+module.frontend.aws_security_group.frontend: Creation complete after 2s [id=sg-095a88e754a7c8d92]
+module.frontend.aws_instance.frontend: Creating...
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Creating...
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Creation complete after 0s [id=sgr-0cc59f98889778881]
+module.frontend.aws_instance.frontend: Still creating... [10s elapsed]
+module.frontend.aws_instance.frontend: Creation complete after 13s [id=i-08cdf8b01440c6003]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08cdf8b01440c6003"
+private_ip = "172.31.31.79"
+security_group_id = "sg-095a88e754a7c8d92"
+website_url = "http://172.31.31.79"
+===== TERRAFORM OUTPUTS: staging =====
+instance_id = "i-08cdf8b01440c6003"
+private_ip = "172.31.31.79"
+security_group_id = "sg-095a88e754a7c8d92"
+website_url = "http://172.31.31.79"
+===== TERRAFORM PLAN: prod =====
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_instance.frontend will be created
+  + resource "aws_instance" "frontend" {
+      + ami                                  = "ami-077b05da33b42e8ba"
+      + arn                                  = (known after apply)
+      + associate_public_ip_address          = true
+      + availability_zone                    = (known after apply)
+      + cpu_core_count                       = (known after apply)
+      + cpu_threads_per_core                 = (known after apply)
+      + disable_api_stop                     = (known after apply)
+      + disable_api_termination              = (known after apply)
+      + ebs_optimized                        = (known after apply)
+      + enable_primary_ipv6                  = (known after apply)
+      + get_password_data                    = false
+      + host_id                              = (known after apply)
+      + host_resource_group_arn              = (known after apply)
+      + iam_instance_profile                 = "LabInstanceProfile"
+      + id                                   = (known after apply)
+      + instance_initiated_shutdown_behavior = (known after apply)
+      + instance_lifecycle                   = (known after apply)
+      + instance_state                       = (known after apply)
+      + instance_type                        = "t3.micro"
+      + ipv6_address_count                   = (known after apply)
+      + ipv6_addresses                       = (known after apply)
+      + key_name                             = (known after apply)
+      + monitoring                           = false
+      + outpost_arn                          = (known after apply)
+      + password_data                        = (known after apply)
+      + placement_group                      = (known after apply)
+      + placement_partition_number           = (known after apply)
+      + primary_network_interface_id         = (known after apply)
+      + private_dns                          = (known after apply)
+      + private_ip                           = (known after apply)
+      + public_dns                           = (known after apply)
+      + public_ip                            = (known after apply)
+      + secondary_private_ips                = (known after apply)
+      + security_groups                      = (known after apply)
+      + source_dest_check                    = true
+      + spot_instance_request_id             = (known after apply)
+      + subnet_id                            = "subnet-0019ef84c86134e3e"
+      + tags                                 = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-frontend"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                             = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-frontend"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tenancy                              = (known after apply)
+      + user_data                            = (known after apply)
+      + user_data_base64                     = (known after apply)
+      + user_data_replace_on_change          = false
+      + volume_tags                          = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + vpc_security_group_ids               = (known after apply)
+
+      + capacity_reservation_specification (known after apply)
+
+      + cpu_options (known after apply)
+
+      + ebs_block_device (known after apply)
+
+      + enclave_options (known after apply)
+
+      + ephemeral_block_device (known after apply)
+
+      + instance_market_options (known after apply)
+
+      + maintenance_options (known after apply)
+
+      + metadata_options {
+          + http_endpoint               = "enabled"
+          + http_protocol_ipv6          = "disabled"
+          + http_put_response_hop_limit = 1
+          + http_tokens                 = "required"
+          + instance_metadata_tags      = (known after apply)
+        }
+
+      + network_interface (known after apply)
+
+      + private_dns_name_options (known after apply)
+
+      + root_block_device {
+          + delete_on_termination = true
+          + device_name           = (known after apply)
+          + encrypted             = true
+          + iops                  = (known after apply)
+          + kms_key_id            = (known after apply)
+          + tags_all              = (known after apply)
+          + throughput            = (known after apply)
+          + volume_id             = (known after apply)
+          + volume_size           = 8
+          + volume_type           = "gp3"
+        }
+    }
+
+  # module.frontend.aws_security_group.frontend will be created
+  + resource "aws_security_group" "frontend" {
+      + arn                    = (known after apply)
+      + description            = "Restricted frontend network access"
+      + egress                 = [
+          + {
+              + cidr_blocks      = [
+                  + "0.0.0.0/0",
+                ]
+              + description      = "HTTPS for SSM and package repositories"
+              + from_port        = 443
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 443
+            },
+          + {
+              + cidr_blocks      = [
+                  + "172.31.19.152/32",
+                ]
+              + description      = "Private Kubernetes backend access"
+              + from_port        = 18083
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 18083
+            },
+        ]
+      + id                     = (known after apply)
+      + ingress                = [
+          + {
+              + cidr_blocks      = [
+                  + "172.31.19.152/32",
+                ]
+              + description      = "HTTP from deployment workstation"
+              + from_port        = 80
+              + ipv6_cidr_blocks = []
+              + prefix_list_ids  = []
+              + protocol         = "tcp"
+              + security_groups  = []
+              + self             = false
+              + to_port          = 80
+            },
+        ]
+      + name                   = "acs730-final-prod-frontend"
+      + name_prefix            = (known after apply)
+      + owner_id               = (known after apply)
+      + revoke_rules_on_delete = false
+      + tags                   = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-frontend-sg"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all               = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-frontend-sg"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + vpc_id                 = "vpc-09f164c3e166e37e7"
+    }
+
+  # module.frontend.aws_vpc_security_group_ingress_rule.backend_access will be created
+  + resource "aws_vpc_security_group_ingress_rule" "backend_access" {
+      + arn                          = (known after apply)
+      + description                  = "Private backend access from prod frontend"
+      + from_port                    = 18083
+      + id                           = (known after apply)
+      + ip_protocol                  = "tcp"
+      + referenced_security_group_id = (known after apply)
+      + security_group_id            = "sg-0c5b492746eb7f64a"
+      + security_group_rule_id       = (known after apply)
+      + tags                         = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-backend-access"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                     = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-backend-access"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + to_port                      = 18083
+    }
+
+Plan: 3 to add, 0 to change, 0 to destroy.
+
+Changes to Outputs:
+  + instance_id       = (known after apply)
+  + private_ip        = (known after apply)
+  + security_group_id = (known after apply)
+  + website_url       = (known after apply)
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: prod.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "prod.tfplan"
+===== VERIFY PLANNED ACTIONS =====
+Plan verification: PASS
+===== DEPLOY ENVIRONMENT: prod =====
+module.frontend.aws_security_group.frontend: Creating...
+module.frontend.aws_security_group.frontend: Creation complete after 2s [id=sg-07517c8357689f50d]
+module.frontend.aws_instance.frontend: Creating...
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Creating...
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Creation complete after 1s [id=sgr-0b81d4a3de1067d92]
+module.frontend.aws_instance.frontend: Still creating... [10s elapsed]
+module.frontend.aws_instance.frontend: Creation complete after 13s [id=i-08c1a396694a2357a]
+
+Apply complete! Resources: 3 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08c1a396694a2357a"
+private_ip = "172.31.45.46"
+security_group_id = "sg-07517c8357689f50d"
+website_url = "http://172.31.45.46"
+===== TERRAFORM OUTPUTS: prod =====
+instance_id = "i-08c1a396694a2357a"
+private_ip = "172.31.45.46"
+security_group_id = "sg-07517c8357689f50d"
+website_url = "http://172.31.45.46"
+===== VERIFY ALL EC2 INSTANCES =====
+---------------------------------------------------------------------------------------------------
+|                                        DescribeInstances                                        |
++---------------------+---------------------------------+----------------+----------+-------------+
+|      Instance       |              Name               |   PrivateIP    |  State   |    Type     |
++---------------------+---------------------------------+----------------+----------+-------------+
+|  i-0c87de5311c9918e2|  acs730-workstation             |  172.31.19.152 |  running |  t3.medium  |
+|  i-08cdf8b01440c6003|  acs730-final-staging-frontend  |  172.31.31.79  |  running |  t3.micro   |
+|  i-08c1a396694a2357a|  acs730-final-prod-frontend     |  172.31.45.46  |  running |  t3.micro   |
+|  i-052a127b677d6aec6|  acs730-final-dev-frontend      |  172.31.87.151 |  running |  t3.micro   |
++---------------------+---------------------------------+----------------+----------+-------------+
+===== VERIFY WORKSTATION SECURITY RULES =====
+-------------------------------------------------------------------
+|                   DescribeSecurityGroupRules                    |
++-----------+---------+--------+------------------------+---------+
+|   CIDR    | Egress  | From   |       SourceSG         |   To    |
++-----------+---------+--------+------------------------+---------+
+|  None     |  False  |  18081 |  sg-05609a25b4f28bc5f  |  18081  |
+|  0.0.0.0/0|  True   |  -1    |  None                  |  -1     |
+|  None     |  False  |  18082 |  sg-095a88e754a7c8d92  |  18082  |
+|  None     |  False  |  18083 |  sg-07517c8357689f50d  |  18083  |
+|  0.0.0.0/0|  False  |  22    |  None                  |  22     |
++-----------+---------+--------+------------------------+---------+
+===== VERIFY KUBERNETES DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           24m
+final-project-staging   final-api                2/2     2            2           24m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== MULTI-ENVIRONMENT DEPLOYMENT COMPLETED =====

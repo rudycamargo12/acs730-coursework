@@ -1,0 +1,8 @@
+---
+- name: Configure Final Project frontend
+  hosts: role_frontend
+  become: true
+  gather_facts: true
+
+  roles:
+    - frontend

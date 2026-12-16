@@ -1,0 +1,418 @@
+===== CURRENT GIT BRANCH =====
+final-project-implementation
+?? final-project/ansible/
+?? final-project/app/
+?? final-project/evidence/
+?? final-project/k8s/
+?? final-project/monitoring/
+?? final-project/scripts/
+?? final-project/terraform/
+?? lab7/evidence/week10-deploy-green.jpg
+?? lab7/evidence/week10-deploy-red.jpg
+?? lab7/evidence/week10-runner-idle.jpg
+?? midterm-practice/terraform/.terraform.lock.hcl
+===== GITHUB AUTHENTICATION =====
+github.com
+  ✓ Logged in to github.com account rudycamargo12 (/home/ec2-user/.config/gh/hosts.yml)
+  - Active account: true
+  - Git operations protocol: https
+  - Token: gho_************************************
+  - Token scopes: 'gist', 'read:org', 'repo', 'workflow'
+===== GITHUB REGISTERED RUNNERS =====
+{"runners":[],"total_count":0}
+===== LOCAL RUNNER DIRECTORY =====
+total 108K
+drwxr-xr-x.  6 ec2-user ec2-user  16K Dec 12 02:31 .
+drwx------. 18 ec2-user ec2-user  16K Dec 16 02:46 ..
+-rw-r--r--.  1 ec2-user ec2-user   13 Dec 12 02:10 .env
+-rw-r--r--.  1 ec2-user ec2-user   95 Dec 12 02:31 .path
+drwxr-xr-x.  4 ec2-user ec2-user  16K Dec 12 02:31 _diag
+drwxr-xr-x.  7 ec2-user ec2-user   97 Dec 12 02:20 _work
+drwxr-xr-x. 17 ec2-user ec2-user  16K Dec 12 02:10 bin
+-rwxr-xr-x.  1 ec2-user ec2-user 2.5K Dec 10 10:38 config.sh
+-rwxr-xr-x.  1 ec2-user ec2-user  646 Dec 10 10:38 env.sh
+drwxr-xr-x.  4 ec2-user ec2-user   41 Dec 10 10:39 externals
+-rw-r--r--.  1 ec2-user ec2-user 1.9K Dec 10 10:38 run-helper.cmd.template
+-rwxr-xr-x.  1 ec2-user ec2-user 2.9K Dec 10 10:38 run-helper.sh.template
+-rwxr-xr-x.  1 ec2-user ec2-user 2.9K Dec 10 10:38 run.sh
+-rwxr-xr-x.  1 ec2-user ec2-user  532 Dec 12 02:10 runsvc.sh
+-rwxr-xr-x.  1 ec2-user ec2-user  751 Dec 10 10:38 safe_sleep.sh
+-rwxr-xr-x.  1 ec2-user ec2-user 5.2K Dec 12 02:10 svc.sh
+===== RUNNER PROCESSES =====
+===== RUNNER SYSTEMD SERVICES =====
+UNIT FILE STATE PRESET
+
+0 unit files listed.
+===== EXISTING GITHUB WORKFLOWS =====
+Assignment 1 Multi-Environment Deployment	active	432878371
+Assignment 2 - Terraform Ansible and Packer	active	441078510
+Reusable Docker Build	active	393611640
+Lab 3 CI	active	379243307
+Lab 3 Deploy	active	379243308
+Lab 4 CI	active	393600223
+Lab 5 CI	active	409683224
+Lab 6 - Configure Web Server	active	425280272
+Lab 7 - Kubernetes CI	active	450616215
+Lab 7 - Kubernetes Deployment	active	450617778
+Lab 8 - Infrastructure Security Policy	active	452990269
+Midterm Practice CI	active	408795597
+Midterm Practice Terraform (LocalStack)	active	408795599
+===== REQUIRED BRANCH PROTECTION CHECKS =====
+{"url":"https://api.github.com/repos/rudycamargo12/acs730-coursework/branches/main/protection/required_status_checks","strict":true,"contexts":["Validate Terraform (dev)","Validate Terraform (staging)","Validate Terraform (prod)","tfsec (HIGH and above)"],"contexts_url":"https://api.github.com/repos/rudycamargo12/acs730-coursework/branches/main/protection/required_status_checks/contexts","checks":[{"context":"Validate Terraform (dev)","app_id":15368},{"context":"Validate Terraform (staging)","app_id":15368},{"context":"Validate Terraform (prod)","app_id":15368},{"context":"tfsec (HIGH and above)","app_id":15368}]}===== EXISTING SECURITY WORKFLOW =====
+name: Lab 8 - Infrastructure Security Policy
+
+on:
+  pull_request:
+    branches:
+      - main
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tfsec:
+    name: tfsec (HIGH and above)
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install tfsec
+        run: |
+          curl -fL \
+            https://github.com/aquasecurity/tfsec/releases/download/v1.28.14/tfsec-linux-amd64 \
+            -o /tmp/tfsec
+          sudo install -m 0755 /tmp/tfsec /usr/local/bin/tfsec
+          tfsec --version
+
+      - name: tfsec scan (lab8)
+        run: tfsec lab8 --minimum-severity HIGH --no-color
+
+      - name: Install Gitleaks
+        shell: bash
+        run: |
+          curl -fsSL https://github.com/gitleaks/gitleaks/releases/download/v8.24.3/gitleaks_8.24.3_linux_x64.tar.gz -o /tmp/gitleaks.tar.gz
+          tar -xzf /tmp/gitleaks.tar.gz -C /tmp gitleaks
+          sudo install -m 0755 /tmp/gitleaks /usr/local/bin/gitleaks
+          gitleaks version
+
+      - name: Gitleaks full history scan
+        shell: bash
+        run: |
+          gitleaks git . --log-opts="--all" --redact=100 --no-banner
+
+      - name: Scan Git history for sensitive files
+        shell: bash
+        run: |
+          git log --all --name-only --format= | sort -u > /tmp/history-files.txt
+
+          python3 - <<'PY'
+          import re
+          import sys
+          import subprocess
+
+          pattern = re.compile(
+              r'(^|/)(\.env($|\.)|credentials$|id_rsa$|id_ed25519$)'
+              r'|\.(pem|key|p12|pfx|tfstate)(\.|$)',
+              re.IGNORECASE
+          )
+
+          known_state = "midterm-practice/terraform/terraform.tfstate"
+
+          with open("/tmp/history-files.txt") as file:
+              findings = [
+                  path.strip() for path in file
+                  if pattern.search(path.strip())
+              ]
+
+          unexpected = []
+
+          for path in findings:
+              if path == known_state:
+                  print("Known historical state:", path)
+              else:
+                  print("Unexpected sensitive file:", path)
+                  unexpected.append(path)
+
+          tracked = subprocess.check_output(
+              ["git", "ls-files"], text=True
+          ).splitlines()
+
+          for path in tracked:
+              if pattern.search(path):
+                  print("Sensitive file currently tracked:", path)
+                  unexpected.append(path)
+
+          if unexpected:
+              sys.exit(1)
+
+          print("Historical filename scan passed.")
+          PY
+
+      - name: Scan Git history for credential patterns
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import subprocess
+          import re
+          import sys
+
+          pattern = re.compile(
+              r'AKIA[0-9A-Z]{16}|ASIA[0-9A-Z]{16}'
+              r'|-----BEGIN (?:[A-Z]+ )*PRIVATE KEY-----'
+          )
+
+          history = subprocess.check_output(
+              ["git", "log", "--all", "-p", "--format=",
+               "--no-ext-diff", "--no-textconv"],
+              text=True,
+              errors="replace"
+          )
+
+          known_example = "AKIAIOSFODNN7EXAMPLE"
+
+          findings = set(pattern.findall(history))
+          unexpected = findings - {known_example}
+
+          print("Known AWS example detected:",
+                known_example in findings)
+          print("Unexpected credential patterns:", len(unexpected))
+
+          if unexpected:
+              print("Potential secrets detected. Review required.")
+              sys.exit(1)
+
+          print("Historical credential scan passed.")
+          PY
+
+  iam-permission-test:
+    name: IAM permission comparison
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: us-east-1
+
+      - name: Verify CI identity
+        run: aws sts get-caller-identity
+
+      - name: Test IAM policy creation
+        shell: bash
+        run: |
+          POLICY_NAME="lab8-ci-test-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+
+          if aws iam create-policy \
+            --policy-name "$POLICY_NAME" \
+            --policy-document file://lab8/policies/lab8-deploy-policy.json \
+            > /tmp/iam-result.txt 2>&1; then
+
+            cat /tmp/iam-result.txt
+
+            POLICY_ARN=$(python3 -c 'import json; print(json.load(open("/tmp/iam-result.txt"))["Policy"]["Arn"])')
+
+            echo "IAM policy creation succeeded."
+            echo "Removing temporary test policy."
+
+            aws iam delete-policy --policy-arn "$POLICY_ARN"
+
+          else
+            cat /tmp/iam-result.txt
+
+            if grep -q 'AccessDenied' /tmp/iam-result.txt; then
+              echo "Expected IAM permission restriction confirmed."
+            else
+              echo "Unexpected AWS error."
+              exit 1
+            fi
+          fi
+===== EXISTING ASSIGNMENT 1 WORKFLOW =====
+name: Assignment 1 Multi-Environment Deployment
+
+on:
+  pull_request:
+    paths:
+      - 'assignment1/**'
+      - 'assignment2/**'
+      - 'lab7/**'
+      - 'lab8/**'
+      - '.github/workflows/assignment1-deploy.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'assignment1/terraform/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: assignment1-deploy
+  cancel-in-progress: false
+
+jobs:
+  validate:
+    name: Validate Terraform
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        environment: [dev, staging, prod]
+
+    defaults:
+      run:
+        working-directory: assignment1/terraform/${{ matrix.environment }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.3"
+          terraform_wrapper: false
+
+      - name: Terraform Format
+        run: terraform fmt -check -recursive ..
+
+      - name: Terraform Init
+        run: terraform init -backend=false -input=false
+
+      - name: Terraform Validate
+        run: terraform validate
+
+  staging:
+    name: Deploy Staging
+    needs: validate
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: staging
+
+    defaults:
+      run:
+        working-directory: assignment1/terraform/staging
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.3"
+          terraform_wrapper: false
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -input=false tfplan
+
+      - name: Verify Staging Website
+        run: |
+          URL=$(terraform output -raw website_url)
+          curl --fail --show-error --retry 20 --retry-delay 15 --retry-all-errors --max-time 10 "$URL"
+
+  prod:
+    name: Deploy Production
+    needs: staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: prod
+
+    defaults:
+      run:
+        working-directory: assignment1/terraform/prod
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: "1.10.3"
+          terraform_wrapper: false
+
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-session-token: ${{ secrets.AWS_SESSION_TOKEN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      - name: Terraform Plan
+        run: terraform plan -input=false -out=tfplan
+
+      - name: Terraform Apply
+        run: terraform apply -input=false tfplan
+
+      - name: Verify Production Website
+        run: |
+          URL=$(terraform output -raw website_url)
+          curl --fail --show-error --retry 20 --retry-delay 15 --retry-all-errors --max-time 10 "$URL"
+===== KUBERNETES CONTEXT =====
+kind-acs730-lab7
+NAME                        STATUS   ROLES           AGE    VERSION
+acs730-lab7-control-plane   Ready    control-plane   4d1h   v1.32.2
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           45m
+final-project-staging   final-api                2/2     2            2           45m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== DOCKER ACCESS =====
+Server Version: 25.0.16
+===== AWS INSTANCE PROFILE AUTHENTICATION =====
+{
+    "UserId": "AROARMQLQOW77YINDR7RO:i-0c87de5311c9918e2",
+    "Account": "095587169727",
+    "Arn": "arn:aws:sts::095587169727:assumed-role/LabRole/i-0c87de5311c9918e2"
+}
+===== MONITORING TIMER =====
+active
+===== AVAILABLE SYSTEM RESOURCES =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.1Gi       644Mi        11Mi       2.0Gi       2.4Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1010M  88% /
+2
+===== RUNNER VERSION =====
+2.339.0
+===== RUNNER PREREQUISITES COMPLETED =====

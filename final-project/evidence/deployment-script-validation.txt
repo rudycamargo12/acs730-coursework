@@ -1,0 +1,14 @@
+===== CREATE AUTOMATED DEPLOYMENT SCRIPT =====
+===== VALIDATE DEPLOYMENT SCRIPT SYNTAX =====
+Bash syntax validation: PASS
+===== VALIDATE AUTHENTICATION SCRIPT =====
+Authentication script validation: PASS
+===== VERIFY SCRIPT FILES =====
+total 20K
+drwxr-xr-x. 2 ec2-user ec2-user   42 Dec 15 03:58 __pycache__
+-rw-r--r--. 1 ec2-user ec2-user 1.9K Dec 15 03:58 backend_proxy.py
+-rwxr-xr-x. 1 ec2-user ec2-user 1.3K Dec 16 03:23 create-kubeconfig.sh
+-rwxr-xr-x. 1 ec2-user ec2-user 5.7K Dec 16 03:24 deploy.sh
+-rw-r--r--. 1 ec2-user ec2-user  564 Dec 15 03:59 final-backend-proxy@.service
+===== VERIFY GIT DIFF =====
+===== DEPLOYMENT SCRIPT CREATION SUCCESSFUL =====

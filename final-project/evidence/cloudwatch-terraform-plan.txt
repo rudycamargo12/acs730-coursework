@@ -1,0 +1,228 @@
+===== CREATE CLOUDWATCH ALARM MODULE =====
+===== TERRAFORM FORMATTING =====
+===== SECURITY SCANNING =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             471.418µs
+  parsing              21.556314ms
+  adaptation           717.503µs
+  checks               59.435359ms
+  total                82.180594ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    7
+  blocks processed     100
+  files read           32
+
+  results
+  ──────────────────────────────────────────
+  passed               20
+  ignored              20
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== TERRAFORM VALIDATE: dev =====
+Success! The configuration is valid.
+
+===== TERRAFORM MONITORING PLAN: dev =====
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-05609a25b4f28bc5f]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-052a127b677d6aec6]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0c46d6a0586a0a2b6]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_cloudwatch_metric_alarm.application_health will be created
+  + resource "aws_cloudwatch_metric_alarm" "application_health" {
+      + actions_enabled                       = true
+      + alarm_description                     = "End-to-end frontend and Kubernetes API health for dev"
+      + alarm_name                            = "acs730-final-dev-application-health"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + datapoints_to_alarm                   = 2
+      + dimensions                            = {
+          + "Environment" = "dev"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "ApplicationHealthy"
+      + namespace                             = "ACS730/FinalProject"
+      + period                                = 60
+      + statistic                             = "Minimum"
+      + tags                                  = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-dev-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                              = {
+          + "Environment" = "dev"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-dev-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "breaching"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: monitoring.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "monitoring.tfplan"
+===== VERIFY PLANNED ACTIONS: dev =====
+Plan verification: PASS
+Only one CloudWatch alarm will be created
+No existing resources will be modified or destroyed
+===== TERRAFORM VALIDATE: staging =====
+Success! The configuration is valid.
+
+===== TERRAFORM MONITORING PLAN: staging =====
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-095a88e754a7c8d92]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0cc59f98889778881]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-08cdf8b01440c6003]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_cloudwatch_metric_alarm.application_health will be created
+  + resource "aws_cloudwatch_metric_alarm" "application_health" {
+      + actions_enabled                       = true
+      + alarm_description                     = "End-to-end frontend and Kubernetes API health for staging"
+      + alarm_name                            = "acs730-final-staging-application-health"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + datapoints_to_alarm                   = 2
+      + dimensions                            = {
+          + "Environment" = "staging"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "ApplicationHealthy"
+      + namespace                             = "ACS730/FinalProject"
+      + period                                = 60
+      + statistic                             = "Minimum"
+      + tags                                  = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                              = {
+          + "Environment" = "staging"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-staging-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "breaching"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: monitoring.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "monitoring.tfplan"
+===== VERIFY PLANNED ACTIONS: staging =====
+Plan verification: PASS
+Only one CloudWatch alarm will be created
+No existing resources will be modified or destroyed
+===== TERRAFORM VALIDATE: prod =====
+Success! The configuration is valid.
+
+===== TERRAFORM MONITORING PLAN: prod =====
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-07517c8357689f50d]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0b81d4a3de1067d92]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-08c1a396694a2357a]
+
+Terraform used the selected providers to generate the following execution
+plan. Resource actions are indicated with the following symbols:
+  + create
+
+Terraform will perform the following actions:
+
+  # module.frontend.aws_cloudwatch_metric_alarm.application_health will be created
+  + resource "aws_cloudwatch_metric_alarm" "application_health" {
+      + actions_enabled                       = true
+      + alarm_description                     = "End-to-end frontend and Kubernetes API health for prod"
+      + alarm_name                            = "acs730-final-prod-application-health"
+      + arn                                   = (known after apply)
+      + comparison_operator                   = "LessThanThreshold"
+      + datapoints_to_alarm                   = 2
+      + dimensions                            = {
+          + "Environment" = "prod"
+        }
+      + evaluate_low_sample_count_percentiles = (known after apply)
+      + evaluation_periods                    = 2
+      + id                                    = (known after apply)
+      + metric_name                           = "ApplicationHealthy"
+      + namespace                             = "ACS730/FinalProject"
+      + period                                = 60
+      + statistic                             = "Minimum"
+      + tags                                  = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + tags_all                              = {
+          + "Environment" = "prod"
+          + "ManagedBy"   = "Terraform"
+          + "Name"        = "acs730-final-prod-application-health"
+          + "Project"     = "acs730-final-project"
+          + "Role"        = "frontend"
+        }
+      + threshold                             = 1
+      + treat_missing_data                    = "breaching"
+    }
+
+Plan: 1 to add, 0 to change, 0 to destroy.
+
+─────────────────────────────────────────────────────────────────────────────
+
+Saved the plan to: monitoring.tfplan
+
+To perform exactly these actions, run the following command to apply:
+    terraform apply "monitoring.tfplan"
+===== VERIFY PLANNED ACTIONS: prod =====
+Plan verification: PASS
+Only one CloudWatch alarm will be created
+No existing resources will be modified or destroyed
+===== CLOUDWATCH ALARM CONFIGURATION VALIDATED =====

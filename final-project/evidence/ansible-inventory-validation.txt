@@ -1,0 +1,33 @@
+===== CREATE ANSIBLE CONFIGURATION =====
+===== CREATE DYNAMIC INVENTORY =====
+===== CREATE SSM CONNECTION SETTINGS =====
+===== VALIDATE ANSIBLE CONFIGURATION =====
+ansible [core 2.15.13]
+  config file = /home/ec2-user/acs730-coursework/final-project/ansible/ansible.cfg
+  configured module search path = ['/home/ec2-user/.ansible/plugins/modules', '/usr/share/ansible/plugins/modules']
+  ansible python module location = /home/ec2-user/.local/lib/python3.9/site-packages/ansible
+  ansible collection location = /home/ec2-user/.ansible/collections:/usr/share/ansible/collections
+  executable location = /home/ec2-user/.local/bin/ansible
+  python version = 3.9.25 (main, Jul 15 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-5)] (/usr/bin/python3)
+  jinja version = 3.1.6
+  libyaml = True
+===== DYNAMIC INVENTORY GRAPH =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+===== DYNAMIC INVENTORY DETAILS =====
+{
+    "_meta": {
+        "hostvars": {}
+    },
+    "all": {
+        "children": [
+            "ungrouped",
+            "aws_ec2"
+        ]
+    }
+}
+===== CONFIGURATION FILES =====
+./ansible.cfg
+./group_vars/all.yml
+./inventory/aws_ec2.yml

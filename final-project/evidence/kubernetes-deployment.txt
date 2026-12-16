@@ -1,0 +1,47 @@
+===== VERIFY KUBERNETES CONTEXT =====
+kind-acs730-lab7
+===== LOAD BACKEND IMAGE INTO KIND =====
+Image: "acs730-final-api:1.0.0" with ID "sha256:bd18d38bf52457a15f48c01982f98625604a303c6d7d8e179296d7fa82ee1eda" not yet present on node "acs730-lab7-control-plane", loading...
+===== CREATE PROJECT NAMESPACE =====
+namespace/final-project-dev created
+===== DEPLOY BACKEND API =====
+deployment.apps/final-api created
+===== CREATE BACKEND SERVICE =====
+service/final-api created
+===== WAIT FOR DEPLOYMENT =====
+Waiting for deployment "final-api" rollout to finish: 0 of 2 updated replicas are available...
+Waiting for deployment "final-api" rollout to finish: 1 of 2 updated replicas are available...
+deployment "final-api" successfully rolled out
+===== VERIFY DEPLOYMENT =====
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE   CONTAINERS   IMAGES                   SELECTOR
+deployment.apps/final-api   2/2     2            2           7s    api          acs730-final-api:1.0.0   app=final-api
+
+NAME                             READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+pod/final-api-7d84b5fd87-c2gqd   1/1     Running   0          7s    10.244.0.8   acs730-lab7-control-plane   <none>           <none>
+pod/final-api-7d84b5fd87-ckwwj   1/1     Running   0          7s    10.244.0.7   acs730-lab7-control-plane   <none>           <none>
+
+NAME                TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE   SELECTOR
+service/final-api   ClusterIP   10.96.171.168   <none>        80/TCP    7s    app=final-api
+===== VERIFY SERVICE ENDPOINTS =====
+NAME              ADDRESSTYPE   PORTS   ENDPOINTS               AGE
+final-api-r64qz   IPv4          8000    10.244.0.8,10.244.0.7   7s
+===== BACKEND LOGS =====
+[2026-12-15 03:42:13 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 03:42:13 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 03:42:13 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 03:42:13 +0000] [14] [INFO] Booting worker with pid: 14
+[2026-12-15 03:42:13 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 03:42:13 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 03:42:13 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 03:42:13 +0000] [14] [INFO] Booting worker with pid: 14
+===== VERIFY EXISTING LAB 7 =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           3d1h
+
+NAME                            READY   STATUS    RESTARTS      AGE
+pod/lab7-web-5d76f9f4b7-fwwlz   1/1     Running   2 (31m ago)   3d1h
+pod/lab7-web-5d76f9f4b7-ppp9f   1/1     Running   2 (31m ago)   3d1h
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.1G  914M  89% /
+===== KUBERNETES DEPLOYMENT SUCCESSFUL =====

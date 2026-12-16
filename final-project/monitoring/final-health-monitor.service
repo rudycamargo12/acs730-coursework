@@ -1,0 +1,16 @@
+[Unit]
+Description=ACS730 Final Project Application Health Monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=ec2-user
+Environment=AWS_DEFAULT_REGION=us-east-1
+Environment=AWS_PAGER=
+ExecStart=/usr/bin/python3 /opt/acs730-final-monitor/health_monitor.py
+TimeoutStartSec=120
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

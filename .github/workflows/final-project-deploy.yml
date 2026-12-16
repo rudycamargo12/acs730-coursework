@@ -1,0 +1,51 @@
+name: Final Project - Continuous Deployment
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'final-project/**'
+      - '.github/workflows/final-project-deploy.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: final-project-deployment
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy Final Project
+    if: github.ref == 'refs/heads/main'
+    runs-on: final-project
+    timeout-minutes: 45
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Verify Runner
+        run: |
+          hostname
+          whoami
+          df -h /
+
+      - name: Deploy All Environments
+        shell: bash
+        run: |
+          set -euo pipefail
+          bash final-project/scripts/deploy.sh 2>&1 | tee "$RUNNER_TEMP/final-project-deployment.log"
+
+      - name: Upload Deployment Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-project-deployment-${{ github.run_id }}
+          path: ${{ runner.temp }}/final-project-deployment.log
+          retention-days: 14
+          if-no-files-found: warn
