@@ -1,0 +1,11 @@
+[Unit]
+Description=Run ACS730 Application Health Monitor Every Minute
+
+[Timer]
+OnCalendar=*-*-* *:*:00
+AccuracySec=1s
+Persistent=true
+Unit=final-health-monitor.service
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,157 @@
+===== VERIFY SAVED PLAN: dev =====
+Safe plan verification: PASS
+===== DEPLOY CLOUDWATCH ALARM: dev =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creating...
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creation complete after 0s [id=acs730-final-dev-application-health]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-052a127b677d6aec6"
+private_ip = "172.31.87.151"
+security_group_id = "sg-05609a25b4f28bc5f"
+website_url = "http://172.31.87.151"
+===== VERIFY SAVED PLAN: staging =====
+Safe plan verification: PASS
+===== DEPLOY CLOUDWATCH ALARM: staging =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creating...
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creation complete after 0s [id=acs730-final-staging-application-health]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08cdf8b01440c6003"
+private_ip = "172.31.31.79"
+security_group_id = "sg-095a88e754a7c8d92"
+website_url = "http://172.31.31.79"
+===== VERIFY SAVED PLAN: prod =====
+Safe plan verification: PASS
+===== DEPLOY CLOUDWATCH ALARM: prod =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creating...
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Creation complete after 0s [id=acs730-final-prod-application-health]
+
+Apply complete! Resources: 1 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08c1a396694a2357a"
+private_ip = "172.31.45.46"
+security_group_id = "sg-07517c8357689f50d"
+website_url = "http://172.31.45.46"
+===== WAIT FOR CLOUDWATCH ALARM EVALUATION =====
+===== ATTEMPT 1 =====
+-----------------------------------------------------------------------------------------------------
+|                                          DescribeAlarms                                           |
++--------------------+-------------------------------------------+--------------------+-------------+
+|       Metric       |                   Name                    |       State        |  Threshold  |
++--------------------+-------------------------------------------+--------------------+-------------+
+|  ApplicationHealthy|  acs730-final-dev-application-health      |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-prod-application-health     |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-staging-application-health  |  INSUFFICIENT_DATA |  1.0        |
++--------------------+-------------------------------------------+--------------------+-------------+
+===== ATTEMPT 2 =====
+-----------------------------------------------------------------------------------------------------
+|                                          DescribeAlarms                                           |
++--------------------+-------------------------------------------+--------------------+-------------+
+|       Metric       |                   Name                    |       State        |  Threshold  |
++--------------------+-------------------------------------------+--------------------+-------------+
+|  ApplicationHealthy|  acs730-final-dev-application-health      |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-prod-application-health     |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-staging-application-health  |  OK                |  1.0        |
++--------------------+-------------------------------------------+--------------------+-------------+
+===== ATTEMPT 3 =====
+-----------------------------------------------------------------------------------------------------
+|                                          DescribeAlarms                                           |
++--------------------+-------------------------------------------+--------------------+-------------+
+|       Metric       |                   Name                    |       State        |  Threshold  |
++--------------------+-------------------------------------------+--------------------+-------------+
+|  ApplicationHealthy|  acs730-final-dev-application-health      |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-prod-application-health     |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-staging-application-health  |  OK                |  1.0        |
++--------------------+-------------------------------------------+--------------------+-------------+
+===== ATTEMPT 4 =====
+-----------------------------------------------------------------------------------------------------
+|                                          DescribeAlarms                                           |
++--------------------+-------------------------------------------+--------------------+-------------+
+|       Metric       |                   Name                    |       State        |  Threshold  |
++--------------------+-------------------------------------------+--------------------+-------------+
+|  ApplicationHealthy|  acs730-final-dev-application-health      |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-prod-application-health     |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-staging-application-health  |  OK                |  1.0        |
++--------------------+-------------------------------------------+--------------------+-------------+
+===== ATTEMPT 5 =====
+-----------------------------------------------------------------------------------------------------
+|                                          DescribeAlarms                                           |
++--------------------+-------------------------------------------+--------------------+-------------+
+|       Metric       |                   Name                    |       State        |  Threshold  |
++--------------------+-------------------------------------------+--------------------+-------------+
+|  ApplicationHealthy|  acs730-final-dev-application-health      |  INSUFFICIENT_DATA |  1.0        |
+|  ApplicationHealthy|  acs730-final-prod-application-health     |  OK                |  1.0        |
+|  ApplicationHealthy|  acs730-final-staging-application-health  |  OK                |  1.0        |
++--------------------+-------------------------------------------+--------------------+-------------+
+===== ATTEMPT 6 =====
+-----------------------------------------------------------------------------------------
+|                                    DescribeAlarms                                     |
++---------------------+-------------------------------------------+--------+------------+
+|       Metric        |                   Name                    | State  | Threshold  |
++---------------------+-------------------------------------------+--------+------------+
+|  ApplicationHealthy |  acs730-final-dev-application-health      |  OK    |  1.0       |
+|  ApplicationHealthy |  acs730-final-prod-application-health     |  OK    |  1.0       |
+|  ApplicationHealthy |  acs730-final-staging-application-health  |  OK    |  1.0       |
++---------------------+-------------------------------------------+--------+------------+
+All three CloudWatch alarms are OK
+===== CLOUDWATCH ALARM DETAILS =====
+[
+    {
+        "Name": "acs730-final-dev-application-health",
+        "State": "OK",
+        "Reason": "Threshold Crossed: 2 out of the last 2 datapoints [1.0 (16/12/26 03:14:00), 1.0 (16/12/26 03:13:00)] were not less than the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).",
+        "Metric": "ApplicationHealthy",
+        "Period": 60,
+        "EvaluationPeriods": 2,
+        "MissingData": "breaching"
+    },
+    {
+        "Name": "acs730-final-prod-application-health",
+        "State": "OK",
+        "Reason": "Threshold Crossed: 2 out of the last 2 datapoints [1.0 (16/12/26 03:13:00), 1.0 (16/12/26 03:12:00)] were not less than the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).",
+        "Metric": "ApplicationHealthy",
+        "Period": 60,
+        "EvaluationPeriods": 2,
+        "MissingData": "breaching"
+    },
+    {
+        "Name": "acs730-final-staging-application-health",
+        "State": "OK",
+        "Reason": "Threshold Crossed: 2 out of the last 2 datapoints [1.0 (16/12/26 03:12:00), 1.0 (16/12/26 03:11:00)] were not less than the threshold (1.0) (minimum 1 datapoint for ALARM -> OK transition).",
+        "Metric": "ApplicationHealthy",
+        "Period": 60,
+        "EvaluationPeriods": 2,
+        "MissingData": "breaching"
+    }
+]
+===== VERIFY MONITORING TIMER =====
+enabled
+active
+===== VERIFY EC2 INSTANCES =====
+-----------------------------------------------------------
+|                    DescribeInstances                    |
++--------------------------------+----------+-------------+
+|              Name              |  State   |    Type     |
++--------------------------------+----------+-------------+
+|  acs730-workstation            |  running |  t3.medium  |
+|  acs730-final-staging-frontend |  running |  t3.micro   |
+|  acs730-final-prod-frontend    |  running |  t3.micro   |
+|  acs730-final-dev-frontend     |  running |  t3.micro   |
++--------------------------------+----------+-------------+
+===== VERIFY KUBERNETES DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           42m
+final-project-staging   final-api                2/2     2            2           42m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== CLOUDWATCH MONITORING DEPLOYMENT SUCCESSFUL =====

@@ -1,0 +1,350 @@
+===== APPLICATION SOURCE =====
+import os
+import socket
+from datetime import datetime, timezone
+
+from flask import Flask
+
+app = Flask(__name__)
+
+VERSION = os.environ.get("APP_VERSION", "1.0.0")
+ENVIRONMENT = os.environ.get("APP_ENV", "dev")
+
+
+@app.get("/")
+def index():
+    return {
+        "application": "Cloud Infrastructure Health Dashboard",
+        "service": "backend-api",
+        "version": VERSION
+    }, 200
+
+
+@app.get("/healthz")
+def healthz():
+    return {
+        "status": "ok",
+        "version": VERSION
+    }, 200
+
+
+@app.get("/readyz")
+def readyz():
+    return {
+        "status": "ready"
+    }, 200
+
+
+@app.get("/api/status")
+def status():
+    return {
+        "application": "Cloud Infrastructure Health Dashboard",
+        "service": "backend-api",
+        "status": "healthy",
+        "version": VERSION,
+        "environment": ENVIRONMENT,
+        "hostname": socket.gethostname(),
+        "timestamp": datetime.now(timezone.utc).isoformat()
+    }, 200
+===== APPLICATION UNIT TESTS =====
+from app import app
+
+
+def test_index():
+    with app.test_client() as client:
+        response = client.get("/")
+        assert response.status_code == 200
+        assert response.json["service"] == "backend-api"
+
+
+def test_healthz():
+    with app.test_client() as client:
+        response = client.get("/healthz")
+        assert response.status_code == 200
+        assert response.json["status"] == "ok"
+
+
+def test_readyz():
+    with app.test_client() as client:
+        response = client.get("/readyz")
+        assert response.status_code == 200
+        assert response.json["status"] == "ready"
+
+
+def test_api_status():
+    with app.test_client() as client:
+        response = client.get("/api/status")
+        assert response.status_code == 200
+        assert response.json["status"] == "healthy"
+        assert "version" in response.json
+        assert "environment" in response.json
+        assert "hostname" in response.json
+        assert "timestamp" in response.json
+
+
+def test_unknown_endpoint():
+    with app.test_client() as client:
+        response = client.get("/invalid")
+        assert response.status_code == 404
+===== PYTHON DEPENDENCIES =====
+flask==3.0.3
+gunicorn==22.0.0
+pytest==8.3.3
+===== APPLICATION DOCKERFILE =====
+FROM python:3.12-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+COPY requirements.txt .
+
+RUN pip install --no-cache-dir -r requirements.txt
+
+RUN useradd --create-home appuser
+
+COPY --chown=appuser:appuser app.py .
+
+USER appuser
+
+EXPOSE 8000
+
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "app:app"]
+===== KUBERNETES DEPLOYMENT MANIFEST =====
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: final-api
+  namespace: final-project-dev
+  labels:
+    app: final-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: final-api
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  template:
+    metadata:
+      labels:
+        app: final-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: api
+          image: acs730-final-api:1.0.0
+          imagePullPolicy: Never
+          ports:
+            - name: http
+              containerPort: 8000
+          env:
+            - name: APP_VERSION
+              value: "1.0.0"
+            - name: APP_ENV
+              value: "dev"
+          resources:
+            requests:
+              cpu: 50m
+              memory: 64Mi
+            limits:
+              cpu: 250m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          readinessProbe:
+            httpGet:
+              path: /readyz
+              port: http
+            initialDelaySeconds: 3
+            periodSeconds: 5
+            timeoutSeconds: 2
+            failureThreshold: 3
+===== ANSIBLE CONFIGURATION =====
+[defaults]
+inventory = inventory/aws_ec2.yml
+roles_path = roles
+retry_files_enabled = False
+interpreter_python = auto_silent
+remote_tmp = /tmp/.ansible
+timeout = 60
+---
+- name: Configure Final Project frontend
+  hosts: role_frontend
+  become: true
+  gather_facts: true
+
+  roles:
+    - frontend
+---
+ansible_connection: community.aws.aws_ssm
+ansible_aws_ssm_region: us-east-1
+ansible_aws_ssm_bucket_name: acs730-final-ssm-095587169727
+ansible_aws_ssm_timeout: 60
+ansible_user: ec2-user
+ansible_python_interpreter: /usr/bin/python3
+
+backend_host: "172.31.19.152"
+
+backend_ports:
+  dev: 18081
+  staging: 18082
+  prod: 18083
+===== TERRAFORM BACKEND CONFIGURATION =====
+===== ENVIRONMENT: dev =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "dev/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+output "instance_id" {
+  description = "Frontend instance ID"
+  value       = module.frontend.instance_id
+}
+
+output "private_ip" {
+  description = "Frontend private IP address"
+  value       = module.frontend.private_ip
+}
+
+output "security_group_id" {
+  description = "Frontend security group ID"
+  value       = module.frontend.security_group_id
+}
+
+output "website_url" {
+  description = "Private frontend website URL"
+  value       = module.frontend.website_url
+}
+===== ENVIRONMENT: staging =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "staging/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+output "instance_id" {
+  description = "Frontend instance ID"
+  value       = module.frontend.instance_id
+}
+
+output "private_ip" {
+  description = "Frontend private IP address"
+  value       = module.frontend.private_ip
+}
+
+output "security_group_id" {
+  description = "Frontend security group ID"
+  value       = module.frontend.security_group_id
+}
+
+output "website_url" {
+  description = "Private frontend website URL"
+  value       = module.frontend.website_url
+}
+===== ENVIRONMENT: prod =====
+terraform {
+  backend "s3" {
+    bucket       = "acs730-final-tfstate-095587169727"
+    key          = "prod/terraform.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}
+output "instance_id" {
+  description = "Frontend instance ID"
+  value       = module.frontend.instance_id
+}
+
+output "private_ip" {
+  description = "Frontend private IP address"
+  value       = module.frontend.private_ip
+}
+
+output "security_group_id" {
+  description = "Frontend security group ID"
+  value       = module.frontend.security_group_id
+}
+
+output "website_url" {
+  description = "Private frontend website URL"
+  value       = module.frontend.website_url
+}
+===== TERRAFORM PROVIDER CACHE =====
+675M	/home/ec2-user/.terraform.d/plugin-cache
+===== PYTHON TESTING TOOLS =====
+Python 3.9.25
+/usr/bin/python3: No module named pytest
+===== REQUIRED EXECUTABLES =====
+/usr/local/bin/terraform
+/home/ec2-user/.local/bin/ansible
+/home/ec2-user/.local/bin/ansible-playbook
+/home/ec2-user/.local/bin/ansible-inventory
+/usr/bin/docker
+/usr/local/bin/kind
+/usr/local/bin/kubectl
+/usr/bin/aws
+/usr/local/bin/tfsec
+/usr/bin/curl
+/usr/bin/python3
+/usr/bin/git
+===== EXISTING DOCKER IMAGES =====
+REPOSITORY         TAG                                        IMAGE ID       CREATED         SIZE
+acs730-final-api   1.0.0                                      bd18d38bf524   24 hours ago    130MB
+acs730-midterm     local                                      849b5e7dec6e   5 weeks ago     135MB
+acs730-lab4        6a982862b8def050b88b666690db64a71e182f9c   359beffc6ebe   7 weeks ago     130MB
+acs730-lab4        optimized                                  359beffc6ebe   7 weeks ago     130MB
+python             3.12-slim-bookworm                         3c4d812a6efe   8 weeks ago     124MB
+kindest/node       v1.32.2                                    5f5ba64589a5   21 months ago   1.04GB
+===== EXISTING KUBERNETES IMAGES =====
+acs730-final-api:1.0.0
+acs730-final-api:1.0.0
+acs730-final-api:1.0.0
+===== GIT IGNORE RULES =====
+*.pem
+*.tfstate
+*.tfstate.backup
+.terraform/
+.env
+credentials
+# Lab 4 Python artifacts
+lab4/.venv/
+lab4/__pycache__/
+lab4/.pytest_cache/
+__pycache__/
+*.pyc
+*.tfplan
+tfplan
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1010M  88% /
+===== DEPLOYMENT SCRIPT PREREQUISITES COMPLETED =====

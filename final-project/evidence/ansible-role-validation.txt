@@ -1,0 +1,19 @@
+===== CREATE ROLE DEFAULTS =====
+===== CREATE ROLE TASKS =====
+===== CREATE ROLE HANDLERS =====
+===== CREATE NGINX TEMPLATE =====
+===== CREATE DASHBOARD TEMPLATE =====
+===== CREATE ANSIBLE PLAYBOOK =====
+===== VALIDATE PLAYBOOK SYNTAX =====
+[WARNING]: provided hosts list is empty, only localhost is available. Note that
+the implicit localhost does not match 'all'
+[WARNING]: Could not match supplied host pattern, ignoring: role_frontend
+
+playbook: site.yml
+===== ROLE FILES =====
+roles/frontend/defaults/main.yml
+roles/frontend/handlers/main.yml
+roles/frontend/tasks/main.yml
+roles/frontend/templates/index.html.j2
+roles/frontend/templates/nginx.conf.j2
+===== FRONTEND ROLE CREATED =====

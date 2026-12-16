@@ -1,0 +1,83 @@
+===== TERRAFORM PROVIDER CACHE =====
+675M	/home/ec2-user/.terraform.d/plugin-cache
+===== TERRAFORM INIT: dev =====
+Initializing modules...
+- frontend in ../../modules/frontend
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "5.100.0"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+===== TERRAFORM VALIDATE: dev =====
+Success! The configuration is valid.
+
+===== PROVIDER CACHE LINK: dev =====
+total 0
+lrwxrwxrwx. 1 ec2-user ec2-user 96 Dec 15 03:47 linux_amd64 -> /home/ec2-user/.terraform.d/plugin-cache/registry.terraform.io/hashicorp/aws/5.100.0/linux_amd64
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.1G  914M  89% /
+===== TERRAFORM INIT: staging =====
+Initializing modules...
+- frontend in ../../modules/frontend
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "5.100.0"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+===== TERRAFORM VALIDATE: staging =====
+Success! The configuration is valid.
+
+===== PROVIDER CACHE LINK: staging =====
+total 0
+lrwxrwxrwx. 1 ec2-user ec2-user 96 Dec 15 03:47 linux_amd64 -> /home/ec2-user/.terraform.d/plugin-cache/registry.terraform.io/hashicorp/aws/5.100.0/linux_amd64
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.4G  563M  94% /
+===== TERRAFORM INIT: prod =====
+Initializing modules...
+- frontend in ../../modules/frontend
+Initializing provider plugins...
+- Finding hashicorp/aws versions matching "5.100.0"...
+- Installing hashicorp/aws v5.100.0...
+- Installed hashicorp/aws v5.100.0 (signed by HashiCorp)
+Terraform has created a lock file .terraform.lock.hcl to record the provider
+selections it made above. Include this file in your version control repository
+so that Terraform can guarantee to make the same selections by default when
+you run "terraform init" in the future.
+
+Terraform has been successfully initialized!
+===== TERRAFORM VALIDATE: prod =====
+Success! The configuration is valid.
+
+===== PROVIDER CACHE LINK: prod =====
+total 0
+lrwxrwxrwx. 1 ec2-user ec2-user 96 Dec 15 03:47 linux_amd64 -> /home/ec2-user/.terraform.d/plugin-cache/registry.terraform.io/hashicorp/aws/5.100.0/linux_amd64
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.4G  564M  94% /
+===== TERRAFORM FORMAT CHECK =====
+===== TERRAFORM LOCK FILES =====
+final-project/terraform/environments/dev/.terraform.lock.hcl
+final-project/terraform/environments/staging/.terraform.lock.hcl
+final-project/terraform/environments/prod/.terraform.lock.hcl
+===== FINAL GIT STATUS =====
+?? final-project/app/
+?? final-project/evidence/
+?? final-project/k8s/
+?? final-project/terraform/
+?? lab7/evidence/week10-deploy-green.jpg
+?? lab7/evidence/week10-deploy-red.jpg
+?? lab7/evidence/week10-runner-idle.jpg
+?? midterm-practice/terraform/.terraform.lock.hcl
+===== ALL TERRAFORM ENVIRONMENTS VALIDATED =====

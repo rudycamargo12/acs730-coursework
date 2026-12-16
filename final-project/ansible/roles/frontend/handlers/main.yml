@@ -1,0 +1,5 @@
+---
+- name: Reload Nginx
+  ansible.builtin.service:
+    name: "{{ frontend_service }}"
+    state: reloaded

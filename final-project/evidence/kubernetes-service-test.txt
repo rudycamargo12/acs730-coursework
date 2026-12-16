@@ -1,0 +1,69 @@
+===== KUBERNETES SERVICE VALIDATION =====
+Tue Dec 15 03:43:42 UTC 2026
+===== SERVICE DETAILS =====
+NAME        TYPE        CLUSTER-IP      EXTERNAL-IP   PORT(S)   AGE
+final-api   ClusterIP   10.96.171.168   <none>        80/TCP    93s
+===== HTTP ENDPOINT TESTS =====
+Endpoint: /
+HTTP status: 200
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "service": "backend-api",
+  "version": "1.0.0"
+}
+Endpoint: /healthz
+HTTP status: 200
+{
+  "status": "ok",
+  "version": "1.0.0"
+}
+Endpoint: /readyz
+HTTP status: 200
+{
+  "status": "ready"
+}
+Endpoint: /api/status
+HTTP status: 200
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "dev",
+  "hostname": "final-api-7d84b5fd87-c2gqd",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-15T03:43:44.105908+00:00",
+  "version": "1.0.0"
+}
+===== INVALID ENDPOINT TEST =====
+HTTP status: 404
+===== SERVICE LOAD BALANCING TEST =====
+Request 1: final-api-7d84b5fd87-ckwwj
+Request 2: final-api-7d84b5fd87-ckwwj
+Request 3: final-api-7d84b5fd87-c2gqd
+Request 4: final-api-7d84b5fd87-c2gqd
+Request 5: final-api-7d84b5fd87-c2gqd
+Request 6: final-api-7d84b5fd87-c2gqd
+Request 7: final-api-7d84b5fd87-ckwwj
+Request 8: final-api-7d84b5fd87-ckwwj
+Request 9: final-api-7d84b5fd87-ckwwj
+Request 10: final-api-7d84b5fd87-ckwwj
+Request 11: final-api-7d84b5fd87-c2gqd
+Request 12: final-api-7d84b5fd87-c2gqd
+Request 13: final-api-7d84b5fd87-ckwwj
+Request 14: final-api-7d84b5fd87-c2gqd
+Request 15: final-api-7d84b5fd87-c2gqd
+Request 16: final-api-7d84b5fd87-c2gqd
+Request 17: final-api-7d84b5fd87-c2gqd
+Request 18: final-api-7d84b5fd87-ckwwj
+Request 19: final-api-7d84b5fd87-c2gqd
+Request 20: final-api-7d84b5fd87-ckwwj
+===== REQUEST DISTRIBUTION =====
+final-api-7d84b5fd87-ckwwj: 9 requests
+final-api-7d84b5fd87-c2gqd: 11 requests
+===== ALL KUBERNETES SERVICE TESTS PASSED =====
+===== FINAL POD STATUS =====
+NAME                         READY   STATUS    RESTARTS   AGE   IP           NODE                        NOMINATED NODE   READINESS GATES
+final-api-7d84b5fd87-c2gqd   1/1     Running   0          95s   10.244.0.8   acs730-lab7-control-plane   <none>           <none>
+final-api-7d84b5fd87-ckwwj   1/1     Running   0          95s   10.244.0.7   acs730-lab7-control-plane   <none>           <none>
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.1G  915M  89% /

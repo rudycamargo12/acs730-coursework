@@ -1,0 +1,31 @@
+===== AWS IDENTITY =====
+{
+    "UserId": "AROARMQLQOW77YINDR7RO:i-0c87de5311c9918e2",
+    "Account": "095587169727",
+    "Arn": "arn:aws:sts::095587169727:assumed-role/LabRole/i-0c87de5311c9918e2"
+}
+===== CLOUDWATCH EXISTING ALARMS =====
+===== FINAL PROJECT EXISTING METRICS =====
+{
+    "Metrics": []
+}
+===== MONITORING DIRECTORY =====
+total 0
+drwxr-xr-x. 2 ec2-user ec2-user   6 Dec 15 03:38 .
+drwxr-xr-x. 9 ec2-user ec2-user 126 Dec 15 03:38 ..
+===== APPLICATION HEALTH CHECK =====
+===== dev: 172.31.87.151 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-ckwwj","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:02:42.641189+00:00","version":"1.0.0"}
+
+===== staging: 172.31.31.79 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"staging","hostname":"final-api-84c96bb5f7-8xldr","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:02:45.089797+00:00","version":"1.0.0"}
+
+===== prod: 172.31.45.46 =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"prod","hostname":"final-api-69b56cf9f9-lshjn","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:02:47.524432+00:00","version":"1.0.0"}
+
+===== SYSTEMD VERSION =====
+systemd 252 (252.23-12.amzn2023)
++PAM +AUDIT +SELINUX -APPARMOR +IMA +SMACK +SECCOMP -GCRYPT -GNUTLS +OPENSSL +ACL +BLKID +CURL +ELFUTILS +FIDO2 +IDN2 -IDN -IPTC +KMOD +LIBCRYPTSETUP +LIBFDISK +PCRE2 +PWQUALITY +P11KIT +QRENCODE +TPM2 -BZIP2 -LZ4 +XZ +ZLIB -ZSTD +BPF_FRAMEWORK +XKBCOMMON +UTMP +SYSVINIT default-hierarchy=unified
+===== AWS CLI PATH =====
+/usr/bin/aws
+===== CLOUDWATCH PREREQUISITES COMPLETED =====

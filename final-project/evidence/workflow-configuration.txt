@@ -1,0 +1,38 @@
+===== CREATE FINAL PROJECT CI WORKFLOW =====
+===== CREATE FINAL PROJECT DEPLOYMENT WORKFLOW =====
+===== VALIDATE WORKFLOW YAML =====
+.github/workflows/final-project-ci.yml: YAML validation PASS
+  Job: application-tests
+  Runner: ubuntu-latest
+  Job: terraform-validation
+  Runner: ubuntu-latest
+  Job: configuration-validation
+  Runner: ubuntu-latest
+.github/workflows/final-project-deploy.yml: YAML validation PASS
+  Job: deploy
+  Runner: final-project
+===== VERIFY WORKFLOW FILES =====
+-rw-r--r--. 1 ec2-user ec2-user 2.9K Dec 16 03:25 .github/workflows/final-project-ci.yml
+-rw-r--r--. 1 ec2-user ec2-user 1.2K Dec 16 03:25 .github/workflows/final-project-deploy.yml
+===== VERIFY TERRAFORM LOCK FILES =====
+dev: Terraform lock file exists
+staging: Terraform lock file exists
+prod: Terraform lock file exists
+===== VERIFY GIT STATUS =====
+ M .github/workflows/assignment1-deploy.yml
+ M .github/workflows/lab8-policy.yml
+?? .github/workflows/final-project-ci.yml
+?? .github/workflows/final-project-deploy.yml
+?? final-project/ansible/
+?? final-project/app/
+?? final-project/evidence/
+?? final-project/k8s/
+?? final-project/monitoring/
+?? final-project/scripts/
+?? final-project/terraform/
+?? lab7/evidence/week10-deploy-green.jpg
+?? lab7/evidence/week10-deploy-red.jpg
+?? lab7/evidence/week10-runner-idle.jpg
+?? midterm-practice/terraform/.terraform.lock.hcl
+===== VERIFY GIT DIFF =====
+===== WORKFLOW CONFIGURATION SUCCESSFUL =====

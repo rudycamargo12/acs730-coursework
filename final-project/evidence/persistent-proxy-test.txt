@@ -1,0 +1,54 @@
+===== INSTALL PROXY SCRIPT =====
+===== CONFIGURE ENVIRONMENT PROXIES =====
+===== CONFIGURED: dev =====
+LISTEN_HOST=172.31.19.152
+LISTEN_PORT=18081
+TARGET_HOST=172.18.0.2
+TARGET_PORT=30081
+===== CONFIGURED: staging =====
+LISTEN_HOST=172.31.19.152
+LISTEN_PORT=18082
+TARGET_HOST=172.18.0.2
+TARGET_PORT=30082
+===== CONFIGURED: prod =====
+LISTEN_HOST=172.31.19.152
+LISTEN_PORT=18083
+TARGET_HOST=172.18.0.2
+TARGET_PORT=30083
+===== INSTALL SYSTEMD SERVICE =====
+===== ENABLE DEV PROXY =====
+Created symlink /etc/systemd/system/multi-user.target.wants/final-backend-proxy@dev.service → /etc/systemd/system/final-backend-proxy@.service.
+===== VERIFY SERVICE STATUS =====
+● final-backend-proxy@dev.service - ACS730 Final Project Backend Proxy (dev)
+     Loaded: loaded (/etc/systemd/system/final-backend-proxy@.service; enabled; preset: disabled)
+     Active: active (running) since Tue 2026-12-15 03:59:39 UTC; 3s ago
+   Main PID: 9030 (python3)
+      Tasks: 1 (limit: 4567)
+     Memory: 9.3M
+        CPU: 78ms
+     CGroup: /system.slice/system-final\x2dbackend\x2dproxy.slice/final-backend-proxy@dev.service
+             └─9030 /usr/bin/python3 /opt/acs730-final-proxy/backend_proxy.py --listen-host 172.31.19.152 --listen-port 18081 --target-host 172.18.0.2 --target-port 30081
+
+Dec 15 03:59:39 ip-172-31-19-152.ec2.internal systemd[1]: Started final-backend-proxy@dev.service - ACS730 Final Project Backend Proxy (dev).
+Dec 15 03:59:39 ip-172-31-19-152.ec2.internal python3[9030]: 2026-12-15 03:59:39,387 INFO Listening on 172.31.19.152:18081 -> 172.18.0.2:30081
+===== VERIFY SERVICE ENABLED =====
+enabled
+===== VERIFY SERVICE ACTIVE =====
+active
+===== VERIFY PRIVATE LISTENER =====
+LISTEN 0      100    172.31.19.152:18081      0.0.0.0:*
+===== TEST PERSISTENT PROXY =====
+{"status":"ok","version":"1.0.0"}
+
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-c2gqd","service":"backend-api","status":"healthy","timestamp":"2026-12-15T03:59:42.415591+00:00","version":"1.0.0"}
+
+===== VERIFY LAB 7 =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           3d2h
+
+NAME               TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+service/lab7-web   NodePort   10.96.8.189   <none>        80:30080/TCP   3d1h
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  6.9G  1.1G  87% /
+===== PERSISTENT PROXY CONFIGURED =====

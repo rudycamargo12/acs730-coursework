@@ -1,0 +1,86 @@
+===== CREATE KUBERNETES AUTHENTICATION SCRIPT =====
+===== VALIDATE SCRIPT SYNTAX =====
+===== GENERATE TEMPORARY AUTHENTICATION: dev =====
+Temporary kubeconfig created for dev
+===== VERIFY AUTHENTICATED IDENTITY =====
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-dev:final-project-deployer
+UID                                                 955e0906-ddfa-4c5d-b0ef-de41137a9e3c
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-dev system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=16996eae-37dd-4eed-ad19-bafeaca3f268]
+===== VERIFY DEPLOYMENT ACCESS =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           23h
+NAME                         READY   STATUS    RESTARTS      AGE
+final-api-7d84b5fd87-c2gqd   1/1     Running   1 (53m ago)   23h
+final-api-7d84b5fd87-ckwwj   1/1     Running   1 (53m ago)   23h
+===== VERIFY ALLOWED OPERATIONS =====
+yes
+===== VERIFY DENIED OPERATIONS =====
+Read secrets: no
+Read roles: no
+Read rolebindings: no
+Access Lab 7 pods: no
+===== VERIFY CROSS-ENVIRONMENT ISOLATION =====
+Modify staging deployment: no
+Modify prod deployment: no
+Temporary authentication verification: PASS
+===== GENERATE TEMPORARY AUTHENTICATION: staging =====
+Temporary kubeconfig created for staging
+===== VERIFY AUTHENTICATED IDENTITY =====
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-staging:final-project-deployer
+UID                                                 879e7319-ec7e-48ed-9683-959a47d346ac
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-staging system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=c8bab72a-488c-4590-a31d-7b06cebdf0fe]
+===== VERIFY DEPLOYMENT ACCESS =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           50m
+NAME                         READY   STATUS    RESTARTS   AGE
+final-api-84c96bb5f7-8xldr   1/1     Running   0          50m
+final-api-84c96bb5f7-bll85   1/1     Running   0          50m
+===== VERIFY ALLOWED OPERATIONS =====
+yes
+===== VERIFY DENIED OPERATIONS =====
+Read secrets: no
+Read roles: no
+Read rolebindings: no
+Access Lab 7 pods: no
+===== VERIFY CROSS-ENVIRONMENT ISOLATION =====
+Modify dev deployment: no
+Modify prod deployment: no
+Temporary authentication verification: PASS
+===== GENERATE TEMPORARY AUTHENTICATION: prod =====
+Temporary kubeconfig created for prod
+===== VERIFY AUTHENTICATED IDENTITY =====
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-prod:final-project-deployer
+UID                                                 cbadc2fe-a904-4a67-a7f9-ce435ff7e797
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-prod system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=418c6385-04cd-4bc2-8714-9c2f66e73626]
+===== VERIFY DEPLOYMENT ACCESS =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           50m
+NAME                         READY   STATUS    RESTARTS   AGE
+final-api-69b56cf9f9-jp6fq   1/1     Running   0          50m
+final-api-69b56cf9f9-lshjn   1/1     Running   0          50m
+===== VERIFY ALLOWED OPERATIONS =====
+yes
+===== VERIFY DENIED OPERATIONS =====
+Read secrets: no
+Read roles: no
+Read rolebindings: no
+Access Lab 7 pods: no
+===== VERIFY CROSS-ENVIRONMENT ISOLATION =====
+Modify dev deployment: no
+Modify staging deployment: no
+Temporary authentication verification: PASS
+===== VERIFY EXISTING DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           50m
+final-project-staging   final-api                2/2     2            2           50m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== TEMPORARY KUBERNETES AUTHENTICATION SUCCESSFUL =====

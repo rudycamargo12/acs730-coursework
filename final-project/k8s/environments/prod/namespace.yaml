@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: final-project-prod
+  labels:
+    project: acs730-final-project
+    environment: prod

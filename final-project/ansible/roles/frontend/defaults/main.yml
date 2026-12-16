@@ -1,0 +1,6 @@
+---
+frontend_package: nginx
+frontend_service: nginx
+frontend_port: 80
+frontend_title: Cloud Infrastructure Health Dashboard
+frontend_document_root: /usr/share/nginx/html

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud Infrastructure Health Dashboard</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #0f172a;
+    color: #e2e8f0;
+    margin: 0;
+    padding: 40px;
+}
+.container {
+    max-width: 1000px;
+    margin: auto;
+}
+h1 { color: #38bdf8; }
+.subtitle { color: #94a3b8; }
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 30px;
+}
+.card {
+    background: #1e293b;
+    border: 1px solid #334155;
+    border-radius: 10px;
+    padding: 22px;
+    overflow-wrap: anywhere;
+}
+.label {
+    color: #94a3b8;
+    font-size: 14px;
+}
+.value {
+    font-size: 20px;
+    margin-top: 12px;
+    font-weight: bold;
+}
+.healthy { color: #22c55e; }
+.unhealthy { color: #ef4444; }
+footer {
+    margin-top: 30px;
+    color: #94a3b8;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Cloud Infrastructure Health Dashboard</h1>
+<p class="subtitle">
+    ACS730 Final Project | PROD
+</p>
+
+<div class="grid">
+    <div class="card">
+        <div class="label">Backend Status</div>
+        <div class="value" id="status">Loading...</div>
+    </div>
+    <div class="card">
+        <div class="label">Environment</div>
+        <div class="value" id="environment">--</div>
+    </div>
+    <div class="card">
+        <div class="label">Application Version</div>
+        <div class="value" id="version">--</div>
+    </div>
+    <div class="card">
+        <div class="label">Kubernetes Backend Pod</div>
+        <div class="value" id="hostname">--</div>
+    </div>
+    <div class="card">
+        <div class="label">Backend Service</div>
+        <div class="value" id="service">--</div>
+    </div>
+    <div class="card">
+        <div class="label">Last API Response</div>
+        <div class="value" id="timestamp">--</div>
+    </div>
+</div>
+
+<footer>
+    Terraform | Ansible | Kubernetes | AWS | GitHub Actions
+    <p>Automatic refresh every 5 seconds.</p>
+    <p>Rudy Ernesto Camargo Penaranda — ACS730</p>
+</footer>
+</div>
+
+<script>
+async function updateDashboard() {
+    const status = document.getElementById("status");
+
+    try {
+        const response = await fetch("/api/status", {
+            cache: "no-store",
+            signal: AbortSignal.timeout(10000)
+        });
+
+        if (!response.ok) {
+            throw new Error("Backend unavailable");
+        }
+
+        const data = await response.json();
+
+        status.textContent = data.status.toUpperCase();
+        status.className = data.status === "healthy"
+            ? "value healthy" : "value unhealthy";
+
+        for (const key of [
+            "environment", "version", "hostname",
+            "service", "timestamp"
+        ]) {
+            document.getElementById(key).textContent = data[key];
+        }
+
+    } catch (error) {
+        status.textContent = "UNAVAILABLE";
+        status.className = "value unhealthy";
+
+        for (const key of [
+            "environment", "version", "hostname",
+            "service", "timestamp"
+        ]) {
+            document.getElementById(key).textContent = "--";
+        }
+    }
+}
+
+updateDashboard();
+setInterval(updateDashboard, 5000);
+</script>
+</body>
+</html>

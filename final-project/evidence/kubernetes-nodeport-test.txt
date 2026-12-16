@@ -1,0 +1,37 @@
+===== VALIDATE SERVICE MANIFEST =====
+service/final-api configured (dry run)
+===== APPLY FINAL PROJECT SERVICE =====
+service/final-api configured
+===== VERIFY NODEPORT SERVICE =====
+NAME        TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE   SELECTOR
+final-api   NodePort   10.96.171.168   <none>        80:30081/TCP   16m   app=final-api
+===== DISCOVER KIND NODE IP =====
+172.18.0.2
+===== TEST BACKEND FROM WORKSTATION =====
+===== ENDPOINT: /healthz =====
+{"status":"ok","version":"1.0.0"}
+
+===== ENDPOINT: /readyz =====
+{"status":"ready"}
+
+===== ENDPOINT: /api/status =====
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-7d84b5fd87-c2gqd","service":"backend-api","status":"healthy","timestamp":"2026-12-15T03:58:11.475461+00:00","version":"1.0.0"}
+
+===== VERIFY BACKEND LOAD BALANCING =====
+      8 final-api-7d84b5fd87-c2gqd
+     12 final-api-7d84b5fd87-ckwwj
+===== VERIFY LAB 7 =====
+NAME                       READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/lab7-web   2/2     2            2           3d1h
+
+NAME               TYPE       CLUSTER-IP    EXTERNAL-IP   PORT(S)        AGE
+service/lab7-web   NodePort   10.96.8.189   <none>        80:30080/TCP   3d1h
+===== VERIFY FINAL PROJECT =====
+NAME                        READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/final-api   2/2     2            2           16m
+
+NAME                TYPE       CLUSTER-IP      EXTERNAL-IP   PORT(S)        AGE
+service/final-api   NodePort   10.96.171.168   <none>        80:30081/TCP   16m
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  6.9G  1.1G  87% /

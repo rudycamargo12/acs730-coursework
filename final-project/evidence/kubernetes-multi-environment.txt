@@ -1,0 +1,21 @@
+===== AVAILABLE KUBERNETES RESOURCES =====
+Allocated resources:
+  (Total limits may be over 100 percent, i.e., overcommitted.)
+  Resource           Requests     Limits
+  --------           --------     ------
+  cpu                1250m (62%)  1100m (55%)
+  memory             546Mi (14%)  902Mi (23%)
+  ephemeral-storage  0 (0%)       0 (0%)
+  hugepages-1Gi      0 (0%)       0 (0%)
+  hugepages-2Mi      0 (0%)       0 (0%)
+Events:
+===== GENERATE MANIFESTS: staging =====
+===== VALIDATE MANIFESTS: staging =====
+deployment.apps/final-api created (dry run)
+namespace/final-project-staging created (dry run)
+service/final-api created (dry run)
+===== DEPLOY ENVIRONMENT: staging =====
+namespace/final-project-staging created
+deployment.apps/final-api created
+service/final-api created
+Error from server (NotFound): deployments.apps "final-api" not found

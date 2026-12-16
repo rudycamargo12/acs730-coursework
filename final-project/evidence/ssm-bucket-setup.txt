@@ -1,0 +1,60 @@
+===== CREATE SSM TRANSFER BUCKET =====
+{
+    "Location": "/acs730-final-ssm-095587169727",
+    "BucketArn": "arn:aws:s3:::acs730-final-ssm-095587169727"
+}
+===== BLOCK PUBLIC ACCESS =====
+===== ENABLE SERVER-SIDE ENCRYPTION =====
+===== APPLY PROJECT TAGS =====
+===== VERIFY PUBLIC ACCESS BLOCK =====
+{
+    "PublicAccessBlockConfiguration": {
+        "BlockPublicAcls": true,
+        "IgnorePublicAcls": true,
+        "BlockPublicPolicy": true,
+        "RestrictPublicBuckets": true
+    }
+}
+===== VERIFY ENCRYPTION =====
+{
+    "ServerSideEncryptionConfiguration": {
+        "Rules": [
+            {
+                "ApplyServerSideEncryptionByDefault": {
+                    "SSEAlgorithm": "AES256"
+                },
+                "BucketKeyEnabled": false,
+                "BlockedEncryptionTypes": {
+                    "EncryptionType": [
+                        "SSE-C"
+                    ]
+                }
+            }
+        ]
+    }
+}
+===== VERIFY BUCKET TAGS =====
+{
+    "TagSet": [
+        {
+            "Key": "Project",
+            "Value": "acs730-final-project"
+        },
+        {
+            "Key": "Purpose",
+            "Value": "ansible-ssm-transfer"
+        }
+    ]
+}
+===== VERIFY BUCKET CONTENTS =====
+{
+    "Objects": null
+}
+===== VERIFY ALL PROJECT BUCKETS =====
+---------------------------------------
+|             ListBuckets             |
++-------------------------------------+
+|  acs730-final-ssm-095587169727      |
+|  acs730-final-tfstate-095587169727  |
++-------------------------------------+
+===== SSM TRANSFER BUCKET READY =====

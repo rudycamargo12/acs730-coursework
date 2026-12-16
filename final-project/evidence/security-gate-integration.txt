@@ -1,0 +1,112 @@
+===== EXTEND REQUIRED SECURITY CHECKS =====
+Required tfsec check extended successfully
+Assignment 1 pull request paths extended successfully
+===== REVIEW WORKFLOW CHANGES =====
+diff --git a/.github/workflows/assignment1-deploy.yml b/.github/workflows/assignment1-deploy.yml
+index 2e8af4d..a049ad0 100644
+--- a/.github/workflows/assignment1-deploy.yml
++++ b/.github/workflows/assignment1-deploy.yml
+@@ -7,6 +7,7 @@ on:
+       - 'assignment2/**'
+       - 'lab7/**'
+       - 'lab8/**'
++      - 'final-project/**'
+       - '.github/workflows/assignment1-deploy.yml'
+   push:
+     branches:
+diff --git a/.github/workflows/lab8-policy.yml b/.github/workflows/lab8-policy.yml
+index f07db4a..58fadf8 100644
+--- a/.github/workflows/lab8-policy.yml
++++ b/.github/workflows/lab8-policy.yml
+@@ -35,6 +35,10 @@ jobs:
+       - name: tfsec scan (lab8)
+         run: tfsec lab8 --minimum-severity HIGH --no-color
+
++      - name: tfsec scan (final project)
++        if: ${{ hashFiles('final-project/terraform/**/*.tf') != '' }}
++        run: tfsec final-project/terraform --minimum-severity HIGH --no-color
++
+       - name: Install Gitleaks
+         shell: bash
+         run: |
+===== VALIDATE LAB 8 SECURITY =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             711.697µs
+  parsing              373.916µs
+  adaptation           109.348µs
+  checks               7.649561ms
+  total                8.844522ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    1
+  blocks processed     4
+  files read           1
+
+  results
+  ──────────────────────────────────────────
+  passed               2
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== VALIDATE FINAL PROJECT SECURITY =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             452.135µs
+  parsing              15.820567ms
+  adaptation           648.545µs
+  checks               55.730398ms
+  total                72.651645ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    7
+  blocks processed     100
+  files read           32
+
+  results
+  ──────────────────────────────────────────
+  passed               20
+  ignored              20
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== VERIFY REQUIRED GITHUB CHECKS =====
+{"url":"https://api.github.com/repos/rudycamargo12/acs730-coursework/branches/main/protection/required_status_checks","strict":true,"contexts":["Validate Terraform (dev)","Validate Terraform (staging)","Validate Terraform (prod)","tfsec (HIGH and above)"],"contexts_url":"https://api.github.com/repos/rudycamargo12/acs730-coursework/branches/main/protection/required_status_checks/contexts","checks":[{"context":"Validate Terraform (dev)","app_id":15368},{"context":"Validate Terraform (staging)","app_id":15368},{"context":"Validate Terraform (prod)","app_id":15368},{"context":"tfsec (HIGH and above)","app_id":15368}]}===== GIT DIFF VALIDATION =====
+===== SECURITY GATE INTEGRATION COMPLETED =====

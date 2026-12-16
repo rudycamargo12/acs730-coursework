@@ -1,0 +1,122 @@
+===== CREATE SCOPED RBAC MANIFESTS =====
+===== VALIDATE RBAC: dev =====
+serviceaccount/final-project-deployer created (server dry run)
+role.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+===== VALIDATE RBAC: staging =====
+serviceaccount/final-project-deployer created (server dry run)
+role.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+===== VALIDATE RBAC: prod =====
+serviceaccount/final-project-deployer created (server dry run)
+role.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created (server dry run)
+===== APPLY SCOPED RBAC =====
+serviceaccount/final-project-deployer created
+role.rbac.authorization.k8s.io/final-project-deployer created
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created
+serviceaccount/final-project-deployer created
+role.rbac.authorization.k8s.io/final-project-deployer created
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created
+serviceaccount/final-project-deployer created
+role.rbac.authorization.k8s.io/final-project-deployer created
+rolebinding.rbac.authorization.k8s.io/final-project-deployer created
+===== VERIFY LEAST PRIVILEGE =====
+===== AUTHORIZATION TEST: dev =====
+get deployment/final-api -n final-project-dev: yes (expected: yes)
+patch deployment/final-api -n final-project-dev: yes (expected: yes)
+list pods -n final-project-dev: yes (expected: yes)
+get pods --subresource=log -n final-project-dev: yes (expected: yes)
+delete deployment/final-api -n final-project-dev: no (expected: no)
+create deployments -n final-project-dev: no (expected: no)
+patch deployment/other-app -n final-project-dev: no (expected: no)
+get secrets -n final-project-dev: no (expected: no)
+create roles -n final-project-dev: no (expected: no)
+create rolebindings -n final-project-dev: no (expected: no)
+delete namespaces: no (expected: no)
+list nodes: no (expected: no)
+list pods -n lab7: no (expected: no)
+patch deployment/final-api -n final-project-staging: no (expected: no)
+patch deployment/final-api -n final-project-prod: no (expected: no)
+Least privilege verification: PASS
+===== AUTHORIZATION TEST: staging =====
+get deployment/final-api -n final-project-staging: yes (expected: yes)
+patch deployment/final-api -n final-project-staging: yes (expected: yes)
+list pods -n final-project-staging: yes (expected: yes)
+get pods --subresource=log -n final-project-staging: yes (expected: yes)
+delete deployment/final-api -n final-project-staging: no (expected: no)
+create deployments -n final-project-staging: no (expected: no)
+patch deployment/other-app -n final-project-staging: no (expected: no)
+get secrets -n final-project-staging: no (expected: no)
+create roles -n final-project-staging: no (expected: no)
+create rolebindings -n final-project-staging: no (expected: no)
+delete namespaces: no (expected: no)
+list nodes: no (expected: no)
+list pods -n lab7: no (expected: no)
+patch deployment/final-api -n final-project-dev: no (expected: no)
+patch deployment/final-api -n final-project-prod: no (expected: no)
+Least privilege verification: PASS
+===== AUTHORIZATION TEST: prod =====
+get deployment/final-api -n final-project-prod: yes (expected: yes)
+patch deployment/final-api -n final-project-prod: yes (expected: yes)
+list pods -n final-project-prod: yes (expected: yes)
+get pods --subresource=log -n final-project-prod: yes (expected: yes)
+delete deployment/final-api -n final-project-prod: no (expected: no)
+create deployments -n final-project-prod: no (expected: no)
+patch deployment/other-app -n final-project-prod: no (expected: no)
+get secrets -n final-project-prod: no (expected: no)
+create roles -n final-project-prod: no (expected: no)
+create rolebindings -n final-project-prod: no (expected: no)
+delete namespaces: no (expected: no)
+list nodes: no (expected: no)
+list pods -n lab7: no (expected: no)
+patch deployment/final-api -n final-project-dev: no (expected: no)
+patch deployment/final-api -n final-project-staging: no (expected: no)
+Least privilege verification: PASS
+===== VERIFY FINAL PROJECT RBAC RESOURCES =====
+NAME                                    SECRETS   AGE
+serviceaccount/default                  0         23h
+serviceaccount/final-project-deployer   0         3s
+
+NAME                                                    CREATED AT
+role.rbac.authorization.k8s.io/final-project-deployer   2026-12-16T03:22:20Z
+
+NAME                                                           ROLE                          AGE
+rolebinding.rbac.authorization.k8s.io/final-project-deployer   Role/final-project-deployer   3s
+NAME                                    SECRETS   AGE
+serviceaccount/default                  0         23h
+serviceaccount/final-project-deployer   0         3s
+
+NAME                                                    CREATED AT
+role.rbac.authorization.k8s.io/final-project-deployer   2026-12-16T03:22:20Z
+
+NAME                                                           ROLE                          AGE
+rolebinding.rbac.authorization.k8s.io/final-project-deployer   Role/final-project-deployer   3s
+NAME                                    SECRETS   AGE
+serviceaccount/default                  0         49m
+serviceaccount/final-project-deployer   0         3s
+
+NAME                                                    CREATED AT
+role.rbac.authorization.k8s.io/final-project-deployer   2026-12-16T03:22:20Z
+
+NAME                                                           ROLE                          AGE
+rolebinding.rbac.authorization.k8s.io/final-project-deployer   Role/final-project-deployer   3s
+===== VERIFY EXISTING DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           49m
+final-project-staging   final-api                2/2     2            2           49m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== VERIFY LAB 7 RBAC =====
+NAME                           SECRETS   AGE
+serviceaccount/default         0         4d1h
+serviceaccount/lab7-deployer   0         4d1h
+
+NAME                                           CREATED AT
+role.rbac.authorization.k8s.io/lab7-deployer   2026-12-12T02:06:21Z
+
+NAME                                                  ROLE                 AGE
+rolebinding.rbac.authorization.k8s.io/lab7-deployer   Role/lab7-deployer   4d1h
+===== KUBERNETES RBAC CONFIGURATION SUCCESSFUL =====

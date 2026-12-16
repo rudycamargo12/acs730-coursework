@@ -1,0 +1,48 @@
+===== FINAL PROJECT BACKEND VALIDATION =====
+Tue Dec 15 03:40:47 UTC 2026
+===== DOCKER IMAGE =====
+REPOSITORY         TAG       IMAGE ID       CREATED          SIZE
+acs730-final-api   1.0.0     bd18d38bf524   59 seconds ago   130MB
+===== CONTAINER STATUS =====
+Status=running ExitCode=0
+===== HTTP ENDPOINT TESTS =====
+Endpoint: /
+{
+    "application": "Cloud Infrastructure Health Dashboard",
+    "service": "backend-api",
+    "version": "1.0.0"
+}
+Endpoint: /healthz
+{
+    "status": "ok",
+    "version": "1.0.0"
+}
+Endpoint: /readyz
+{
+    "status": "ready"
+}
+Endpoint: /api/status
+{
+    "application": "Cloud Infrastructure Health Dashboard",
+    "environment": "dev",
+    "hostname": "20bb8faa0298",
+    "service": "backend-api",
+    "status": "healthy",
+    "timestamp": "2026-12-15T03:40:47.421348+00:00",
+    "version": "1.0.0"
+}
+===== INVALID ENDPOINT TEST =====
+HTTP status: 404
+===== NON-ROOT CONTAINER USER =====
+uid=1000(appuser) gid=1000(appuser) groups=1000(appuser)
+===== GUNICORN LOGS =====
+[2026-12-15 03:40:18 +0000] [1] [INFO] Starting gunicorn 22.0.0
+[2026-12-15 03:40:18 +0000] [1] [INFO] Listening at: http://0.0.0.0:8000 (1)
+[2026-12-15 03:40:18 +0000] [1] [INFO] Using worker: sync
+[2026-12-15 03:40:18 +0000] [7] [INFO] Booting worker with pid: 7
+===== ALL BACKEND HTTP TESTS PASSED =====
+===== CLEANUP TEST CONTAINER =====
+final-api-test
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.1G  914M  89% /

@@ -35,6 +35,10 @@ jobs:
       - name: tfsec scan (lab8)
         run: tfsec lab8 --minimum-severity HIGH --no-color
 
+      - name: tfsec scan (final project)
+        if: ${{ hashFiles('final-project/terraform/**/*.tf') != '' }}
+        run: tfsec final-project/terraform --minimum-severity HIGH --no-color
+
       - name: Install Gitleaks
         shell: bash
         run: |

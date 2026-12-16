@@ -1,0 +1,134 @@
+===== CREATE SYSTEMD SERVICE =====
+===== CREATE SYSTEMD TIMER =====
+===== INSTALL MONITORING COMPONENTS =====
+===== VALIDATE SYSTEMD CONFIGURATION =====
+/usr/lib/systemd/system/acpid.socket:6: ListenStream= references a path below legacy directory /var/run/, updating /var/run/acpid.socket → /run/acpid.socket; please update the unit file accordingly.
+===== TEST MONITORING SERVICE =====
+Result=success
+ExecMainStatus=0
+===== ENABLE AUTOMATIC MONITORING =====
+Created symlink /etc/systemd/system/timers.target.wants/final-health-monitor.timer → /etc/systemd/system/final-health-monitor.timer.
+===== VERIFY TIMER =====
+enabled
+active
+NEXT                        LEFT    LAST PASSED UNIT                       ACTIVATES
+Wed 2026-12-16 03:07:00 UTC 5s left -    -      final-health-monitor.timer final-health-monitor.service
+
+1 timers listed.
+===== WAIT FOR AUTOMATIC EXECUTION =====
+===== MONITORING SERVICE LOGS =====
+Dec 16 03:06:51 ip-172-31-19-152.ec2.internal systemd[1]: Starting final-health-monitor.service - ACS730 Final Project Application Health Monitor...
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal python3[9637]: DEV: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-7d84b5fd87-ckwwj
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal python3[9637]: STAGING: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-84c96bb5f7-bll85
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal python3[9637]: PROD: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-69b56cf9f9-lshjn
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal python3[9637]: CloudWatch metrics published successfully
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Deactivated successfully.
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal systemd[1]: Finished final-health-monitor.service - ACS730 Final Project Application Health Monitor.
+Dec 16 03:06:53 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Consumed 1.715s CPU time.
+Dec 16 03:07:01 ip-172-31-19-152.ec2.internal systemd[1]: Starting final-health-monitor.service - ACS730 Final Project Application Health Monitor...
+Dec 16 03:07:02 ip-172-31-19-152.ec2.internal python3[9686]: DEV: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-7d84b5fd87-ckwwj
+Dec 16 03:07:02 ip-172-31-19-152.ec2.internal python3[9686]: STAGING: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-84c96bb5f7-bll85
+Dec 16 03:07:02 ip-172-31-19-152.ec2.internal python3[9686]: PROD: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-69b56cf9f9-lshjn
+Dec 16 03:07:03 ip-172-31-19-152.ec2.internal python3[9686]: CloudWatch metrics published successfully
+Dec 16 03:07:03 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Deactivated successfully.
+Dec 16 03:07:03 ip-172-31-19-152.ec2.internal systemd[1]: Finished final-health-monitor.service - ACS730 Final Project Application Health Monitor.
+Dec 16 03:07:03 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Consumed 1.833s CPU time.
+Dec 16 03:08:01 ip-172-31-19-152.ec2.internal systemd[1]: Starting final-health-monitor.service - ACS730 Final Project Application Health Monitor...
+Dec 16 03:08:02 ip-172-31-19-152.ec2.internal python3[9709]: DEV: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-7d84b5fd87-ckwwj
+Dec 16 03:08:02 ip-172-31-19-152.ec2.internal python3[9709]: STAGING: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-84c96bb5f7-8xldr
+Dec 16 03:08:02 ip-172-31-19-152.ec2.internal python3[9709]: PROD: HEALTHY | Metric=1 | Version=1.0.0 Pod=final-api-69b56cf9f9-jp6fq
+Dec 16 03:08:02 ip-172-31-19-152.ec2.internal python3[9709]: CloudWatch metrics published successfully
+Dec 16 03:08:03 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Deactivated successfully.
+Dec 16 03:08:03 ip-172-31-19-152.ec2.internal systemd[1]: Finished final-health-monitor.service - ACS730 Final Project Application Health Monitor.
+Dec 16 03:08:03 ip-172-31-19-152.ec2.internal systemd[1]: final-health-monitor.service: Consumed 1.823s CPU time.
+===== VERIFY CLOUDWATCH DATAPOINTS =====
+===== dev =====
+{
+    "Label": "ApplicationHealthy",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-16T03:06:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:07:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:04:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        }
+    ]
+}
+===== staging =====
+{
+    "Label": "ApplicationHealthy",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-16T03:06:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:07:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:04:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        }
+    ]
+}
+===== prod =====
+{
+    "Label": "ApplicationHealthy",
+    "Datapoints": [
+        {
+            "Timestamp": "2026-12-16T03:06:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:07:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        },
+        {
+            "Timestamp": "2026-12-16T03:04:00+00:00",
+            "Average": 1.0,
+            "Minimum": 1.0,
+            "Maximum": 1.0,
+            "Unit": "Count"
+        }
+    ]
+}
+===== VERIFY EXISTING KUBERNETES DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           35m
+final-project-staging   final-api                2/2     2            2           35m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== AUTOMATED MONITORING CONFIGURED =====

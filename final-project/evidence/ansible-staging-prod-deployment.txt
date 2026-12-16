@@ -1,0 +1,258 @@
+===== ENVIRONMENT: staging =====
+Instance: i-08cdf8b01440c6003
+Private IP: 172.31.31.79
+===== WAIT FOR SSM =====
+Attempt 1: Online
+===== DYNAMIC INVENTORY =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+===== ANSIBLE CONNECTIVITY: staging =====
+i-08cdf8b01440c6003 | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+===== FIRST ANSIBLE RUN: staging =====
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08cdf8b01440c6003] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+changed: [i-08cdf8b01440c6003]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+changed: [i-08cdf8b01440c6003]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+changed: [i-08cdf8b01440c6003]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+changed: [i-08cdf8b01440c6003]
+
+RUNNING HANDLER [frontend : Reload Nginx] **************************************
+changed: [i-08cdf8b01440c6003]
+
+PLAY RECAP *********************************************************************
+i-08cdf8b01440c6003        : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== SECOND ANSIBLE RUN: staging =====
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08cdf8b01440c6003] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-08cdf8b01440c6003]
+
+PLAY RECAP *********************************************************************
+i-08cdf8b01440c6003        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== VERIFY IDEMPOTENCY =====
+Idempotency verification: PASS
+===== VERIFY FRONTEND HTTP =====
+HTTP Status: 200
+<title>Cloud Infrastructure Health Dashboard</title>
+<h1>Cloud Infrastructure Health Dashboard</h1>
+===== VERIFY BACKEND HEALTH =====
+{"status":"ok","version":"1.0.0"}
+
+===== VERIFY END-TO-END APPLICATION =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "staging",
+  "hostname": "final-api-84c96bb5f7-8xldr",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:00:07.779922+00:00",
+  "version": "1.0.0"
+}
+End-to-end verification: PASS
+===== ENVIRONMENT: prod =====
+Instance: i-08c1a396694a2357a
+Private IP: 172.31.45.46
+===== WAIT FOR SSM =====
+Attempt 1: Online
+===== DYNAMIC INVENTORY =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+===== ANSIBLE CONNECTIVITY: prod =====
+i-08c1a396694a2357a | SUCCESS => {
+    "changed": false,
+    "ping": "pong"
+}
+===== FIRST ANSIBLE RUN: prod =====
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08c1a396694a2357a] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+changed: [i-08c1a396694a2357a]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+changed: [i-08c1a396694a2357a]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+changed: [i-08c1a396694a2357a]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+changed: [i-08c1a396694a2357a]
+
+RUNNING HANDLER [frontend : Reload Nginx] **************************************
+changed: [i-08c1a396694a2357a]
+
+PLAY RECAP *********************************************************************
+i-08c1a396694a2357a        : ok=7    changed=5    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== SECOND ANSIBLE RUN: prod =====
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08c1a396694a2357a] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-08c1a396694a2357a]
+
+PLAY RECAP *********************************************************************
+i-08c1a396694a2357a        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== VERIFY IDEMPOTENCY =====
+Idempotency verification: PASS
+===== VERIFY FRONTEND HTTP =====
+HTTP Status: 200
+<title>Cloud Infrastructure Health Dashboard</title>
+<h1>Cloud Infrastructure Health Dashboard</h1>
+===== VERIFY BACKEND HEALTH =====
+{"status":"ok","version":"1.0.0"}
+
+===== VERIFY END-TO-END APPLICATION =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "prod",
+  "hostname": "final-api-69b56cf9f9-jp6fq",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:01:29.927829+00:00",
+  "version": "1.0.0"
+}
+End-to-end verification: PASS
+===== FINAL MULTI-ENVIRONMENT HEALTH CHECK =====
+===== dev =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "dev",
+  "hostname": "final-api-7d84b5fd87-ckwwj",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:01:32.455395+00:00",
+  "version": "1.0.0"
+}
+===== staging =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "staging",
+  "hostname": "final-api-84c96bb5f7-bll85",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:01:34.938609+00:00",
+  "version": "1.0.0"
+}
+===== prod =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "prod",
+  "hostname": "final-api-69b56cf9f9-jp6fq",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:01:37.434648+00:00",
+  "version": "1.0.0"
+}
+===== KUBERNETES DEPLOYMENTS =====
+NAMESPACE               NAME                     READY   UP-TO-DATE   AVAILABLE   AGE
+final-project-dev       final-api                2/2     2            2           23h
+final-project-prod      final-api                2/2     2            2           28m
+final-project-staging   final-api                2/2     2            2           28m
+kube-system             coredns                  2/2     2            2           4d1h
+lab7                    lab7-web                 2/2     2            2           4d1h
+local-path-storage      local-path-provisioner   1/1     1            1           4d1h
+===== WORKSTATION RESOURCES =====
+               total        used        free      shared  buff/cache   available
+Mem:           3.7Gi       1.1Gi       758Mi        11Mi       1.9Gi       2.4Gi
+Swap:             0B          0B          0B
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G 1010M  88% /
+===== ALL ENVIRONMENTS VERIFIED =====

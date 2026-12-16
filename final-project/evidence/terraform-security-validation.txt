@@ -1,0 +1,175 @@
+===== ENVIRONMENT CREATED: dev =====
+module "frontend" {
+  source = "../../modules/frontend"
+
+  environment            = "dev"
+  vpc_id                 = "vpc-09f164c3e166e37e7"
+  subnet_id              = "subnet-024ef07de6aa7cadc"
+  ami_id                 = "ami-077b05da33b42e8ba"
+  instance_type          = "t3.micro"
+  workstation_private_ip = "172.31.19.152"
+  backend_port           = 18081
+  instance_profile       = "LabInstanceProfile"
+}
+===== ENVIRONMENT CREATED: staging =====
+module "frontend" {
+  source = "../../modules/frontend"
+
+  environment            = "staging"
+  vpc_id                 = "vpc-09f164c3e166e37e7"
+  subnet_id              = "subnet-02cd03157bda9fa19"
+  ami_id                 = "ami-077b05da33b42e8ba"
+  instance_type          = "t3.micro"
+  workstation_private_ip = "172.31.19.152"
+  backend_port           = 18082
+  instance_profile       = "LabInstanceProfile"
+}
+===== ENVIRONMENT CREATED: prod =====
+module "frontend" {
+  source = "../../modules/frontend"
+
+  environment            = "prod"
+  vpc_id                 = "vpc-09f164c3e166e37e7"
+  subnet_id              = "subnet-0019ef84c86134e3e"
+  ami_id                 = "ami-077b05da33b42e8ba"
+  instance_type          = "t3.micro"
+  workstation_private_ip = "172.31.19.152"
+  backend_port           = 18083
+  instance_profile       = "LabInstanceProfile"
+}
+===== TERRAFORM FORMAT =====
+===== TERRAFORM DIRECTORY STRUCTURE =====
+final-project/terraform/environments/dev/main.tf
+final-project/terraform/environments/dev/outputs.tf
+final-project/terraform/environments/dev/versions.tf
+final-project/terraform/environments/prod/main.tf
+final-project/terraform/environments/prod/outputs.tf
+final-project/terraform/environments/prod/versions.tf
+final-project/terraform/environments/staging/main.tf
+final-project/terraform/environments/staging/outputs.tf
+final-project/terraform/environments/staging/versions.tf
+final-project/terraform/modules/frontend/main.tf
+final-project/terraform/modules/frontend/outputs.tf
+final-project/terraform/modules/frontend/variables.tf
+===== MULTI-ENVIRONMENT SECURITY SCAN =====
+===== TFSEC: dev =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             85.939µs
+  parsing              6.577471ms
+  adaptation           174.336µs
+  checks               7.864528ms
+  total                14.702274ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     23
+  files read           6
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== TFSEC: staging =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             95.288µs
+  parsing              4.034637ms
+  adaptation           187.814µs
+  checks               15.208022ms
+  total                19.525761ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     23
+  files read           6
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== TFSEC: prod =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             120.205µs
+  parsing              7.793756ms
+  adaptation           330.658µs
+  checks               20.541656ms
+  total                28.786275ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    2
+  blocks processed     23
+  files read           6
+
+  results
+  ──────────────────────────────────────────
+  passed               5
+  ignored              5
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== ALL ENVIRONMENT SECURITY SCANS PASSED =====
+===== AVAILABLE DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.1G  914M  89% /
