@@ -1,0 +1,482 @@
+===== DEPLOYMENT VERSION =====
+924f58d
+===== VERIFY AWS INSTANCE PROFILE =====
+arn:aws:sts::095587169727:assumed-role/LabRole/i-0c87de5311c9918e2
+===== VERIFY AVAILABLE DISK SPACE =====
+===== SECURITY SCAN =====
+
+======================================================
+tfsec is joining the Trivy family
+
+tfsec will continue to remain available
+for the time being, although our engineering
+attention will be directed at Trivy going forward.
+
+You can read more here:
+https://github.com/aquasecurity/tfsec/discussions/1994
+======================================================
+  timings
+  ──────────────────────────────────────────
+  disk i/o             486.638µs
+  parsing              22.127188ms
+  adaptation           689.514µs
+  checks               60.551775ms
+  total                83.855115ms
+
+  counts
+  ──────────────────────────────────────────
+  modules downloaded   0
+  modules processed    7
+  blocks processed     100
+  files read           32
+
+  results
+  ──────────────────────────────────────────
+  passed               20
+  ignored              20
+  critical             0
+  high                 0
+  medium               0
+  low                  0
+
+
+No problems detected!
+
+===== BUILD APPLICATION IMAGE =====
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 430B done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+#2 DONE 0.0s
+
+#3 [internal] load .dockerignore
+#3 transferring context: 221B done
+#3 DONE 0.0s
+
+#4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm
+#4 DONE 0.0s
+
+#5 [internal] load build context
+#5 transferring context: 1.17kB done
+#5 DONE 0.0s
+
+#6 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+#6 CACHED
+
+#7 [3/6] COPY requirements.txt .
+#7 CACHED
+
+#8 [2/6] WORKDIR /app
+#8 CACHED
+
+#9 [5/6] RUN useradd --create-home appuser
+#9 CACHED
+
+#10 [6/6] COPY --chown=appuser:appuser app.py .
+#10 CACHED
+
+#11 exporting to image
+#11 exporting layers done
+#11 writing image sha256:bd18d38bf52457a15f48c01982f98625604a303c6d7d8e179296d7fa82ee1eda done
+#11 naming to docker.io/library/acs730-final-api:924f58d done
+#11 DONE 0.0s
+===== LOAD IMAGE INTO KIND =====
+Image with ID: sha256:bd18d38bf52457a15f48c01982f98625604a303c6d7d8e179296d7fa82ee1eda already present on the node acs730-lab7-control-plane but is missing the tag docker.io/library/acs730-final-api:924f58d. re-tagging...
+===== DEPLOY ENVIRONMENT: dev =====
+===== TERRAFORM INIT =====
+[0m[1mInitializing the backend...[0m
+[0m[32m
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.[0m
+[0m[1mInitializing modules...[0m
+- frontend in ../../modules/frontend
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using hashicorp/aws v5.100.0 from the shared cache directory
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+===== TERRAFORM VALIDATE =====
+Success! The configuration is valid.
+
+===== TERRAFORM PLAN =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-dev-application-health]
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-05609a25b4f28bc5f]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0c46d6a0586a0a2b6]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-052a127b677d6aec6]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+===== VERIFY NON-DESTRUCTIVE PLAN =====
+Non-destructive plan verification: PASS
+===== TERRAFORM APPLY =====
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-052a127b677d6aec6"
+private_ip = "172.31.87.151"
+security_group_id = "sg-05609a25b4f28bc5f"
+website_url = "http://172.31.87.151"
+===== WAIT FOR SSM CONNECTIVITY =====
+===== ANSIBLE CONFIGURATION =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-052a127b677d6aec6] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-052a127b677d6aec6]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-052a127b677d6aec6]
+
+PLAY RECAP *********************************************************************
+i-052a127b677d6aec6        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Temporary kubeconfig created for dev
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-dev:final-project-deployer
+UID                                                 955e0906-ddfa-4c5d-b0ef-de41137a9e3c
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-dev system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=edf57d3e-1ce0-4acc-bb5c-7b6577dcbb64]
+===== KUBERNETES ROLLING UPDATE =====
+deployment.apps/final-api patched
+Waiting for deployment "final-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+deployment "final-api" successfully rolled out
+===== VERIFY KUBERNETES PODS =====
+NAME                         READY   STATUS        RESTARTS      AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-5bb96b48c9-gz52z   1/1     Running       0             14s   10.244.0.15   acs730-lab7-control-plane   <none>           <none>
+final-api-5bb96b48c9-p2tzv   1/1     Running       0             7s    10.244.0.16   acs730-lab7-control-plane   <none>           <none>
+final-api-7d84b5fd87-c2gqd   1/1     Terminating   1 (70m ago)   23h   10.244.0.2    acs730-lab7-control-plane   <none>           <none>
+===== VERIFY FRONTEND WEBSITE =====
+Frontend verification: PASS
+===== VERIFY APPLICATION HEALTH =====
+{"status":"ok","version":"924f58d"}
+
+===== VERIFY END-TO-END API =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "dev",
+  "hostname": "final-api-5bb96b48c9-gz52z",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:39:38.937730+00:00",
+  "version": "924f58d"
+}
+End-to-end verification: PASS
+===== VERIFY CLOUDWATCH ALARM =====
+--------------------------------------------------
+|                 DescribeAlarms                 |
++---------------------------------------+--------+
+|                 Name                  | State  |
++---------------------------------------+--------+
+|  acs730-final-dev-application-health  |  OK    |
++---------------------------------------+--------+
+===== ENVIRONMENT SUCCESSFUL: dev =====
+===== DEPLOY ENVIRONMENT: staging =====
+===== TERRAFORM INIT =====
+[0m[1mInitializing the backend...[0m
+[0m[32m
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.[0m
+[0m[1mInitializing modules...[0m
+- frontend in ../../modules/frontend
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using hashicorp/aws v5.100.0 from the shared cache directory
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+===== TERRAFORM VALIDATE =====
+Success! The configuration is valid.
+
+===== TERRAFORM PLAN =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-staging-application-health]
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-095a88e754a7c8d92]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0cc59f98889778881]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-08cdf8b01440c6003]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+===== VERIFY NON-DESTRUCTIVE PLAN =====
+Non-destructive plan verification: PASS
+===== TERRAFORM APPLY =====
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08cdf8b01440c6003"
+private_ip = "172.31.31.79"
+security_group_id = "sg-095a88e754a7c8d92"
+website_url = "http://172.31.31.79"
+===== WAIT FOR SSM CONNECTIVITY =====
+===== ANSIBLE CONFIGURATION =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08cdf8b01440c6003] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-08cdf8b01440c6003]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-08cdf8b01440c6003]
+
+PLAY RECAP *********************************************************************
+i-08cdf8b01440c6003        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Temporary kubeconfig created for staging
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-staging:final-project-deployer
+UID                                                 879e7319-ec7e-48ed-9683-959a47d346ac
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-staging system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=e299555c-e42e-4315-9727-8ebf4981f8d4]
+===== KUBERNETES ROLLING UPDATE =====
+deployment.apps/final-api patched
+Waiting for deployment spec update to be observed...
+Waiting for deployment "final-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+deployment "final-api" successfully rolled out
+===== VERIFY KUBERNETES PODS =====
+NAME                         READY   STATUS        RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-6bb8fc67f7-f5mbm   1/1     Running       0          7s    10.244.0.18   acs730-lab7-control-plane   <none>           <none>
+final-api-6bb8fc67f7-zlk85   1/1     Running       0          15s   10.244.0.17   acs730-lab7-control-plane   <none>           <none>
+final-api-84c96bb5f7-8xldr   1/1     Terminating   0          67m   10.244.0.12   acs730-lab7-control-plane   <none>           <none>
+===== VERIFY FRONTEND WEBSITE =====
+Frontend verification: PASS
+===== VERIFY APPLICATION HEALTH =====
+{"status":"ok","version":"924f58d"}
+
+===== VERIFY END-TO-END API =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "staging",
+  "hostname": "final-api-6bb8fc67f7-zlk85",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:40:50.244991+00:00",
+  "version": "924f58d"
+}
+End-to-end verification: PASS
+===== VERIFY CLOUDWATCH ALARM =====
+------------------------------------------------------
+|                   DescribeAlarms                   |
++-------------------------------------------+--------+
+|                   Name                    | State  |
++-------------------------------------------+--------+
+|  acs730-final-staging-application-health  |  OK    |
++-------------------------------------------+--------+
+===== ENVIRONMENT SUCCESSFUL: staging =====
+===== DEPLOY ENVIRONMENT: prod =====
+===== TERRAFORM INIT =====
+[0m[1mInitializing the backend...[0m
+[0m[32m
+Successfully configured the backend "s3"! Terraform will automatically
+use this backend unless the backend configuration changes.[0m
+[0m[1mInitializing modules...[0m
+- frontend in ../../modules/frontend
+[0m[1mInitializing provider plugins...[0m
+- Reusing previous version of hashicorp/aws from the dependency lock file
+- Using hashicorp/aws v5.100.0 from the shared cache directory
+
+[0m[1m[32mTerraform has been successfully initialized![0m[32m[0m
+===== TERRAFORM VALIDATE =====
+Success! The configuration is valid.
+
+===== TERRAFORM PLAN =====
+module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-prod-application-health]
+module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-07517c8357689f50d]
+module.frontend.aws_instance.frontend: Refreshing state... [id=i-08c1a396694a2357a]
+module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0b81d4a3de1067d92]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.
+===== VERIFY NON-DESTRUCTIVE PLAN =====
+Non-destructive plan verification: PASS
+===== TERRAFORM APPLY =====
+
+Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+instance_id = "i-08c1a396694a2357a"
+private_ip = "172.31.45.46"
+security_group_id = "sg-07517c8357689f50d"
+website_url = "http://172.31.45.46"
+===== WAIT FOR SSM CONNECTIVITY =====
+===== ANSIBLE CONFIGURATION =====
+@all:
+  |--@ungrouped:
+  |--@aws_ec2:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_dev:
+  |  |--i-052a127b677d6aec6
+  |--@role_frontend:
+  |  |--i-052a127b677d6aec6
+  |  |--i-08c1a396694a2357a
+  |  |--i-08cdf8b01440c6003
+  |--@environment_prod:
+  |  |--i-08c1a396694a2357a
+  |--@environment_staging:
+  |  |--i-08cdf8b01440c6003
+
+PLAY [Configure Final Project frontend] ****************************************
+
+TASK [Gathering Facts] *********************************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Validate frontend environment] ********************************
+ok: [i-08c1a396694a2357a] => {
+    "changed": false,
+    "msg": "All assertions passed"
+}
+
+TASK [frontend : Install Nginx] ************************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Configure Nginx reverse proxy] ********************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Deploy frontend dashboard] ************************************
+ok: [i-08c1a396694a2357a]
+
+TASK [frontend : Enable and start Nginx] ***************************************
+ok: [i-08c1a396694a2357a]
+
+PLAY RECAP *********************************************************************
+i-08c1a396694a2357a        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+
+===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Temporary kubeconfig created for prod
+ATTRIBUTE                                           VALUE
+Username                                            system:serviceaccount:final-project-prod:final-project-deployer
+UID                                                 cbadc2fe-a904-4a67-a7f9-ce435ff7e797
+Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-prod system:authenticated]
+Extra: authentication.kubernetes.io/credential-id   [JTI=91afa494-1f4d-4816-a60a-5281ee262f87]
+===== KUBERNETES ROLLING UPDATE =====
+deployment.apps/final-api patched
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+deployment "final-api" successfully rolled out
+===== VERIFY KUBERNETES PODS =====
+NAME                         READY   STATUS        RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-69b56cf9f9-jp6fq   1/1     Terminating   0          68m   10.244.0.14   acs730-lab7-control-plane   <none>           <none>
+final-api-cb87b9d6c-kck7w    1/1     Running       0          15s   10.244.0.19   acs730-lab7-control-plane   <none>           <none>
+final-api-cb87b9d6c-vphlw    1/1     Running       0          7s    10.244.0.20   acs730-lab7-control-plane   <none>           <none>
+===== VERIFY FRONTEND WEBSITE =====
+Frontend verification: PASS
+===== VERIFY APPLICATION HEALTH =====
+{"status":"ok","version":"924f58d"}
+
+===== VERIFY END-TO-END API =====
+{
+  "application": "Cloud Infrastructure Health Dashboard",
+  "environment": "prod",
+  "hostname": "final-api-cb87b9d6c-vphlw",
+  "service": "backend-api",
+  "status": "healthy",
+  "timestamp": "2026-12-16T03:42:01.685852+00:00",
+  "version": "924f58d"
+}
+End-to-end verification: PASS
+===== VERIFY CLOUDWATCH ALARM =====
+---------------------------------------------------
+|                 DescribeAlarms                  |
++----------------------------------------+--------+
+|                  Name                  | State  |
++----------------------------------------+--------+
+|  acs730-final-prod-application-health  |  OK    |
++----------------------------------------+--------+
+===== ENVIRONMENT SUCCESSFUL: prod =====
+===== VERIFY ALL FINAL PROJECT DEPLOYMENTS =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           23h
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           69m
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           69m
+===== AUTOMATED DEPLOYMENT SUCCESSFUL =====
