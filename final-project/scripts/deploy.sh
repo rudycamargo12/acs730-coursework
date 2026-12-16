@@ -231,6 +231,7 @@ print(json.dumps({
   echo "===== VERIFY APPLICATION HEALTH ====="
 
   curl --fail --silent --show-error \
+    --retry 10 --retry-delay 5 --retry-all-errors \
     --max-time 10 \
     "$URL/healthz"
 
@@ -239,6 +240,7 @@ print(json.dumps({
   echo "===== VERIFY END-TO-END API ====="
 
   curl --fail --silent --show-error \
+    --retry 10 --retry-delay 5 --retry-all-errors \
     --max-time 10 \
     "$URL/api/status" |
   python3 -c '
