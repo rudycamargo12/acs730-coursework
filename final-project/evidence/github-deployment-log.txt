@@ -1,0 +1,642 @@
+Deploy Final Project	Set up job	﻿2026-12-16T03:38:21.9530290Z Current runner version: '2.339.0'
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9643746Z Runner name: 'acs730-final-runner'
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9644787Z Runner group name: 'Default'
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9646052Z Machine name: 'ip-172-31-19-152'
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9649599Z ##[group]GITHUB_TOKEN Permissions
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9652789Z Contents: read
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9653540Z Metadata: read
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9654285Z ##[endgroup]
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9657149Z Secret source: Actions
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9658407Z Cache mode: write
+Deploy Final Project	Set up job	2026-12-16T03:38:21.9659280Z Prepare workflow directory
+Deploy Final Project	Set up job	2026-12-16T03:38:22.0376267Z Prepare all required actions
+Deploy Final Project	Set up job	2026-12-16T03:38:22.0470782Z Getting action download info
+Deploy Final Project	Set up job	2026-12-16T03:38:22.3330577Z Download action repository 'actions/checkout@v4' (SHA:11d5960a326750d5838078e36cf38b85af677262)
+Deploy Final Project	Set up job	2026-12-16T03:38:22.5946871Z Download action repository 'actions/upload-artifact@v4' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+Deploy Final Project	Set up job	2026-12-16T03:38:23.2091547Z Complete job name: Deploy Final Project
+Deploy Final Project	Checkout	﻿2026-12-16T03:38:23.3795218Z ##[group]Run actions/checkout@v4
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3797038Z with:
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3798052Z   persist-credentials: false
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3799386Z   repository: rudycamargo12/acs730-coursework
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3811008Z   token: ***
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3811993Z   ssh-strict: true
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3812999Z   ssh-user: git
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3813981Z   clean: true
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3815029Z   sparse-checkout-cone-mode: true
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3816276Z   fetch-depth: 1
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3817255Z   fetch-tags: false
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3818272Z   show-progress: true
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3819533Z   lfs: false
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3820524Z   submodules: false
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3821755Z   set-safe-directory: true
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3822965Z   allow-unsafe-pr-checkout: false
+Deploy Final Project	Checkout	2026-12-16T03:38:23.3824677Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.1121615Z Syncing repository: rudycamargo12/acs730-coursework
+Deploy Final Project	Checkout	2026-12-16T03:38:24.1128437Z ##[group]Getting Git version info
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2549858Z Working directory is '/home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework'
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2553698Z [command]/usr/bin/git version
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2556487Z git version 2.50.1
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2558575Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2566788Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/ed51e20a-e5bf-4efd-904a-a19cd33f3a37/.gitconfig'
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2568637Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/ed51e20a-e5bf-4efd-904a-a19cd33f3a37' before making global git config changes
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2570433Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2572874Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2576526Z [command]/usr/bin/git config --local --get remote.origin.url
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2577829Z https://github.com/rudycamargo12/acs730-coursework
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2581443Z ##[group]Removing previously created refs, to avoid conflicts
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2583009Z [command]/usr/bin/git rev-parse --symbolic-full-name --verify --quiet HEAD
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2584304Z refs/heads/main
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2586454Z [command]/usr/bin/git checkout --detach
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2587859Z HEAD is now at 6a98286 Merge pull request #19 from rudycamargo12/lab7-kubernetes
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2593675Z [command]/usr/bin/git branch --delete --force main
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2594919Z Deleted branch main (was 6a98286).
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2600587Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2601525Z [command]/usr/bin/git submodule status
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2605464Z ##[group]Cleaning the repository
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2606596Z [command]/usr/bin/git clean -ffdx
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2608631Z [command]/usr/bin/git reset --hard HEAD
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2612645Z HEAD is now at 6a98286 Merge pull request #19 from rudycamargo12/lab7-kubernetes
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2624816Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2626969Z ##[group]Disabling automatic garbage collection
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2628236Z [command]/usr/bin/git config --local gc.auto 0
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2649461Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2650904Z ##[group]Setting up auth
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2663528Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Final Project	Checkout	2026-12-16T03:38:24.2736489Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Final Project	Checkout	2026-12-16T03:38:24.3572889Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Final Project	Checkout	2026-12-16T03:38:24.3579015Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Final Project	Checkout	2026-12-16T03:38:24.3764777Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Final Project	Checkout	2026-12-16T03:38:24.3806483Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Final Project	Checkout	2026-12-16T03:38:24.4136267Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+Deploy Final Project	Checkout	2026-12-16T03:38:24.4193702Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.4195940Z ##[group]Fetching the repository
+Deploy Final Project	Checkout	2026-12-16T03:38:24.4212003Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +924f58d:refs/remotes/origin/main
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7006347Z From https://github.com/rudycamargo12/acs730-coursework
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7022976Z  + 6a98286...924f58d 924f58d -> origin/main  (forced update)
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7028041Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7030088Z ##[group]Determining the checkout info
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7033238Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7034797Z [command]/usr/bin/git sparse-checkout disable
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7086940Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7121249Z ##[group]Checking out the ref
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7127484Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7351548Z Warning: you are leaving 1 commit behind, not connected to
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7353750Z any of your branches:
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7355192Z
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7356481Z   6a98286 Merge pull request #19 from rudycamargo12/lab7-kubernetes
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7358146Z
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7359620Z If you want to keep it by creating a new branch, this may be a good time
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7361977Z to do so with:
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7362806Z
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7363833Z  git branch <new-branch-name> 6a98286
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7364811Z
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7366788Z Switched to a new branch 'main'
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7368396Z branch 'main' set up to track 'origin/main'.
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7374472Z ##[endgroup]
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7423041Z [command]/usr/bin/git log -1 --format=%H
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7454313Z 924f58d
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7468324Z ##[group]Removing auth
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7473955Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7520785Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7843709Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7875627Z http.https://github.com/.extraheader
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7905382Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+Deploy Final Project	Checkout	2026-12-16T03:38:24.7947940Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Final Project	Checkout	2026-12-16T03:38:24.8271541Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Final Project	Checkout	2026-12-16T03:38:24.8317566Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Final Project	Checkout	2026-12-16T03:38:24.8705524Z ##[endgroup]
+Deploy Final Project	Verify Runner	﻿2026-12-16T03:38:24.9036485Z ##[group]Run hostname
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9037332Z ^[[36;1mhostname^[[0m
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9037937Z ^[[36;1mwhoami^[[0m
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9038519Z ^[[36;1mdf -h /^[[0m
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9047264Z shell: /usr/bin/bash -e {0}
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9047850Z ##[endgroup]
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9118109Z ip-172-31-19-152.ec2.internal
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9145229Z ec2-user
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9160321Z Filesystem      Size  Used Avail Use% Mounted on
+Deploy Final Project	Verify Runner	2026-12-16T03:38:24.9164095Z /dev/nvme0n1p1  8.0G  7.0G  988M  88% /
+Deploy Final Project	Deploy All Environments	﻿2026-12-16T03:38:24.9230658Z ##[group]Run set -euo pipefail
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9232922Z ^[[36;1mset -euo pipefail^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9234815Z ^[[36;1mbash final-project/scripts/deploy.sh 2>&1 | tee "$RUNNER_TEMP/final-project-deployment.log"^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9240868Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9241576Z ##[endgroup]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9330333Z ===== DEPLOYMENT VERSION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9336275Z 924f58d
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:24.9337925Z ===== VERIFY AWS INSTANCE PROFILE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:25.8841705Z arn:aws:sts::095587169727:assumed-role/LabRole/i-0c87de5311c9918e2
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:25.8843715Z ===== VERIFY AVAILABLE DISK SPACE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:25.8868542Z ===== SECURITY SCAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6962354Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6963914Z ======================================================
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6965250Z tfsec is joining the Trivy family
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6966126Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6966700Z tfsec will continue to remain available
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6981795Z for the time being, although our engineering
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.6993204Z attention will be directed at Trivy going forward.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.7011624Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.7032270Z You can read more here:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.7047045Z https://github.com/aquasecurity/tfsec/discussions/1994
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:26.7048494Z ======================================================
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3630154Z   timings
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3633369Z   ──────────────────────────────────────────
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3634561Z   disk i/o             486.638µs
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3635509Z   parsing              22.127188ms
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3636417Z   adaptation           689.514µs
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3637179Z   checks               60.551775ms
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3637915Z   total                83.855115ms
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3638453Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3638820Z   counts
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3639603Z   ──────────────────────────────────────────
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3640473Z   modules downloaded   0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3641228Z   modules processed    7
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3641938Z   blocks processed     100
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3642637Z   files read           32
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3643144Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3643796Z   results
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3644744Z   ──────────────────────────────────────────
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3646050Z   passed               20
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3646888Z   ignored              20
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3647552Z   critical             0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3648157Z   high                 0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3648789Z   medium               0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3649365Z   low                  0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3649791Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3649955Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3650307Z No problems detected!
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3650770Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.3696020Z ===== BUILD APPLICATION IMAGE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7697019Z #0 building with "default" instance using docker driver
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7698100Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7698723Z #1 [internal] load build definition from Dockerfile
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7700140Z #1 transferring dockerfile: 430B done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7701338Z #1 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7712934Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7714870Z #2 [internal] load metadata for docker.io/library/python:3.12-slim-bookworm
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7716069Z #2 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7716523Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7716909Z #3 [internal] load .dockerignore
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7717671Z #3 transferring context: 221B done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7718289Z #3 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7718663Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7719040Z #4 [1/6] FROM docker.io/library/python:3.12-slim-bookworm
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7720099Z #4 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7720620Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7721019Z #5 [internal] load build context
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7721768Z #5 transferring context: 1.17kB done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7722355Z #5 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7722705Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7723214Z #6 [4/6] RUN pip install --no-cache-dir -r requirements.txt
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7724743Z #6 CACHED
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7725153Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7725503Z #7 [3/6] COPY requirements.txt .
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7726996Z #7 CACHED
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7727408Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7727768Z #8 [2/6] WORKDIR /app
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7728344Z #8 CACHED
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7728625Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7729002Z #9 [5/6] RUN useradd --create-home appuser
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7729578Z #9 CACHED
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7729939Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7730262Z #10 [6/6] COPY --chown=appuser:appuser app.py .
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7730944Z #10 CACHED
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7731729Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7732071Z #11 exporting to image
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7732705Z #11 exporting layers done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7733930Z #11 writing image sha256:bd18d38bf52457a15f48c01982f98625604a303c6d7d8e179296d7fa82ee1eda done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7735745Z #11 naming to docker.io/library/acs730-final-api:924f58d done
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7737077Z #11 DONE 0.0s
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:27.7814529Z ===== LOAD IMAGE INTO KIND =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.2709051Z Image with ID: sha256:bd18d38bf52457a15f48c01982f98625604a303c6d7d8e179296d7fa82ee1eda already present on the node acs730-lab7-control-plane but is missing the tag docker.io/library/acs730-final-api:924f58d. re-tagging...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.5486599Z ===== DEPLOY ENVIRONMENT: dev =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.5487753Z ===== TERRAFORM INIT =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.5885333Z ^[[0m^[[1mInitializing the backend...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.6919390Z ^[[0m^[[32m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.6920634Z Successfully configured the backend "s3"! Terraform will automatically
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.6922502Z use this backend unless the backend configuration changes.^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.7783621Z ^[[0m^[[1mInitializing modules...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.7808732Z - frontend in ../../modules/frontend
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.7860148Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:28.7861276Z - Reusing previous version of hashicorp/aws from the dependency lock file
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:31.0259313Z - Using hashicorp/aws v5.100.0 from the shared cache directory
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:35.5723169Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:35.5724829Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:35.5760960Z ===== TERRAFORM VALIDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:40.2832727Z Success! The configuration is valid.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:40.2833288Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:40.2962499Z ===== TERRAFORM PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:45.6876332Z module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-dev-application-health]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:45.6933689Z module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-05609a25b4f28bc5f]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:45.8105619Z module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0c46d6a0586a0a2b6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:45.8164800Z module.frontend.aws_instance.frontend: Refreshing state... [id=i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.4713286Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.4714350Z No changes. Your infrastructure matches the configuration.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.4715578Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.4716136Z Terraform has compared your real infrastructure against your configuration
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.4717383Z and found no differences, so no changes are needed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:47.5382590Z ===== VERIFY NON-DESTRUCTIVE PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:51.8387794Z Non-destructive plan verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:51.8437541Z ===== TERRAFORM APPLY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9750832Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9771075Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9771851Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9772022Z Outputs:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9772235Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9772439Z instance_id = "i-052a127b677d6aec6"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9773000Z private_ip = "172.31.87.151"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9773535Z security_group_id = "sg-05609a25b4f28bc5f"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:38:56.9774403Z website_url = "http://172.31.87.151"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:02.2810379Z ===== WAIT FOR SSM CONNECTIVITY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:03.3926298Z ===== ANSIBLE CONFIGURATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6960770Z @all:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6962135Z   |--@ungrouped:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6963073Z   |--@aws_ec2:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6963926Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6964933Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6966028Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6967026Z   |--@environment_dev:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6967963Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6968943Z   |--@role_frontend:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6969832Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6970798Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6971778Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6972767Z   |--@environment_prod:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6973700Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6974709Z   |--@environment_staging:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:04.6975710Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:05.9282997Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:05.9284564Z PLAY [Configure Final Project frontend] ****************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:05.9285957Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:05.9286514Z TASK [Gathering Facts] *********************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9166164Z ok: [i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9166829Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9178132Z TASK [frontend : Validate frontend environment] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9543531Z ok: [i-052a127b677d6aec6] => {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9546988Z     "changed": false,
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9548651Z     "msg": "All assertions passed"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9550793Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9551074Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:09.9551648Z TASK [frontend : Install Nginx] ************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:13.8751429Z ok: [i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:13.8752012Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:13.8752677Z TASK [frontend : Configure Nginx reverse proxy] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:17.3342385Z ok: [i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:17.3343238Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:17.3343975Z TASK [frontend : Deploy frontend dashboard] ************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:20.4889263Z ok: [i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:20.4890204Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:20.4890799Z TASK [frontend : Enable and start Nginx] ***************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.8028239Z ok: [i-052a127b677d6aec6]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.8100313Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.8101899Z PLAY RECAP *********************************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.8103890Z i-052a127b677d6aec6        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.8105426Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:23.9346497Z ===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.1414831Z Temporary kubeconfig created for dev
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.1995148Z ATTRIBUTE                                           VALUE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.2033535Z Username                                            system:serviceaccount:final-project-dev:final-project-deployer
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.2036422Z UID                                                 955e0906-ddfa-4c5d-b0ef-de41137a9e3c
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.2038513Z Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-dev system:authenticated]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.2040485Z Extra: authentication.kubernetes.io/credential-id   [JTI=edf57d3e-1ce0-4acc-bb5c-7b6577dcbb64]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.2041907Z ===== KUBERNETES ROLLING UPDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.3089196Z deployment.apps/final-api patched
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.4698911Z Waiting for deployment "final-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:24.4710978Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:31.7021128Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:31.7778045Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:31.8134268Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.7378723Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.8156811Z deployment "final-api" successfully rolled out
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.8157904Z ===== VERIFY KUBERNETES PODS =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.8986790Z NAME                         READY   STATUS        RESTARTS      AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9038749Z final-api-5bb96b48c9-gz52z   1/1     Running       0             14s   10.244.0.15   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9040667Z final-api-5bb96b48c9-p2tzv   1/1     Running       0             7s    10.244.0.16   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9042486Z final-api-7d84b5fd87-c2gqd   1/1     Terminating   1 (70m ago)   23h   10.244.0.2    acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9043890Z ===== VERIFY FRONTEND WEBSITE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9173834Z Frontend verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9174991Z ===== VERIFY APPLICATION HEALTH =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9254704Z {"status":"ok","version":"924f58d"}
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9328731Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9329883Z ===== VERIFY END-TO-END API =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9618659Z {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9619786Z   "application": "Cloud Infrastructure Health Dashboard",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9621256Z   "environment": "dev",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9622070Z   "hostname": "final-api-5bb96b48c9-gz52z",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9623521Z   "service": "backend-api",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9624295Z   "status": "healthy",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9625472Z   "timestamp": "2026-12-16T03:39:38.937730+00:00",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9627096Z   "version": "924f58d"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9628467Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9629135Z End-to-end verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:38.9630461Z ===== VERIFY CLOUDWATCH ALARM =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7568878Z --------------------------------------------------
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7645712Z |                 DescribeAlarms                 |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7687709Z +---------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7860174Z |                 Name                  | State  |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7861409Z +---------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7921260Z |  acs730-final-dev-application-health  |  OK    |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.7924056Z +---------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.8907353Z ===== ENVIRONMENT SUCCESSFUL: dev =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.8908515Z ===== DEPLOY ENVIRONMENT: staging =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.8910791Z ===== TERRAFORM INIT =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:39.9327573Z ^[[0m^[[1mInitializing the backend...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.0296333Z ^[[0m^[[32m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.0297969Z Successfully configured the backend "s3"! Terraform will automatically
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.0300670Z use this backend unless the backend configuration changes.^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.1068995Z ^[[0m^[[1mInitializing modules...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.1092103Z - frontend in ../../modules/frontend
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.1105568Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:40.1108421Z - Reusing previous version of hashicorp/aws from the dependency lock file
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:42.3509527Z - Using hashicorp/aws v5.100.0 from the shared cache directory
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:46.7907187Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:46.7908797Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:46.7944327Z ===== TERRAFORM VALIDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:51.5025283Z Success! The configuration is valid.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:51.5032395Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:51.5132443Z ===== TERRAFORM PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:56.8805497Z module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-staging-application-health]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:56.8809021Z module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-095a88e754a7c8d92]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:57.0047472Z module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0cc59f98889778881]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:57.0198639Z module.frontend.aws_instance.frontend: Refreshing state... [id=i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.4947553Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.4951186Z No changes. Your infrastructure matches the configuration.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.4951735Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.4952214Z Terraform has compared your real infrastructure against your configuration
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.4952862Z and found no differences, so no changes are needed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:39:58.5629514Z ===== VERIFY NON-DESTRUCTIVE PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:04.1186889Z Non-destructive plan verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:04.1195732Z ===== TERRAFORM APPLY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2747270Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2833355Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2834215Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2834746Z Outputs:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2835332Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2896949Z instance_id = "i-08cdf8b01440c6003"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2898069Z private_ip = "172.31.31.79"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2898847Z security_group_id = "sg-095a88e754a7c8d92"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:09.2899767Z website_url = "http://172.31.31.79"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:14.2464265Z ===== WAIT FOR SSM CONNECTIVITY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:15.1174518Z ===== ANSIBLE CONFIGURATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1882078Z @all:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1883498Z   |--@ungrouped:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1884467Z   |--@aws_ec2:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1885313Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1886929Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1887907Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1888867Z   |--@environment_dev:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1889783Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1890704Z   |--@role_frontend:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1891559Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1892546Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1893507Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1894473Z   |--@environment_prod:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1895415Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1896395Z   |--@environment_staging:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:16.1897347Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:17.4676837Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:17.4678197Z PLAY [Configure Final Project frontend] ****************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:17.4679019Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:17.4679497Z TASK [Gathering Facts] *********************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.4610474Z ok: [i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.4611576Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.4612351Z TASK [frontend : Validate frontend environment] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5001056Z ok: [i-08cdf8b01440c6003] => {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5001942Z     "changed": false,
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5002713Z     "msg": "All assertions passed"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5003380Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5003717Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:21.5004313Z TASK [frontend : Install Nginx] ************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:25.4144084Z ok: [i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:25.4146396Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:25.4147694Z TASK [frontend : Configure Nginx reverse proxy] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:28.8956358Z ok: [i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:28.8957595Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:28.8958320Z TASK [frontend : Deploy frontend dashboard] ************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:32.0319231Z ok: [i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:32.0320290Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:32.0320998Z TASK [frontend : Enable and start Nginx] ***************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.3816463Z ok: [i-08cdf8b01440c6003]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.3832682Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.3887417Z PLAY RECAP *********************************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.3933845Z i-08cdf8b01440c6003        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.3935956Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.5235909Z ===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7024847Z Temporary kubeconfig created for staging
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7591841Z ATTRIBUTE                                           VALUE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7598341Z Username                                            system:serviceaccount:final-project-staging:final-project-deployer
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7600002Z UID                                                 879e7319-ec7e-48ed-9683-959a47d346ac
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7601708Z Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-staging system:authenticated]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7603608Z Extra: authentication.kubernetes.io/credential-id   [JTI=e299555c-e42e-4315-9727-8ebf4981f8d4]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.7605031Z ===== KUBERNETES ROLLING UPDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:35.8924824Z deployment.apps/final-api patched
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:36.0837884Z Waiting for deployment spec update to be observed...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:36.0930283Z Waiting for deployment "final-api" rollout to finish: 0 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:36.1264043Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:43.0134414Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:43.1212287Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:43.1692816Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.0435278Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.0861069Z deployment "final-api" successfully rolled out
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.0930714Z ===== VERIFY KUBERNETES PODS =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.1998852Z NAME                         READY   STATUS        RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2019487Z final-api-6bb8fc67f7-f5mbm   1/1     Running       0          7s    10.244.0.18   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2027224Z final-api-6bb8fc67f7-zlk85   1/1     Running       0          15s   10.244.0.17   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2029503Z final-api-84c96bb5f7-8xldr   1/1     Terminating   0          67m   10.244.0.12   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2030939Z ===== VERIFY FRONTEND WEBSITE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2130739Z Frontend verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2132518Z ===== VERIFY APPLICATION HEALTH =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2283767Z {"status":"ok","version":"924f58d"}
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2284864Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2285368Z ===== VERIFY END-TO-END API =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2647649Z {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2649061Z   "application": "Cloud Infrastructure Health Dashboard",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2650626Z   "environment": "staging",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2651353Z   "hostname": "final-api-6bb8fc67f7-zlk85",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2652097Z   "service": "backend-api",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2652818Z   "status": "healthy",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2653598Z   "timestamp": "2026-12-16T03:40:50.244991+00:00",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2654567Z   "version": "924f58d"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2655452Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2656063Z End-to-end verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:50.2689632Z ===== VERIFY CLOUDWATCH ALARM =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0589015Z ------------------------------------------------------
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0590694Z |                   DescribeAlarms                   |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0591688Z +-------------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0592562Z |                   Name                    | State  |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0593373Z +-------------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0594782Z |  acs730-final-staging-application-health  |  OK    |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.0595811Z +-------------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.1933186Z ===== ENVIRONMENT SUCCESSFUL: staging =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.1934296Z ===== DEPLOY ENVIRONMENT: prod =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.1935125Z ===== TERRAFORM INIT =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.2328996Z ^[[0m^[[1mInitializing the backend...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.3344296Z ^[[0m^[[32m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.3345439Z Successfully configured the backend "s3"! Terraform will automatically
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.3346705Z use this backend unless the backend configuration changes.^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.4321206Z ^[[0m^[[1mInitializing modules...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.4370666Z - frontend in ../../modules/frontend
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.4403300Z ^[[0m^[[1mInitializing provider plugins...^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:51.4408039Z - Reusing previous version of hashicorp/aws from the dependency lock file
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:53.7122995Z - Using hashicorp/aws v5.100.0 from the shared cache directory
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:58.2120903Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:58.2123577Z ^[[0m^[[1m^[[32mTerraform has been successfully initialized!^[[0m^[[32m^[[0m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:40:58.2156918Z ===== TERRAFORM VALIDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:04.3133508Z Success! The configuration is valid.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:04.3134866Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:04.3148892Z ===== TERRAFORM PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:09.7627726Z module.frontend.aws_cloudwatch_metric_alarm.application_health: Refreshing state... [id=acs730-final-prod-application-health]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:09.7629654Z module.frontend.aws_security_group.frontend: Refreshing state... [id=sg-07517c8357689f50d]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:09.8762738Z module.frontend.aws_instance.frontend: Refreshing state... [id=i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:09.8768856Z module.frontend.aws_vpc_security_group_ingress_rule.backend_access: Refreshing state... [id=sgr-0b81d4a3de1067d92]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3215509Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3216575Z No changes. Your infrastructure matches the configuration.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3217371Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3217933Z Terraform has compared your real infrastructure against your configuration
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3219048Z and found no differences, so no changes are needed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:11.3860964Z ===== VERIFY NON-DESTRUCTIVE PLAN =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:15.7182689Z Non-destructive plan verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:15.7225842Z ===== TERRAFORM APPLY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7370945Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7410325Z Apply complete! Resources: 0 added, 0 changed, 0 destroyed.
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7411481Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7411674Z Outputs:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7411888Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7412122Z instance_id = "i-08c1a396694a2357a"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7412690Z private_ip = "172.31.45.46"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7413233Z security_group_id = "sg-07517c8357689f50d"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:20.7416739Z website_url = "http://172.31.45.46"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:25.5768831Z ===== WAIT FOR SSM CONNECTIVITY =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:26.3910622Z ===== ANSIBLE CONFIGURATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.3874039Z @all:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.3934767Z   |--@ungrouped:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.3935422Z   |--@aws_ec2:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.3935853Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4005178Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4006046Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4033239Z   |--@environment_dev:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4034130Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4034850Z   |--@role_frontend:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4035494Z   |  |--i-052a127b677d6aec6
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4036155Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4036837Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4037518Z   |--@environment_prod:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4038208Z   |  |--i-08c1a396694a2357a
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4038878Z   |--@environment_staging:
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:27.4039487Z   |  |--i-08cdf8b01440c6003
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:28.6315518Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:28.6316654Z PLAY [Configure Final Project frontend] ****************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:28.6317470Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:28.6320129Z TASK [Gathering Facts] *********************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.5766410Z ok: [i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.5767994Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.5768909Z TASK [frontend : Validate frontend environment] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6188655Z ok: [i-08c1a396694a2357a] => {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6189495Z     "changed": false,
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6193995Z     "msg": "All assertions passed"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6194780Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6195195Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:32.6195954Z TASK [frontend : Install Nginx] ************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:36.5076061Z ok: [i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:36.5077136Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:36.5077857Z TASK [frontend : Configure Nginx reverse proxy] ********************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:39.8798313Z ok: [i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:39.8799409Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:39.8800055Z TASK [frontend : Deploy frontend dashboard] ************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:43.0124237Z ok: [i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:43.0126644Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:43.0127427Z TASK [frontend : Enable and start Nginx] ***************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.3198812Z ok: [i-08c1a396694a2357a]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.3199522Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.3200009Z PLAY RECAP *********************************************************************
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.3201512Z i-08c1a396694a2357a        : ok=6    changed=0    unreachable=0    failed=0    skipped=0    rescued=0    ignored=0
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.3202631Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.4644510Z ===== TEMPORARY KUBERNETES AUTHENTICATION =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6375656Z Temporary kubeconfig created for prod
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6977952Z ATTRIBUTE                                           VALUE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6979842Z Username                                            system:serviceaccount:final-project-prod:final-project-deployer
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6981676Z UID                                                 cbadc2fe-a904-4a67-a7f9-ce435ff7e797
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6983542Z Groups                                              [system:serviceaccounts system:serviceaccounts:final-project-prod system:authenticated]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.6985667Z Extra: authentication.kubernetes.io/credential-id   [JTI=91afa494-1f4d-4816-a60a-5281ee262f87]
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.7004073Z ===== KUBERNETES ROLLING UPDATE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.7974806Z deployment.apps/final-api patched
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:46.9646943Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:54.2683701Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:54.4673943Z Waiting for deployment "final-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:41:54.5369001Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.3848358Z Waiting for deployment "final-api" rollout to finish: 1 old replicas are pending termination...
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.4512611Z deployment "final-api" successfully rolled out
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.4575862Z ===== VERIFY KUBERNETES PODS =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.5808153Z NAME                         READY   STATUS        RESTARTS   AGE   IP            NODE                        NOMINATED NODE   READINESS GATES
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.5819469Z final-api-69b56cf9f9-jp6fq   1/1     Terminating   0          68m   10.244.0.14   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.5822235Z final-api-cb87b9d6c-kck7w    1/1     Running       0          15s   10.244.0.19   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.5824709Z final-api-cb87b9d6c-vphlw    1/1     Running       0          7s    10.244.0.20   acs730-lab7-control-plane   <none>           <none>
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.5826356Z ===== VERIFY FRONTEND WEBSITE =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.6075929Z Frontend verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.6123699Z ===== VERIFY APPLICATION HEALTH =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.6407302Z {"status":"ok","version":"924f58d"}
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.6444005Z
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.6502056Z ===== VERIFY END-TO-END API =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7132908Z {
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7134169Z   "application": "Cloud Infrastructure Health Dashboard",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7135156Z   "environment": "prod",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7135899Z   "hostname": "final-api-cb87b9d6c-vphlw",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7136728Z   "service": "backend-api",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7137449Z   "status": "healthy",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7138162Z   "timestamp": "2026-12-16T03:42:01.685852+00:00",
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7139074Z   "version": "924f58d"
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7139909Z }
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7140474Z End-to-end verification: PASS
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:01.7182511Z ===== VERIFY CLOUDWATCH ALARM =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8715111Z ---------------------------------------------------
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8716749Z |                 DescribeAlarms                  |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8717732Z +----------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8718580Z |                  Name                  | State  |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8719431Z +----------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8720553Z |  acs730-final-prod-application-health  |  OK    |
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:02.8722266Z +----------------------------------------+--------+
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.0667527Z ===== ENVIRONMENT SUCCESSFUL: prod =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.0676222Z ===== VERIFY ALL FINAL PROJECT DEPLOYMENTS =====
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.1655469Z NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.1658055Z final-api   2/2     2            2           23h
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.2993488Z NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.3024556Z final-api   2/2     2            2           69m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.4199426Z NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.4229271Z final-api   2/2     2            2           69m
+Deploy Final Project	Deploy All Environments	2026-12-16T03:42:03.4240873Z ===== AUTOMATED DEPLOYMENT SUCCESSFUL =====
+Deploy Final Project	Upload Deployment Evidence	﻿2026-12-16T03:42:03.4529970Z ##[group]Run actions/upload-artifact@v4
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4530766Z with:
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4532285Z   name: final-project-deployment-49711404572
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4533455Z   path: /home/ec2-user/actions-runner/_work/_temp/final-project-deployment.log
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4535012Z   retention-days: 14
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4535595Z   if-no-files-found: warn
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4536223Z   compression-level: 6
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4536809Z   overwrite: false
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4537378Z   include-hidden-files: false
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:03.4538019Z ##[endgroup]
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.0713441Z (node:16989) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.0734991Z (Use `node --trace-deprecation ...` to show where the warning was created)
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.0993421Z With the provided path, there will be 1 file uploaded
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.1046472Z Artifact name is valid!
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.1052135Z Root directory input is valid!
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.5486538Z Beginning upload of artifact content to blob storage
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.5806621Z (node:16989) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.6271942Z Uploaded bytes 4017
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.6465938Z Finished uploading artifact content to blob storage!
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.6483208Z SHA256 digest of uploaded artifact zip is 99e1e9707b12bc5ed3ff0fbc12eb80ecac46b3a11b438e99036b7dacfb236734
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.6484882Z Finalizing artifact upload
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.9734833Z Artifact final-project-deployment-49711404572.zip successfully finalized. Artifact ID 16958998455
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.9743475Z Artifact final-project-deployment-49711404572 has been successfully uploaded! Final size is 4017 bytes. Artifact ID is 16958998455
+Deploy Final Project	Upload Deployment Evidence	2026-12-16T03:42:04.9764067Z Artifact download URL: https://github.com/rudycamargo12/acs730-coursework/actions/runs/49711404572/artifacts/16958998455
+Deploy Final Project	Post Checkout	﻿2026-12-16T03:42:05.0091671Z Post job cleanup.
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1562304Z [command]/usr/bin/git version
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1634368Z git version 2.50.1
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1697998Z Copying '/home/ec2-user/.gitconfig' to '/home/ec2-user/actions-runner/_work/_temp/ad04eb39-84be-4c17-bcd9-e28b08f529c9/.gitconfig'
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1713194Z Temporarily overriding HOME='/home/ec2-user/actions-runner/_work/_temp/ad04eb39-84be-4c17-bcd9-e28b08f529c9' before making global git config changes
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1715323Z Adding repository directory to the temporary git global config as a safe directory
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1730220Z [command]/usr/bin/git config --global --add safe.directory /home/ec2-user/actions-runner/_work/acs730-coursework/acs730-coursework
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1782981Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.1855908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.2377035Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.2482421Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.3001727Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+Deploy Final Project	Post Checkout	2026-12-16T03:42:05.3099295Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+Deploy Final Project	Complete job	﻿2026-12-16T03:42:05.3865397Z Cleaning up orphan processes

@@ -1,0 +1,51 @@
+===== VERIFY AUTOMATED DEPLOYMENT =====
+{"conclusion":"success","event":"push","headSha":"924f58d","jobs":[{"completedAt":"2026-12-16T03:42:06Z","conclusion":"success","databaseId":153132556329,"name":"Deploy Final Project","startedAt":"2026-12-16T03:38:20Z","status":"completed","steps":[{"completedAt":"2026-12-16T03:38:23Z","conclusion":"success","name":"Set up job","number":1,"startedAt":"2026-12-16T03:38:21Z","status":"completed"},{"completedAt":"2026-12-16T03:38:24Z","conclusion":"success","name":"Checkout","number":2,"startedAt":"2026-12-16T03:38:23Z","status":"completed"},{"completedAt":"2026-12-16T03:38:24Z","conclusion":"success","name":"Verify Runner","number":3,"startedAt":"2026-12-16T03:38:24Z","status":"completed"},{"completedAt":"2026-12-16T03:42:03Z","conclusion":"success","name":"Deploy All Environments","number":4,"startedAt":"2026-12-16T03:38:24Z","status":"completed"},{"completedAt":"2026-12-16T03:42:04Z","conclusion":"success","name":"Upload Deployment Evidence","number":5,"startedAt":"2026-12-16T03:42:03Z","status":"completed"},{"completedAt":"2026-12-16T03:42:05Z","conclusion":"success","name":"Post Checkout","number":10,"startedAt":"2026-12-16T03:42:04Z","status":"completed"},{"completedAt":"2026-12-16T03:42:05Z","conclusion":"success","name":"Complete job","number":11,"startedAt":"2026-12-16T03:42:05Z","status":"completed"}],"url":"https://github.com/rudycamargo12/acs730-coursework/actions/runs/49711404572/job/153132556329"}],"name":"Final Project - Continuous Deployment","status":"completed","url":"https://github.com/rudycamargo12/acs730-coursework/actions/runs/49711404572"}
+===== CAPTURE DEPLOYMENT LOG =====
+===== DOWNLOAD DEPLOYMENT ARTIFACT =====
+===== VERIFY KUBERNETES DEPLOYMENTS =====
+===== ENVIRONMENT: dev =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           24h
+NAME                         READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-5bb96b48c9-gz52z   1/1     Running   0          7m1s    10.244.0.15   acs730-lab7-control-plane   <none>           <none>
+final-api-5bb96b48c9-p2tzv   1/1     Running   0          6m54s   10.244.0.16   acs730-lab7-control-plane   <none>           <none>
+acs730-final-api:924f58d
+{"application":"Cloud Infrastructure Health Dashboard","environment":"dev","hostname":"final-api-5bb96b48c9-gz52z","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:46:28.496304+00:00","version":"924f58d"}
+
+===== ENVIRONMENT: staging =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           73m
+NAME                         READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-6bb8fc67f7-f5mbm   1/1     Running   0          5m45s   10.244.0.18   acs730-lab7-control-plane   <none>           <none>
+final-api-6bb8fc67f7-zlk85   1/1     Running   0          5m53s   10.244.0.17   acs730-lab7-control-plane   <none>           <none>
+acs730-final-api:924f58d
+{"application":"Cloud Infrastructure Health Dashboard","environment":"staging","hostname":"final-api-6bb8fc67f7-zlk85","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:46:31.110010+00:00","version":"924f58d"}
+
+===== ENVIRONMENT: prod =====
+NAME        READY   UP-TO-DATE   AVAILABLE   AGE
+final-api   2/2     2            2           73m
+NAME                        READY   STATUS    RESTARTS   AGE     IP            NODE                        NOMINATED NODE   READINESS GATES
+final-api-cb87b9d6c-kck7w   1/1     Running   0          4m45s   10.244.0.19   acs730-lab7-control-plane   <none>           <none>
+final-api-cb87b9d6c-vphlw   1/1     Running   0          4m37s   10.244.0.20   acs730-lab7-control-plane   <none>           <none>
+acs730-final-api:924f58d
+{"application":"Cloud Infrastructure Health Dashboard","environment":"prod","hostname":"final-api-cb87b9d6c-kck7w","service":"backend-api","status":"healthy","timestamp":"2026-12-16T03:46:33.790050+00:00","version":"924f58d"}
+
+===== VERIFY CLOUDWATCH ALARMS =====
+------------------------------------------------------
+|                   DescribeAlarms                   |
++-------------------------------------------+--------+
+|                   Name                    | State  |
++-------------------------------------------+--------+
+|  acs730-final-dev-application-health      |  OK    |
+|  acs730-final-prod-application-health     |  OK    |
+|  acs730-final-staging-application-health  |  OK    |
++-------------------------------------------+--------+
+===== VERIFY LAB 7 =====
+NAME       READY   UP-TO-DATE   AVAILABLE   AGE
+lab7-web   2/2     2            2           4d1h
+===== VERIFY RUNNER OFFLINE =====
+{"busy":false,"name":"acs730-final-runner","status":"offline"}
+===== VERIFY DISK SPACE =====
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/nvme0n1p1  8.0G  7.0G  991M  88% /
+===== DEPLOYMENT VERIFICATION SUCCESSFUL =====

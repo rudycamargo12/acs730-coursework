@@ -1,0 +1,14 @@
+Final Project Application Tests	pass	16s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579208/job/153129880671
+Final Project Configuration Validation	pass	1m14s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579208/job/153129880715
+Final Project Terraform (dev)	pass	22s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579208/job/153129880386
+Final Project Terraform (prod)	pass	16s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579208/job/153129880667
+Final Project Terraform (staging)	pass	13s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579208/job/153129880613
+Validate Terraform (dev)	pass	14s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579040/job/153129880699
+Validate Terraform (prod)	pass	11s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579040/job/153129881129
+Validate Terraform (staging)	pass	13s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579040/job/153129881133
+build	pass	13s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710578955/job/153130026321
+lint	pass	15s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710578955/job/153129879755
+tfsec (HIGH and above)	pass	7s	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579087/job/153129879760
+Deploy Production	skipping	0	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579040/job/153130012774
+Deploy Staging	skipping	0	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579040/job/153130011791
+IAM permission comparison	skipping	0	https://github.com/rudycamargo12/acs730-coursework/actions/runs/49710579087/job/153129881517
